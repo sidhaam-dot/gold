@@ -60,6 +60,9 @@ footer{margin-top:20px;display:grid;gap:8px}
 @media(min-width:700px){.two{grid-template-columns:1fr 1fr}}
 @media(min-width:1000px){.grid{grid-template-columns:repeat(12,minmax(0,1fr))}.c3{grid-column:span 3}.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c8{grid-column:span 8}.c7{grid-column:span 7}}
 
+/* telegram links */
+.tg{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.tg svg{width:44px;height:44px;flex:none}.tg div{flex:1 1 150px;min-width:0}.tg a{background:#1b74a8;color:#fff;text-decoration:none;font-weight:600;font-size:15px;border-radius:10px;padding:11px 20px;text-align:center}.tg a:hover{background:#2182bb}.tg a:focus-visible{outline:2px solid var(--prem);outline-offset:2px}
+@media(max-width:559px){.tg a{flex:1 1 100%}}
 /* dashboard frame */
 :root{--bg:#0e0e12;--card:#17171d;--in:#202028;--line:#2c2c37}
 html{scroll-padding-top:120px;scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -82,7 +85,7 @@ html{scroll-padding-top:120px;scroll-behavior:smooth}@media(prefers-reduced-moti
 @media(min-width:560px){.calc{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:1000px){.c4s{grid-column:span 4}.topin{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:22px;padding:8px 14px}.brand{display:contents}.brand .id{order:0}.menu{order:1;margin:0}.pill{order:2}html{scroll-padding-top:76px}}
 </style></head><body>
-<header class="topbar"><div class="topin"><div class="brand"><div class="id" style="display:flex;align-items:center;gap:10px;flex:1"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe9a6"/><stop offset="1" stop-color="#c98f1f"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg)"/><path d="M8 21l5-7 4 4 7-9" fill="none" stroke="#17130a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>Daily Gold</h1></div><span class="pill" id="mk"><i></i><span></span></span></div><nav class="menu" aria-label="Sections"><a href="#overview">Overview</a><a href="#chart-s">Chart</a><a href="#news-s">News</a><a href="#levels-s">Levels</a><a href="#drivers">Drivers</a><a href="#stats-s">Statistics</a><a href="#tools">Tools</a></nav></div></header>
+<header class="topbar"><div class="topin"><div class="brand"><div class="id" style="display:flex;align-items:center;gap:10px;flex:1"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe9a6"/><stop offset="1" stop-color="#c98f1f"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg)"/><path d="M8 21l5-7 4 4 7-9" fill="none" stroke="#17130a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>Daily Gold</h1></div><span class="pill" id="mk"><i></i><span></span></span></div><nav class="menu" aria-label="Sections"><a href="#overview">Overview</a><a href="#chart-s">Chart</a><a href="#news-s">News</a><a href="#levels-s">Levels</a><a href="#drivers">Drivers</a><a href="#stats-s">Statistics</a><a href="#tools">Tools</a><a href="#telegram">Telegram</a></nav></div></header>
 <div class="wrap">
 <p id="old" hidden></p>
 <main class="grid">
@@ -116,6 +119,11 @@ html{scroll-padding-top:120px;scroll-behavior:smooth}@media(prefers-reduced-moti
 
 <h2 class="sh" id="tools">Tools</h2>
 <section class="card" style="grid-column:1/-1" id="calcC"><h3>Lot size calculator</h3><p class="soft" style="margin-bottom:14px">For gold. Nothing you type is saved or sent anywhere.</p><form class="calc" id="calc" onsubmit="return false"><label>Account size (USD)<input id="cA" type="number" inputmode="decimal" min="0" step="any" value="1000"></label><label>Risk per trade (%)<input id="cR" type="number" inputmode="decimal" min="0" max="100" step="any" value="1"></label><label>Stop distance ($ in gold price)<input id="cS" type="number" inputmode="decimal" min="0" step="any" value="10"></label></form><div class="res" aria-live="polite"><b id="cL"></b><p id="cT"></p></div><p class="soft" style="margin-top:12px" id="cN"></p></section>
+
+<h2 class="sh" id="telegram">Telegram signal groups</h2>
+<section class="card c6"><div class="tg"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#1b74a8"/><path d="M10 21.5l22-9-3.6 20-7.2-5.3-3.7 3.6-.7-6.3L27 16.8 14.6 23z" fill="#fff"/></svg><div><h3>Scalping Trades Yaman</h3><p class="soft">Telegram channel, automated signals</p></div><a href="https://t.me/daily_mv" target="_blank" rel="noopener noreferrer" aria-label="Open channel: Scalping Trades Yaman">Open channel</a></div></section>
+<section class="card c6"><div class="tg"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#1b74a8"/><path d="M10 21.5l22-9-3.6 20-7.2-5.3-3.7 3.6-.7-6.3L27 16.8 14.6 23z" fill="#fff"/></svg><div><h3>Dollar Pips by Suood</h3><p class="soft">Telegram group</p></div><a href="https://t.me/+yP6inG5KPFJjM2Fl" target="_blank" rel="noopener noreferrer" aria-label="Join group: Dollar Pips by Suood">Join group</a></div></section>
+<p class="soft" style="grid-column:1/-1">Signals in these groups come from their own admins. Daily Gold does not check them, and they are not financial advice.</p>
 </main>
 <footer class="soft"><p>All times are Maldives time. Premium is above the midpoint of the current 1H range and discount is below it. An order block is the last opposite candle before a move that broke structure. It is removed once a 1H candle closes through it.</p><p>Everything is worked out by a script from MT5 candles, so it can differ from your TradingView indicators. News is from the Forex Factory weekly calendar. These are areas to watch, not trade signals or financial advice.</p></footer>
 </div><div id="tip" hidden></div>
