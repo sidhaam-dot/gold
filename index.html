@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Gold day sheet</title>
+<meta name="claude:search" content="A phone-friendly gold (XAUUSD) day sheet. Black and gold in style, it lists today's high impact US news in Maldives time with a countdown, and shows a 1H candle chart with the premium and discount order block zones, the midpoint a killzone countdown, 4H and 1H trend bias, and liquidity levels marked untouched, swept or broken. Also known as a gold trading dashboard or daily levels page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0a08;--card:#17140e;--ink:#f6efdc;--soft:#b9ad90;--gold:#e8bf4f;--prem:#f0c652;--disc:#c9d3dc;--hot:#ff6a55;--line:#3d3320}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Overpass,system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+.band{padding:26px max(5vw,16px)}.band>*{max-width:1100px;margin-inline:auto}
+.top{background:radial-gradient(120% 90% at 85% 0,#4a3710 0,#1d160a 45%,#0b0a08 100%);border-bottom:1px solid var(--line)}
+h1,h2{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold)}
+h1{font-size:clamp(32px,8vw,46px);line-height:1.05;margin:0 auto 14px}
+h2{font-size:23px;line-height:1.2;margin-block:0 14px}
+p{margin-block:0 10px}.soft{color:var(--soft);font-size:14px}
+.big{font-size:clamp(52px,16vw,88px);line-height:1;font-weight:800;margin-bottom:6px;color:var(--gold);background:linear-gradient(170deg,#fff3c4 5%,#ecc65a 45%,#a8791c 95%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.gauge{margin-block:18px 20px}.track{position:relative;height:14px;border-radius:7px;background:linear-gradient(90deg,#7d8a95,#d5dde4 49.6%,#0b0a08 49.6% 50.4%,#f7dc84 50.4%,#b07d18)}
+.track i{position:absolute;top:-6px;width:6px;height:26px;margin-left:-3px;border-radius:3px;background:#fff;box-shadow:0 0 0 3px #0b0a08}
+.ends{display:flex;justify-content:space-between;margin-top:10px;font-weight:600;font-size:15px}.ends :first-child{color:var(--disc)}.ends :last-child{color:var(--prem)}
+#old{background:var(--hot);color:#1a0704;padding:10px 14px;border-radius:8px;font-weight:600}
+svg{display:block;width:100%;height:340px}svg text{font:600 13px Overpass,system-ui,sans-serif}
+.news{display:grid;gap:10px;margin-block:0;padding:0;list-style:none}
+.news li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:2px 14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.news b{font-size:22px;line-height:1.2;font-weight:800;color:var(--gold)}.news .hi{border-color:var(--hot)}.news .hi b{color:var(--hot)}
+.news strong{font-size:17px}.news span{grid-column:2}
+.zones{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px}
+.zone{border-radius:14px;padding:18px;margin-bottom:12px;color:#1b1406}
+.prem .zone{background:linear-gradient(150deg,#fbe59a,#e0b040 55%,#bd8a22)}.disc .zone{background:linear-gradient(150deg,#f3f6f8,#c5cfd8 55%,#98a5b1)}
+.zone b{display:block;font-size:26px;line-height:1.2;font-weight:800}.zone .soft{color:#33290f;margin-top:4px}.disc .zone .soft{color:#26303a}
+.disc h2{color:var(--disc)}.in{font-weight:800}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:18px;margin-block:0}
+dt{color:var(--soft);font-size:14px}dd{margin:0;font-size:23px;font-weight:800;color:var(--gold)}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);padding-block:11px}.row strong{display:block;font-size:17px}
+.row b{font-size:20px;font-weight:800;text-align:right;flex:none}.up{color:#7fd69a}.down{color:var(--hot)}.on{color:var(--gold)}
+#kzNow{font-size:20px;font-weight:600}
+.tag{flex:none;border:1px solid var(--line);border-radius:20px;padding:3px 11px;font-size:14px;font-weight:600;color:var(--soft)}.tag.untouched{background:var(--gold);border-color:var(--gold);color:#1b1406}.tag.being{border-color:var(--hot);color:var(--hot)}
+.now{color:#1b1406;background:#f6efdc;border-radius:8px;padding:6px 12px;font-weight:800;margin-block:4px}
+</style></head><body>
+<header class="band top"><h1>Gold day sheet</h1><p class="big" id="price"></p><p id="where"></p><p class="soft" id="when"></p><p id="old" hidden></p><div class="gauge"><div class="track"><i id="mark"></i></div><div class="ends"><span>Discount</span><span>Premium</span></div></div><svg id="chart" role="img" aria-label="1H gold candles with premium and discount order blocks"></svg></header>
+<section class="band"><div class="duo"><div><h2>Killzones</h2><p id="kzNow"></p><div id="kz"></div></div><div><h2>Trend bias</h2><div id="bias"></div></div></div></section>
+<section class="band"><h2>High impact news today</h2><p id="count"></p><ul class="news" id="today"></ul><h2 style="margin-top:28px" id="nextH">Coming up</h2><ul class="news" id="next"></ul><p class="soft" style="margin-top:14px">All times are Maldives time. Red means high impact.</p></section>
+<section class="band"><div class="zones"><div class="prem"><h2>Premium zone, 1H order blocks</h2><div id="premium"></div></div><div class="disc"><h2>Discount zone, 1H order blocks</h2><div id="discount"></div></div></div></section>
+<section class="band"><h2>Liquidity levels</h2><div id="liq"></div><p class="soft" style="margin-top:12px">Swept means price went past the level and a 15m candle closed back within 3 candles. Broken means it did not. Equal highs and lows appear only while untouched.</p></section>
+<section class="band top"><h2>Key levels</h2><dl id="levels"></dl></section>
+<footer class="band soft"><p>Premium is above the midpoint of the current 1H range and discount is below it. An order block is the last opposite candle before a move that broke structure. It is removed once a 1H candle closes through it.</p><p>Zones are worked out by a script from MT5 candles, so they can differ from your TradingView indicators. News is from the Forex Factory weekly calendar. These are areas to watch, not trade signals.</p></footer>
+<script src="data.js"></script>
+<script>(async()=>{
+// always ask for the newest data file; fall back to the copy already loaded
+let D=window.GOLD;
+try{const t=await(await fetch('data.js',{cache:'no-cache'})).text(),j=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));if(!D||j.updated>=D.updated)D=j}catch{}
+D.bias??=[];D.liq??=[];
+const $=i=>document.getElementById(i),TZ='Indian/Maldives';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const f=(t,o)=>new Intl.DateTimeFormat('en-GB',{timeZone:TZ,...o}).format(new Date(t*1000));
+const hm=t=>f(t,{hour:'2-digit',minute:'2-digit'}),day=t=>f(t,{weekday:'short',day:'numeric',month:'short'});
+const n=x=>x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const inside=z=>D.price<=z.top&&D.price>=z.bot;
+const half=D.price>D.mid?'premium':'discount';
+$('price').textContent=n(D.price);$('where').textContent=`In the ${half} half of the 1H range`;$('mark').style.left=Math.max(1,Math.min(99,(D.price-D.rangeLow)/(D.rangeHigh-D.rangeLow)*100))+'%';
+$('when').textContent=`Price from ${day(D.priceAt)}, ${hm(D.priceAt)}`;
+$('levels').innerHTML=[['Range high',D.rangeHigh],['Midpoint',D.mid],['Range low',D.rangeLow],['Today high',D.dayHigh],['Today low',D.dayLow]].map(([a,b])=>`<div><dt>${a}</dt><dd>${n(b)}</dd></div>`).join('');
+for(const s of['premium','discount']){
+  const q=D.zones.filter(z=>z.side===s);
+  $(s).innerHTML=q.map(z=>`<div class="zone"><b>${n(z.bot)} to ${n(z.top)}</b>${inside(z)?'<div class="in">Price was inside at the last update</div>':`<div>${n(s==='premium'?z.bot-D.price:D.price-z.top)} away from price</div>`}<div class="soft">Formed ${day(z.formed)}, ${hm(z.formed)}. ${z.tapped?'Already tapped':'Not tapped yet'}. Fails on a 1H close ${s==='premium'?'above '+n(z.top):'below '+n(z.bot)}.</div></div>`).join('')||'<p>No valid order block here right now.</p>';
+}
+$('bias').innerHTML=D.bias.map(b=>`<div class="row"><div><strong>${esc(b.tf)}</strong><span class="soft">${b.since?'Since '+day(b.since)+', '+hm(b.since):'No clear break yet'}</span></div><b class="${b.dir>0?'up':b.dir<0?'down':''}">${b.dir>0?'Bullish':b.dir<0?'Bearish':'Unclear'}</b></div>`).join('')+`<p class="soft">${D.bias.every(b=>b.dir>0)||D.bias.every(b=>b.dir<0)?'Both timeframes agree.':'The timeframes disagree.'} Based on the last candle that closed through a swing.</p>`;
+{const li=l=>`<div class="row"><div><strong>${n(l.price)}</strong><span class="soft">${esc(l.name)}</span></div><span class="tag ${esc(l.status.split(' ')[0])}">${esc(l.status[0].toUpperCase()+l.status.slice(1))}</span></div>`;
+$('liq').innerHTML=D.liq.filter(l=>l.price>D.price).map(li).join('')+`<div class="now">Price ${n(D.price)}</div>`+D.liq.filter(l=>l.price<=D.price).map(li).join('');}
+// killzones are set in New York time, so daylight saving is handled
+const ny=(t,o)=>new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hourCycle:'h23',...o}).format(new Date(t*1000));
+const nyAt=(y,m,d,h)=>{const g=Date.UTC(y,m,d,h+5)/1000;return +ny(g,{hour:'2-digit'})===h?g:g-3600};
+function kz(now){
+  const[mo,da,yr]=ny(now,{year:'numeric',month:'numeric',day:'numeric'}).split('/').map(Number),out=[];
+  for(let k=0;k<8;k++){const u=new Date(Date.UTC(yr,mo-1,da+k)),w=u.getUTCDay(),md=(u.getUTCMonth()+1)+'-'+u.getUTCDate();
+    if(w===0||w===6||md==='12-25'||md==='1-1')continue;
+    for(const[name,h]of[['London',2],['New York',7]]){const a=nyAt(u.getUTCFullYear(),u.getUTCMonth(),u.getUTCDate(),h);if(a+10800>now)out.push({name,a,b:a+10800})}}
+  return out.sort((x,y)=>x.a-y.a);
+}
+const left=s=>{const m=Math.max(1,Math.ceil(s/60));return(m>=60?Math.floor(m/60)+'h ':'')+m%60+'m'};
+const item=(e,d)=>`<li class="${e.impact==='High'?'hi':''}"><b>${e.impact==='Holiday'?'Off':hm(e.t)}</b><strong>${esc(e.name)}</strong><span class="soft">${d?day(e.t)+'. ':''}${e.impact==='Holiday'?'US holiday':esc(e.impact)+' impact'}${e.forecast?'. Forecast '+esc(e.forecast):''}${e.previous?'. Previous '+esc(e.previous):''}</span></li>`;
+function tick(){
+  const now=Date.now()/1000,k=day(now),t=D.news.filter(e=>day(e.t)===k),h=t.filter(e=>e.impact==='High');
+  $('today').innerHTML=t.map(e=>item(e)).join('');
+  const later=D.news.filter(e=>e.t>now&&day(e.t)!==k);
+  $('next').innerHTML=later.map(e=>item(e,1)).join('');$('nextH').hidden=!later.length;
+  const nx=D.news.find(e=>e.impact==='High'&&e.t>now),covered=D.news.length&&now-D.updated<3*86400;
+  let s=h.length?'':covered?'No high impact US news today. ':'The calendar needs an update. ';
+  if(nx){const m=Math.floor((nx.t-now)/60);s+=`Next high impact: ${nx.name}, in ${m>=60?Math.floor(m/60)+'h ':''}${m%60}m.`}
+  $('count').textContent=s;
+  const K=kz(now),c=K[0];$('kzNow').textContent=c.a<=now?`${c.name} is open. Closes in ${left(c.b-now)}.`:`${c.name} opens in ${left(c.a-now)}.`;
+  $('kz').innerHTML=K.slice(0,2).map(z=>`<div class="row"><div><strong>${z.name}</strong><span class="soft">${day(z.a)}, ${hm(z.a)} to ${hm(z.b)}</span></div><b class="${z.a<=now?'on':''}">${z.a<=now?'Open':'in '+left(z.a-now)}</b></div>`).join('');
+  const age=(now-D.priceAt)/3600;$('old').hidden=age<2;$('old').textContent=`Price and zones are ${age<48?Math.floor(age)+' hours':Math.floor(age/24)+' days'} old. Check your chart before using them.`;
+}
+tick();setInterval(tick,30000);
+function draw(){
+  const v=$('chart'),W=v.clientWidth,H=v.clientHeight,R=62,C=D.candles.slice(W<600?-70:-120);
+  const lo=Math.min(...C.map(c=>c[3]),...D.zones.map(z=>z.bot))-6,hi=Math.max(...C.map(c=>c[2]),D.mid)+6;
+  const y=p=>10+(hi-p)/(hi-lo)*(H-20),w=(W-R)/C.length;let s='';
+  for(const z of D.zones){if(z.bot>hi)continue;const a=y(Math.min(z.top,hi)),b=y(z.bot),c=z.side==='premium'?'--prem':'--disc';s+=`<rect x="0" y="${a}" width="${W-R}" height="${Math.max(3,b-a)}" fill="var(${c})" opacity=".28"/>`}
+  s+=`<line x1="0" x2="${W-R}" y1="${y(D.mid)}" y2="${y(D.mid)}" stroke="var(--soft)" stroke-dasharray="5 5"/>`;
+  C.forEach((c,i)=>{const x=i*w+w/2,u=c[4]>=c[1],a=y(Math.max(c[1],c[4])),b=y(Math.min(c[1],c[4]));s+=`<line x1="${x}" x2="${x}" y1="${y(c[2])}" y2="${y(c[3])}" stroke="${u?'#f0c652':'#8f7c50'}"/><rect x="${x-w*.35}" y="${a}" width="${w*.7}" height="${Math.max(1,b-a)}" fill="${u?'#f0c652':'#2a2314'}" stroke="${u?'#f0c652':'#8f7c50'}" stroke-width=".8"/>`});
+  s+=`<line x1="0" x2="${W-R}" y1="${y(D.price)}" y2="${y(D.price)}" stroke="#fff" stroke-width="1.5"/>`;
+  const L=[[D.price,'--ink'],[D.mid,'--soft'],...D.zones.filter(z=>z.bot<hi).map(z=>[(Math.min(z.top,hi)+z.bot)/2,z.side==='premium'?'--prem':'--disc',z.side==='premium'?'Premium':'Discount'])];
+  const used=[];for(const[p,c,t]of L){const q=y(p)+4;if(used.some(u=>Math.abs(u-q)<15))continue;used.push(q);s+=`<text x="${W-R+5}" y="${q}" fill="var(${c})">${t||p.toFixed(1)}</text>`}
+  v.innerHTML=s;
+}
+const ro=new ResizeObserver(draw);ro.observe($('chart'));
+})()</script></body></html>
