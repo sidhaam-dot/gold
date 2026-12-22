@@ -1,56 +1,81 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Daily Gold</title>
-<meta name="claude:search" content="Daily Gold, a phone-friendly gold (XAUUSD) page. Black and gold in style, it lists today's high impact US news in Maldives time with a countdown, and shows a 1H candle chart with the premium and discount order block zones, the midpoint a killzone countdown, 4H and 1H trend bias, and liquidity levels marked untouched, swept or broken. Also known as a gold trading dashboard or daily levels page.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<meta name="description" content="Daily gold (XAUUSD) dashboard: price, 1H order block zones, high impact news, killzones, trend bias, liquidity levels and session ranges, in Maldives time.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101014">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0b0a08;--card:#17140e;--ink:#f6efdc;--soft:#b9ad90;--gold:#e8bf4f;--prem:#f0c652;--disc:#c9d3dc;--hot:#ff6a55;--line:#3d3320}
+:root{color-scheme:dark;--bg:#101014;--card:#1b1b22;--in:#26262f;--line:#34343f;--ink:#f5f3fa;--soft:#aeaabd;
+--asia:#8a63e8;--lon:#e2528f;--ny:#d98524;--oth:#6b6779;--prem:#f2c14b;--disc:#4db4f0;--up:#43d18c;--down:#ff6b74}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Overpass,system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
-.band{padding:26px max(5vw,16px)}.band>*{max-width:1100px;margin-inline:auto}
-.top{background:radial-gradient(120% 90% at 85% 0,#4a3710 0,#1d160a 45%,#0b0a08 100%);border-bottom:1px solid var(--line)}
-h1,h2{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold)}
-h1{font-size:clamp(32px,8vw,46px);line-height:1.05;margin:0 auto 14px}
-h2{font-size:23px;line-height:1.2;margin-block:0 14px}
-p{margin-block:0 10px}.soft{color:var(--soft);font-size:14px}
-.big{font-size:clamp(52px,16vw,88px);line-height:1;font-weight:800;margin-bottom:6px;color:var(--gold);background:linear-gradient(170deg,#fff3c4 5%,#ecc65a 45%,#a8791c 95%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.gauge{margin-block:18px 20px}.track{position:relative;height:14px;border-radius:7px;background:linear-gradient(90deg,#7d8a95,#d5dde4 49.6%,#0b0a08 49.6% 50.4%,#f7dc84 50.4%,#b07d18)}
-.track i{position:absolute;top:-6px;width:6px;height:26px;margin-left:-3px;border-radius:3px;background:#fff;box-shadow:0 0 0 3px #0b0a08}
-.ends{display:flex;justify-content:space-between;margin-top:10px;font-weight:600;font-size:15px}.ends :first-child{color:var(--disc)}.ends :last-child{color:var(--prem)}
-#old{background:var(--hot);color:#1a0704;padding:10px 14px;border-radius:8px;font-weight:600}
-svg{display:block;width:100%;height:340px}svg text{font:600 13px Overpass,system-ui,sans-serif}
-.news{display:grid;gap:10px;margin-block:0;padding:0;list-style:none}
-.news li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:2px 14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
-.news b{font-size:22px;line-height:1.2;font-weight:800;color:var(--gold)}.news .hi{border-color:var(--hot)}.news .hi b{color:var(--hot)}
-.news strong{font-size:17px}.news span{grid-column:2}
-.zones{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px}
-.zone{border-radius:14px;padding:18px;margin-bottom:12px;color:#1b1406}
-.prem .zone{background:linear-gradient(150deg,#fbe59a,#e0b040 55%,#bd8a22)}.disc .zone{background:linear-gradient(150deg,#f3f6f8,#c5cfd8 55%,#98a5b1)}
-.zone b{display:block;font-size:26px;line-height:1.2;font-weight:800}.zone .soft{color:#33290f;margin-top:4px}.disc .zone .soft{color:#26303a}
-.disc h2{color:var(--disc)}.in{font-weight:800}
-dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:18px;margin-block:0}
-dt{color:var(--soft);font-size:14px}dd{margin:0;font-size:23px;font-weight:800;color:var(--gold)}
-.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);padding-block:11px}.row strong{display:block;font-size:17px}
-.row b{font-size:20px;font-weight:800;text-align:right;flex:none}.up{color:#7fd69a}.down{color:var(--hot)}.on{color:var(--gold)}
-#kzNow{font-size:20px;font-weight:600}
-.tag{flex:none;border:1px solid var(--line);border-radius:20px;padding:3px 11px;font-size:14px;font-weight:600;color:var(--soft)}.tag.untouched{background:var(--gold);border-color:var(--gold);color:#1b1406}.tag.being{border-color:var(--hot);color:var(--hot)}
-.now{color:#1b1406;background:#f6efdc;border-radius:8px;padding:6px 12px;font-weight:800;margin-block:4px}
-</style></head><body>
-<header class="band top"><h1>Daily Gold</h1><p class="big" id="price"></p><p id="where"></p><p class="soft" id="when"></p><p id="old" hidden></p><div class="gauge"><div class="track"><i id="mark"></i></div><div class="ends"><span>Discount</span><span>Premium</span></div></div><svg id="chart" role="img" aria-label="1H gold candles with premium and discount order blocks"></svg></header>
-<section class="band"><div class="duo"><div><h2>Killzones</h2><p id="kzNow"></p><div id="kz"></div></div><div><h2>Trend bias</h2><div id="bias"></div></div></div></section>
-<section class="band"><h2>High impact news today</h2><p id="count"></p><ul class="news" id="today"></ul><h2 style="margin-top:28px" id="nextH">Coming up</h2><ul class="news" id="next"></ul><p class="soft" style="margin-top:14px">All times are Maldives time. Red means high impact.</p></section>
-<section class="band"><div class="zones"><div class="prem"><h2>Premium zone, 1H order blocks</h2><div id="premium"></div></div><div class="disc"><h2>Discount zone, 1H order blocks</h2><div id="discount"></div></div></div></section>
-<section class="band"><h2>Liquidity levels</h2><div id="liq"></div><p class="soft" style="margin-top:12px">Swept means price went past the level and a 15m candle closed back within 3 candles. Broken means it did not. Equal highs and lows appear only while untouched.</p></section>
-<section class="band top"><h2>Key levels</h2><dl id="levels"></dl></section>
-<footer class="band soft"><p>Premium is above the midpoint of the current 1H range and discount is below it. An order block is the last opposite candle before a move that broke structure. It is removed once a 1H candle closes through it.</p><p>Zones are worked out by a script from MT5 candles, so they can differ from your TradingView indicators. News is from the Forex Factory weekly calendar. These are areas to watch, not trade signals.</p></footer>
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Poppins,system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+.wrap{max-width:1280px;margin:auto;padding:18px max(14px,env(safe-area-inset-left)) 28px}
+h1,h2,p,ul,dl,dd{margin:0;padding:0}ul{list-style:none}
+h1{font-size:24px;line-height:1.2;font-weight:700}h2{font-size:17px;line-height:1.3;font-weight:600}
+.soft{color:var(--soft);font-size:13px}.up{color:var(--up)}.down{color:var(--down)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.grid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.card{background:var(--card);border-radius:18px;padding:18px;display:flex;flex-direction:column}.card>*{flex:none}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+#old{background:var(--down);color:#25060a;padding:10px 14px;border-radius:12px;font-weight:600;margin-bottom:16px}
+.hero{background:radial-gradient(110% 130% at 100% 0,#a8327e 0,#5b34a8 38%,#231b3d 78%,#1b1b22 100%)}
+.hero .soft{color:#d6cfe8}.big{font-size:clamp(44px,13vw,64px);line-height:1.1;font-weight:700;letter-spacing:-.02em}
+.chg{align-self:flex-start;margin:6px 0 2px;padding:4px 12px;border-radius:20px;background:#0d0b16b3;font-weight:600}
+.hero .track{margin-top:auto}.hero #where{margin-bottom:22px}.track{position:relative;height:10px;border-radius:5px;margin-top:22px;background:linear-gradient(90deg,var(--disc) 49.6%,#101014 49.6% 50.4%,var(--prem) 50.4%)}
+.track i{position:absolute;top:-6px;width:8px;height:22px;margin-left:-4px;border-radius:4px;background:#fff;box-shadow:0 0 0 3px #231b3d}
+.ends{display:flex;justify-content:space-between;margin-top:10px;font-size:13px;font-weight:500}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:var(--in);border-radius:14px;padding:12px 14px}.tile dd{font-size:19px;font-weight:600;line-height:1.3}.tile dt{color:var(--soft);font-size:13px}
+.seg{display:flex;background:var(--in);border-radius:22px;padding:4px}.seg button{border:0;background:none;color:var(--soft);font:500 13px Poppins,system-ui,sans-serif;padding:8px 14px;border-radius:18px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:#17151f}button:focus-visible,summary:focus-visible,svg:focus-visible{outline:2px solid var(--prem);outline-offset:2px}
+svg{display:block;width:100%;touch-action:pan-y}svg text{font:500 12px Poppins,system-ui,sans-serif;fill:var(--soft)}svg .v{fill:var(--ink);font-weight:600}
+#chart{height:340px}#bars,#hours{height:230px}.card>#chart,.card>#bars,.card>#hours{flex:1 0 auto}#gauge{height:170px}#donut{height:210px}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--soft)}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;flex:none}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0}.row+.row{border-top:1px solid var(--line)}
+.row strong{display:block;font-weight:600}.row b{font-weight:600;text-align:right;flex:none}
+.kz{border-radius:14px;padding:14px;color:#fff;margin-top:10px}.kz.London{background:linear-gradient(120deg,#b52f6a,#7b2a86)}.kz.New{background:linear-gradient(120deg,#a85a0c,#a8335c)}
+.kz .t{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:16px}.kz p{font-size:13px}.kz .pr{height:6px;border-radius:3px;background:#0005;margin-top:10px}.kz .pr i{display:block;height:100%;border-radius:3px;background:#fff}
+.bias{display:grid;grid-template-columns:1fr 1fr;gap:10px}.bias div{background:var(--in);border-radius:14px;padding:12px 14px}.bias b{display:block;font-size:17px;font-weight:600}
+.news li{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:2px 10px;align-items:start;padding:11px 0}.news li+li{border-top:1px solid var(--line)}
+.news time{font-weight:600;font-size:16px}.news strong{font-weight:600}.news .soft{grid-column:2/-1}.news .past{opacity:.62}
+.chip{flex:none;border-radius:20px;padding:3px 11px;font-size:13px;font-weight:500;background:var(--in);color:var(--soft)}
+.chip.High{background:#5a1f2b;color:#ffb3b8}.chip.Medium{background:#4d3512;color:#ffd58f}
+.chip.untouched{background:#3a2c66;color:#d5c5ff}.chip.swept{background:#17452f;color:#9ff0c4}.chip.being{background:#5a1f2b;color:#ffb3b8}
+.sub{margin:16px 0 4px;font-size:14px;font-weight:600;color:var(--soft)}
+.zone{background:var(--in);border-radius:14px;padding:14px;margin-top:10px;border-left:5px solid var(--c)}.zone b{display:block;font-size:19px;font-weight:600}.in{font-weight:600;color:var(--down)}
+.now{background:var(--ink);color:#17151f;border-radius:10px;padding:6px 12px;font-weight:600;margin:4px 0}.now+.row{border-top:0}
+details{margin-top:12px;font-size:13px;color:var(--soft)}summary{cursor:pointer;padding:6px 0}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:right;padding:5px 8px;border-top:1px solid var(--line);font-weight:400}th:first-child,td:first-child{text-align:left}
+.two{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+#tip{position:fixed;z-index:9;pointer-events:none;background:#08080b;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px;max-width:220px}
+footer{margin-top:20px;display:grid;gap:8px}
+[hidden]{display:none!important}
+@media(min-width:700px){.two{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(12,minmax(0,1fr))}.c3{grid-column:span 3}.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c8{grid-column:span 8}.c7{grid-column:span 7}}
+</style></head><body><div class="wrap">
+<header class="bar"><h1>Daily Gold</h1><p class="soft" id="when"></p></header>
+<p id="old" hidden></p>
+<main class="grid">
+<section class="card hero c5"><p class="soft">Gold, XAUUSD</p><p class="big" id="price"></p><p class="chg" id="chg"></p><p id="where"></p><div class="track"><i id="mark"></i></div><div class="ends"><span>Discount</span><span>Premium</span></div></section>
+<section class="card c4"><h2>Daily range used</h2><svg id="gauge" role="img"></svg><p style="text-align:center" id="gaugeT"></p></section>
+<section class="card c3"><div class="hd"><h2>Killzones</h2></div><p id="kzNow"></p><div id="kz"></div></section>
+<section class="card c8"><div class="hd"><div><h2>1H chart</h2><div class="key" style="margin-top:6px"><span><i class="dot" style="background:var(--prem)"></i>Premium zone</span><span><i class="dot" style="background:var(--disc)"></i>Discount zone</span></div></div><div class="seg" id="span"><button data-n="24">1 day</button><button data-n="70">3 days</button><button data-n="120">5 days</button></div></div><svg id="chart" role="img" aria-label="1H gold candles with premium and discount order blocks"></svg></section>
+<section class="card c4"><div class="hd"><h2>High impact news today</h2></div><p id="count"></p><ul class="news" id="today"></ul><h3 class="sub" id="nextH">Coming up</h3><ul class="news" id="next"></ul></section>
+<section class="card c4"><div class="hd"><h2>Trend bias</h2></div><div class="bias" id="bias"></div><p class="soft" id="biasT" style="margin-top:12px"></p></section>
+<section class="card c8"><div class="hd"><div><h2>1H order block zones</h2></div></div><div class="two"><div style="--c:var(--prem)"><p class="sub" style="margin-top:0">Premium, above the midpoint</p><div id="premium"></div></div><div style="--c:var(--disc)"><p class="sub" style="margin-top:0">Discount, below the midpoint</p><div id="discount"></div></div></div></section>
+<section class="card c7" id="sesC"><div class="hd"><div><h2>Session ranges</h2><p class="soft">Dollars from high to low, last 7 trading days</p></div><div class="key" id="sesK"></div></div><svg id="bars" role="img" aria-label="Range of the Asian, London and New York sessions for the last 7 trading days"></svg><details><summary>Show the numbers</summary><div class="tw" id="barsT"></div></details></section>
+<section class="card c5" id="madeC"><h2>When the day's high and low form</h2><p class="soft" id="madeS"></p><svg id="donut" role="img" aria-label="Share of daily highs and lows formed in each session"></svg><div id="madeK"></div></section>
+<section class="card c7" id="hourC"><h2>Busiest hours</h2><p class="soft" id="hourS"></p><svg id="hours" role="img" aria-label="Average 1H candle size by hour of the day"></svg><details><summary>Show the numbers</summary><div class="tw" id="hoursT"></div></details></section>
+<section class="card c5"><h2 style="margin-bottom:14px">Key levels</h2><dl class="tiles" id="levels"></dl></section>
+<section class="card" style="grid-column:1/-1"><div class="hd"><h2>Liquidity levels</h2></div><div class="two"><div><p class="sub" style="margin-top:0">Above price</p><div id="liqA"></div></div><div><p class="sub" style="margin-top:0">Below price</p><div id="liqB"></div></div></div><p class="soft" style="margin-top:12px">Swept means price went past the level and a 15m candle closed back within 3 candles. Broken means it did not. Equal highs and lows appear only while untouched.</p></section>
+</main>
+<footer class="soft"><p>All times are Maldives time. Premium is above the midpoint of the current 1H range and discount is below it. An order block is the last opposite candle before a move that broke structure. It is removed once a 1H candle closes through it.</p><p>Everything is worked out by a script from MT5 candles, so it can differ from your TradingView indicators. News is from the Forex Factory weekly calendar. These are areas to watch, not trade signals.</p></footer>
+</div><div id="tip" hidden></div>
 <script src="data.js"></script>
 <script>(async()=>{
 // always ask for the newest data file; fall back to the copy already loaded
 let D=window.GOLD;
 try{const t=await(await fetch('data.js',{cache:'no-cache'})).text(),j=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));if(!D||j.updated>=D.updated)D=j}catch{}
-D.bias??=[];D.liq??=[];
+D.bias??=[];D.liq??=[];const S=D.stats;
 const $=i=>document.getElementById(i),TZ='Indian/Maldives';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const f=(t,o)=>new Intl.DateTimeFormat('en-GB',{timeZone:TZ,...o}).format(new Date(t*1000));
@@ -60,14 +85,17 @@ const inside=z=>D.price<=z.top&&D.price>=z.bot;
 const half=D.price>D.mid?'premium':'discount';
 $('price').textContent=n(D.price);$('where').textContent=`In the ${half} half of the 1H range`;$('mark').style.left=Math.max(1,Math.min(99,(D.price-D.rangeLow)/(D.rangeHigh-D.rangeLow)*100))+'%';
 $('when').textContent=`Price from ${day(D.priceAt)}, ${hm(D.priceAt)}`;
-$('levels').innerHTML=[['Range high',D.rangeHigh],['Midpoint',D.mid],['Range low',D.rangeLow],['Today high',D.dayHigh],['Today low',D.dayLow]].map(([a,b])=>`<div><dt>${a}</dt><dd>${n(b)}</dd></div>`).join('');
+const sg=x=>(x<0?'-':'+')+n(Math.abs(x));
+if(S){const c=D.price-S.prevClose;$('chg').className='chg '+(c<0?'down':'up');$('chg').textContent=`${c<0?'▼':'▲'} ${sg(c)} (${sg(c/S.prevClose*100)}%) today`}else $('chg').hidden=true;
+$('levels').innerHTML=[['Today high',D.dayHigh],['Today low',D.dayLow],['Yesterday high',D.pdh],['Yesterday low',D.pdl],...(S?[['This week high',S.weekHigh],['This week low',S.weekLow]]:[]),['1H range high',D.rangeHigh],['1H range low',D.rangeLow],['Midpoint',D.mid],...(S?[['Since last week',sg(D.price-S.weekClose)]]:[])].map(([a,b])=>`<div class="tile"><dt>${a}</dt><dd>${typeof b==='number'?n(b):b}</dd></div>`).join('');
 for(const s of['premium','discount']){
   const q=D.zones.filter(z=>z.side===s);
   $(s).innerHTML=q.map(z=>`<div class="zone"><b>${n(z.bot)} to ${n(z.top)}</b>${inside(z)?'<div class="in">Price was inside at the last update</div>':`<div>${n(s==='premium'?z.bot-D.price:D.price-z.top)} away from price</div>`}<div class="soft">Formed ${day(z.formed)}, ${hm(z.formed)}. ${z.tapped?'Already tapped':'Not tapped yet'}. Fails on a 1H close ${s==='premium'?'above '+n(z.top):'below '+n(z.bot)}.</div></div>`).join('')||'<p>No valid order block here right now.</p>';
 }
-$('bias').innerHTML=D.bias.map(b=>`<div class="row"><div><strong>${esc(b.tf)}</strong><span class="soft">${b.since?'Since '+day(b.since)+', '+hm(b.since):'No clear break yet'}</span></div><b class="${b.dir>0?'up':b.dir<0?'down':''}">${b.dir>0?'Bullish':b.dir<0?'Bearish':'Unclear'}</b></div>`).join('')+`<p class="soft">${D.bias.every(b=>b.dir>0)||D.bias.every(b=>b.dir<0)?'Both timeframes agree.':'The timeframes disagree.'} Based on the last candle that closed through a swing.</p>`;
-{const li=l=>`<div class="row"><div><strong>${n(l.price)}</strong><span class="soft">${esc(l.name)}</span></div><span class="tag ${esc(l.status.split(' ')[0])}">${esc(l.status[0].toUpperCase()+l.status.slice(1))}</span></div>`;
-$('liq').innerHTML=D.liq.filter(l=>l.price>D.price).map(li).join('')+`<div class="now">Price ${n(D.price)}</div>`+D.liq.filter(l=>l.price<=D.price).map(li).join('');}
+$('bias').innerHTML=D.bias.map(b=>`<div><span class="soft">${esc(b.tf)}</span><b class="${b.dir>0?'up':b.dir<0?'down':''}">${b.dir>0?'▲ Bullish':b.dir<0?'▼ Bearish':'Unclear'}</b><span class="soft">${b.since?f(b.since,{day:'numeric',month:'short'})+', '+hm(b.since):'no clear break'}</span></div>`).join('');
+{const u=D.bias.filter(b=>b.dir>0).length,d=D.bias.filter(b=>b.dir<0).length,N=D.bias.length;$('biasT').textContent=(u===N||d===N?`All ${N} timeframes are ${u?'bullish':'bearish'}.`:`${d} of ${N} bearish, ${u} of ${N} bullish.`)+' Times show the candle that last closed through a swing.'}
+{const li=l=>`<div class="row"><div><strong>${n(l.price)}</strong><span class="soft">${esc(l.name)}, ${n(Math.abs(l.price-D.price))} away</span></div><span class="chip ${esc(l.status.split(' ')[0])}">${esc(l.status[0].toUpperCase()+l.status.slice(1))}</span></div>`,no='<p class="soft">None right now.</p>';
+$('liqA').innerHTML=D.liq.filter(l=>l.price>D.price).reverse().map(li).join('')||no;$('liqB').innerHTML=D.liq.filter(l=>l.price<=D.price).map(li).join('')||no}
 // killzones are set in New York time, so daylight saving is handled
 const ny=(t,o)=>new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hourCycle:'h23',...o}).format(new Date(t*1000));
 const nyAt=(y,m,d,h)=>{const g=Date.UTC(y,m,d,h+5)/1000;return +ny(g,{hour:'2-digit'})===h?g:g-3600};
@@ -79,32 +107,87 @@ function kz(now){
   return out.sort((x,y)=>x.a-y.a);
 }
 const left=s=>{const m=Math.max(1,Math.ceil(s/60));return(m>=60?Math.floor(m/60)+'h ':'')+m%60+'m'};
-const item=(e,d)=>`<li class="${e.impact==='High'?'hi':''}"><b>${e.impact==='Holiday'?'Off':hm(e.t)}</b><strong>${esc(e.name)}</strong><span class="soft">${d?day(e.t)+'. ':''}${e.impact==='Holiday'?'US holiday':esc(e.impact)+' impact'}${e.forecast?'. Forecast '+esc(e.forecast):''}${e.previous?'. Previous '+esc(e.previous):''}</span></li>`;
+const item=(e,d,now)=>`<li class="${!d&&e.impact!=='Holiday'&&e.t<now?'past':''}"><time>${e.impact==='Holiday'?'Off':hm(e.t)}</time><strong>${esc(e.name)}</strong><span class="chip ${esc(e.impact)}">${esc(e.impact)}</span><span class="soft">${[d?day(e.t):'',e.impact==='Holiday'?'US holiday':'',e.forecast?'Forecast '+esc(e.forecast):'',e.previous?'Previous '+esc(e.previous):'',!d&&e.impact!=='Holiday'&&e.t<now?'Released':''].filter(Boolean).join('. ')}</span></li>`;
 function tick(){
   const now=Date.now()/1000,k=day(now),t=D.news.filter(e=>day(e.t)===k),h=t.filter(e=>e.impact==='High');
-  $('today').innerHTML=t.map(e=>item(e)).join('');
+  $('today').innerHTML=t.map(e=>item(e,0,now)).join('');
   const later=D.news.filter(e=>e.t>now&&day(e.t)!==k);
-  $('next').innerHTML=later.map(e=>item(e,1)).join('');$('nextH').hidden=!later.length;
+  $('next').innerHTML=later.map(e=>item(e,1,now)).join('');$('nextH').hidden=!later.length;
   const nx=D.news.find(e=>e.impact==='High'&&e.t>now),covered=D.news.length&&now-D.updated<3*86400;
   let s=h.length?'':covered?'No high impact US news today. ':'The calendar needs an update. ';
   if(nx){const m=Math.floor((nx.t-now)/60);s+=`Next high impact: ${nx.name}, in ${m>=60?Math.floor(m/60)+'h ':''}${m%60}m.`}
   $('count').textContent=s;
   const K=kz(now),c=K[0];$('kzNow').textContent=c.a<=now?`${c.name} is open. Closes in ${left(c.b-now)}.`:`${c.name} opens in ${left(c.a-now)}.`;
-  $('kz').innerHTML=K.slice(0,2).map(z=>`<div class="row"><div><strong>${z.name}</strong><span class="soft">${day(z.a)}, ${hm(z.a)} to ${hm(z.b)}</span></div><b class="${z.a<=now?'on':''}">${z.a<=now?'Open':'in '+left(z.a-now)}</b></div>`).join('');
+  $('kz').innerHTML=K.slice(0,2).map(z=>{const o=z.a<=now;return`<div class="kz ${z.name.split(' ')[0]}"><div class="t"><span>${z.name}</span><span>${o?'Open':'in '+left(z.a-now)}</span></div><p>${day(z.a)}, ${hm(z.a)} to ${hm(z.b)}</p>${o?`<div class="pr"><i style="width:${(now-z.a)/108}%"></i></div>`:''}</div>`}).join('');
   const age=(now-D.priceAt)/3600;$('old').hidden=age<2;$('old').textContent=`Price and zones are ${age<48?Math.floor(age)+' hours':Math.floor(age/24)+' days'} old. Check your chart before using them.`;
 }
 tick();setInterval(tick,30000);
-function draw(){
-  const v=$('chart'),W=v.clientWidth,H=v.clientHeight,R=62,C=D.candles.slice(W<600?-70:-120);
-  const lo=Math.min(...C.map(c=>c[3]),...D.zones.map(z=>z.bot))-6,hi=Math.max(...C.map(c=>c[2]),D.mid)+6;
-  const y=p=>10+(hi-p)/(hi-lo)*(H-20),w=(W-R)/C.length;let s='';
-  for(const z of D.zones){if(z.bot>hi)continue;const a=y(Math.min(z.top,hi)),b=y(z.bot),c=z.side==='premium'?'--prem':'--disc';s+=`<rect x="0" y="${a}" width="${W-R}" height="${Math.max(3,b-a)}" fill="var(${c})" opacity=".28"/>`}
-  s+=`<line x1="0" x2="${W-R}" y1="${y(D.mid)}" y2="${y(D.mid)}" stroke="var(--soft)" stroke-dasharray="5 5"/>`;
-  C.forEach((c,i)=>{const x=i*w+w/2,u=c[4]>=c[1],a=y(Math.max(c[1],c[4])),b=y(Math.min(c[1],c[4]));s+=`<line x1="${x}" x2="${x}" y1="${y(c[2])}" y2="${y(c[3])}" stroke="${u?'#f0c652':'#8f7c50'}"/><rect x="${x-w*.35}" y="${a}" width="${w*.7}" height="${Math.max(1,b-a)}" fill="${u?'#f0c652':'#2a2314'}" stroke="${u?'#f0c652':'#8f7c50'}" stroke-width=".8"/>`});
-  s+=`<line x1="0" x2="${W-R}" y1="${y(D.price)}" y2="${y(D.price)}" stroke="#fff" stroke-width="1.5"/>`;
-  const L=[[D.price,'--ink'],[D.mid,'--soft'],...D.zones.filter(z=>z.bot<hi).map(z=>[(Math.min(z.top,hi)+z.bot)/2,z.side==='premium'?'--prem':'--disc',z.side==='premium'?'Premium':'Discount'])];
-  const used=[];for(const[p,c,t]of L){const q=y(p)+4;if(used.some(u=>Math.abs(u-q)<15))continue;used.push(q);s+=`<text x="${W-R+5}" y="${q}" fill="var(${c})">${t||p.toFixed(1)}</text>`}
+
+const tip=$('tip'),hide=()=>{tip.hidden=true};
+function show(e,h){tip.innerHTML=h;tip.hidden=false;const r=tip.getBoundingClientRect();tip.style.left=Math.max(8,Math.min(innerWidth-r.width-8,e.clientX-r.width/2))+'px';tip.style.top=(e.clientY-r.height-16<8?e.clientY+20:e.clientY-r.height-16)+'px'}
+// hover or tap anywhere in a column to see its numbers
+function hover(v,html,at){const go=e=>{const b=v.getBoundingClientRect(),i=at(e.clientX-b.left,e.clientY-b.top);i==null?hide():show(e,html(i))};v.onpointermove=v.onpointerdown=go;v.onpointerleave=hide}
+addEventListener('scroll',hide,{passive:true});
+let span=innerWidth<700?70:120;
+const mark=()=>document.querySelectorAll('#span button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===span));
+document.querySelectorAll('#span button').forEach(b=>b.onclick=()=>{span=+b.dataset.n;mark();candles()});mark();
+function candles(){
+  const v=$('chart'),W=v.clientWidth,H=v.clientHeight,R=64,B=22,C=D.candles.slice(-span);
+  const cl=Math.min(...C.map(c=>c[3])),ch=Math.max(...C.map(c=>c[2])),m=(ch-cl)*.35;
+  // zones close to the visible candles stretch the scale; far ones are left to the zone list
+  const Z=D.zones.filter(z=>z.bot<ch+m&&z.top>cl-m),lo=Math.min(cl,...Z.map(z=>Math.max(z.bot,cl-m)))-4,hi=Math.max(ch,...Z.map(z=>Math.min(z.top,ch+m)))+4;
+  const y=p=>6+(hi-p)/(hi-lo)*(H-B-12),w=(W-R)/C.length;let s='';
+  for(const z of Z){const a=y(Math.min(z.top,hi)),b=y(Math.max(z.bot,lo)),c=z.side==='premium'?'--prem':'--disc';s+=`<rect x="0" y="${a}" width="${W-R}" height="${Math.max(3,b-a)}" rx="4" fill="var(${c})" opacity=".24"/>`}
+  if(D.mid<hi&&D.mid>lo)s+=`<line x1="0" x2="${W-R}" y1="${y(D.mid)}" y2="${y(D.mid)}" stroke="var(--soft)" stroke-width="1.5" stroke-dasharray="6 4"/>`;
+  let ld=C[0]&&day(C[0][0]),lx=-99;
+  C.forEach((c,i)=>{const x=i*w+w/2,u=c[4]>=c[1],a=y(Math.max(c[1],c[4])),b=y(Math.min(c[1],c[4])),q=u?'var(--up)':'var(--down)',bw=Math.min(14,w*.7);s+=`<line x1="${x}" x2="${x}" y1="${y(c[2])}" y2="${y(c[3])}" stroke="${q}"/><rect x="${x-bw/2}" y="${a}" width="${bw}" height="${Math.max(1,b-a)}" rx="1" fill="${q}"/>`;
+    const k=day(c[0]);if(k!==ld){ld=k;if(x-lx>62&&x<W-R-26){lx=x;s+=`<text x="${x}" y="${H-4}" text-anchor="middle">${f(c[0],{weekday:'short',day:'numeric'})}</text>`}}});
+  s+=`<line x1="0" x2="${W-R}" y1="${y(D.price)}" y2="${y(D.price)}" stroke="#fff" stroke-width="1.5"/><rect x="${W-R+2}" y="${y(D.price)-11}" width="${R-2}" height="22" rx="6" fill="#fff"/><text x="${W-R/2+1}" y="${y(D.price)+4}" text-anchor="middle" style="fill:#17151f;font-weight:600">${D.price.toFixed(1)}</text>`;
+  const used=[y(D.price)+4];for(const[p,t]of[[D.mid,'Midpoint'],...Z.flatMap(z=>[[z.top,z.top.toFixed(1)],[z.bot,z.bot.toFixed(1)]])]){if(p>hi||p<lo)continue;const q=y(p)+4;if(used.some(u=>Math.abs(u-q)<17))continue;used.push(q);s+=`<text x="${W-R+6}" y="${q}">${t}</text>`}
   v.innerHTML=s;
+  hover(v,i=>{const c=C[i];return`<b>${day(c[0])}, ${hm(c[0])}</b><br>Open ${n(c[1])}<br>High ${n(c[2])}<br>Low ${n(c[3])}<br>Close ${n(c[4])}`},x=>x>W-R?null:Math.max(0,Math.min(C.length-1,Math.floor(x/w))));
 }
-const ro=new ResizeObserver(draw);ro.observe($('chart'));
+function gauge(){
+  const v=$('gauge'),W=v.clientWidth,H=v.clientHeight,r=Math.min(W/2-24,H-34),cx=W/2,cy=H-16,used=D.dayHigh-D.dayLow,pc=used/S.adr*100,MAX=150;
+  const pt=(p,q)=>{const a=Math.PI*(1-Math.min(p,MAX)/MAX);return[cx+q*Math.cos(a),cy-q*Math.sin(a)]},arc=(a,b)=>{const[x,y]=pt(a,r),[X,Y]=pt(b,r);return`M${x} ${y}A${r} ${r} 0 0 1 ${X} ${Y}`};
+  const[nx,ny2]=pt(pc,r-22),[tx,ty]=pt(100,r+15),[ux,uy]=pt(100,r-13);
+  v.setAttribute('aria-label',`${Math.round(pc)}% of the usual daily range used`);
+  v.innerHTML=`<defs><linearGradient id="gg"><stop stop-color="#8a63e8"/><stop offset=".6" stop-color="#e2528f"/><stop offset="1" stop-color="#f0a040"/></linearGradient></defs><path d="${arc(0,MAX)}" fill="none" stroke="var(--in)" stroke-width="22"/><path d="${arc(0,Math.max(1,pc))}" fill="none" stroke="url(#gg)" stroke-width="22"/><line x1="${ux}" y1="${uy}" x2="${tx-(tx-cx)*.03}" y2="${ty+(cy-ty)*.03}" stroke="#fff" stroke-width="2"/><text x="${tx+4}" y="${ty-2}">100%</text><line x1="${cx}" y1="${cy}" x2="${nx}" y2="${ny2}" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="8" fill="var(--ink)"/>`;
+  $('gaugeT').innerHTML=`<b style="font-size:24px;font-weight:600">${Math.round(pc)}%</b><br><span class="soft">Moved ${n(used)} today. A usual day is ${n(S.adr)} (14 day average).</span>`;
+}
+const SE=[['Asian','--asia'],['London','--lon'],['New York','--ny']],r0=x=>x==null?'None yet':x.toFixed(1);
+const nice=x=>{const k=x/3,p=10**Math.floor(Math.log10(k)),u=[1,2,2.5,5,10].find(q=>q*p>=k)*p;return u};
+const axis=(mx,W,H,L,B)=>{const u=nice(mx),top=Math.ceil(mx/u)*u,y=p=>10+(top-p)/top*(H-B-10);let s='';for(let p=0;p<=top+.01;p+=u)s+=`<line x1="${L}" x2="${W}" y1="${y(p)}" y2="${y(p)}" stroke="var(--line)"/><text x="${L-8}" y="${y(p)+4}" text-anchor="end">${+p.toFixed(1)}</text>`;return[s,y]};
+function bars(){
+  const v=$('bars'),W=v.clientWidth,H=v.clientHeight,L=34,B=24,Q=S.sessions,mx=Math.max(...Q.flatMap(q=>SE.map(([k])=>q[k]||0)));
+  let[s,y]=axis(mx,W,H,L,B);const g=(W-L)/Q.length,bw=Math.min(18,(g-10)/3-2);
+  s='<defs>'+SE.map(([,c])=>`<linearGradient id="g${c}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="var(${c})"/><stop offset="1" stop-color="var(${c})" stop-opacity=".55"/></linearGradient>`).join('')+'</defs>'+s;
+  Q.forEach((q,i)=>{const x0=L+g*i+g/2-(bw*3+4)/2;SE.forEach(([k,c],j)=>{if(q[k]==null)return;const x=x0+j*(bw+2),a=y(q[k]),b=y(0),R=Math.min(4,bw/2);s+=`<path d="M${x} ${b}V${a+R}q0 ${-R} ${R} ${-R}h${bw-2*R}q${R} 0 ${R} ${R}V${b}z" fill="url(#g${c})"/>`});s+=`<text x="${L+g*i+g/2}" y="${H-4}" text-anchor="middle">${i===Q.length-1&&day(q.t)===day(D.priceAt)?'Today':f(q.t,{weekday:'short'})}</text>`});
+  v.innerHTML=s;hover(v,i=>`<b>${day(Q[i].t)}</b>`+SE.map(([k,c])=>`<br><i class="dot" style="background:var(${c})"></i>${k} ${r0(Q[i][k])}${Q[i].open===k?' so far':''}`).join(''),x=>x<L?null:Math.min(Q.length-1,Math.floor((x-L)/g)));
+}
+function hours(){
+  const v=$('hours'),W=v.clientWidth,H=v.clientHeight,L=34,B=24,Q=S.hours,mx=Math.max(...Q.map(q=>q[1]));let[s,y]=axis(mx,W,H,L,B);
+  const g=(W-L-16)/(Q.length-1),P=Q.map((q,i)=>[L+8+g*i,y(q[1])]),line=P.map((p,i)=>(i?'L':'M')+p).join(''),pk=Q.findIndex(q=>q[1]===mx),h2=h=>String(h).padStart(2,'0')+':00';
+  s=`<defs><linearGradient id="hl"><stop stop-color="#8a63e8"/><stop offset=".55" stop-color="#e2528f"/><stop offset="1" stop-color="#d98524"/></linearGradient></defs>`+s+`<path d="${line}L${P.at(-1)[0]} ${y(0)}L${P[0][0]} ${y(0)}Z" fill="url(#hl)" opacity=".14"/><path d="${line}" fill="none" stroke="url(#hl)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${P[pk][0]}" cy="${P[pk][1]}" r="5" fill="var(--ink)" stroke="var(--card)" stroke-width="2"/><g id="cur"></g>`;
+  const st=W<460?4:2;Q.forEach((q,i)=>{if(i%st===0&&i<Q.length-1||i===0)s+=`<text x="${P[i][0]}" y="${H-4}" text-anchor="middle">${h2(q[0]).slice(0,W<460?5:5)}</text>`});
+  v.innerHTML=s;$('hourS').textContent=`Average 1H candle in dollars, last ${S.hourDays} days. Biggest: ${h2(Q[pk][0])} to ${h2((Q[pk][0]+1)%24)}, at ${mx.toFixed(1)}`;
+  hover(v,i=>{$('cur').innerHTML=`<line x1="${P[i][0]}" x2="${P[i][0]}" y1="10" y2="${y(0)}" stroke="var(--soft)"/><circle cx="${P[i][0]}" cy="${P[i][1]}" r="5" fill="#fff"/>`;return`<b>${h2(Q[i][0])} to ${h2((Q[i][0]+1)%24)}</b><br>Average ${Q[i][1].toFixed(1)}`},x=>Math.max(0,Math.min(Q.length-1,Math.round((x-L-8)/g))));
+}
+function donut(){
+  const v=$('donut'),W=v.clientWidth,H=v.clientHeight,cx=W/2,cy=H/2,r=78,T=Object.values(S.made).reduce((a,b)=>a+b,0);let a0=-Math.PI/2,s='';
+  const E=[...SE,['Other','--oth']],cum=[];
+  for(const[k,c]of E){const a1=a0+S.made[k]/T*2*Math.PI,gap=1/r;if(S.made[k]){const A=a0+gap,Z=a1-gap;s+=`<path d="M${cx+r*Math.cos(A)} ${cy+r*Math.sin(A)}A${r} ${r} 0 ${Z-A>Math.PI?1:0} 1 ${cx+r*Math.cos(Z)} ${cy+r*Math.sin(Z)}" fill="none" stroke="var(${c})" stroke-width="30"/>`}cum.push([a0,a1]);a0=a1}
+  const kz=Math.round((T-S.made.Other)/T*100);
+  v.innerHTML=s+`<text class="v" x="${cx}" y="${cy+4}" text-anchor="middle" style="font-size:26px">${kz}%</text><text x="${cx}" y="${cy+22}" text-anchor="middle">in a session</text>`;
+  hover(v,i=>`<b>${E[i][0]}</b><br>${S.made[E[i][0]]} of ${T}`,(x,y)=>{const d=Math.hypot(x-cx,y-cy);if(d<r-18||d>r+18)return null;let a=Math.atan2(y-cy,x-cx);if(a<-Math.PI/2)a+=2*Math.PI;const i=cum.findIndex(([p,q])=>a>=p&&a<q);return i<0?null:i});
+}
+if(S){
+  const u=Date.now()/1000,[mo,da,yr]=ny(u,{year:'numeric',month:'numeric',day:'numeric'}).split('/').map(Number),at=(h)=>hm(nyAt(yr,mo-1,da,h)),hrs={Asian:`${at(20)} to ${hm(nyAt(yr,mo-1,da,23)+3600)}`,London:`${at(2)} to ${at(5)}`,'New York':`${at(7)} to ${at(10)}`,Other:'all other hours'},T=Object.values(S.made).reduce((a,b)=>a+b,0);
+  $('sesK').innerHTML=SE.map(([k,c])=>`<span><i class="dot" style="background:var(${c})"></i>${k}</span>`).join('');
+  $('madeS').textContent=`Highs and lows of the last ${S.madeDays} finished days`;
+  $('madeK').innerHTML=[...SE,['Other','--oth']].map(([k,c])=>`<div class="row"><div><strong><i class="dot" style="background:var(${c})"></i>${k}</strong><span class="soft">${hrs[k]}</span></div><b>${S.made[k]} (${Math.round(S.made[k]/T*100)}%)</b></div>`).join('');
+  $('barsT').innerHTML='<table><tr><th>Day</th>'+SE.map(([k])=>`<th>${k}</th>`).join('')+'</tr>'+S.sessions.map(q=>`<tr><td>${day(q.t)}</td>`+SE.map(([k])=>`<td>${r0(q[k])}</td>`).join('')+'</tr>').join('')+'</table>';
+  $('hoursT').innerHTML='<table><tr><th>Hour from</th><th>Average candle</th></tr>'+S.hours.map(q=>`<tr><td>${String(q[0]).padStart(2,'0')}:00</td><td>${q[1].toFixed(1)}</td></tr>`).join('')+'</table>';
+}else for(const i of['sesC','madeC','hourC'])$(i).hidden=true,$('gauge').parentNode.hidden=true;
+const ro=new ResizeObserver(()=>{candles();if(S){gauge();bars();hours();donut()}});ro.observe($('chart'));ro.observe($('gauge'));ro.observe($('bars'));ro.observe($('hours'));
 })()</script></body></html>
