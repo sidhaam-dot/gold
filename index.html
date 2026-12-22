@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Gold day sheet</title>
-<meta name="claude:search" content="A phone-friendly gold (XAUUSD) day sheet. Black and gold in style, it lists today's high impact US news in Maldives time with a countdown, and shows a 1H candle chart with the premium and discount order block zones, the midpoint a killzone countdown, 4H and 1H trend bias, and liquidity levels marked untouched, swept or broken. Also known as a gold trading dashboard or daily levels page.">
+<title>Daily Gold</title>
+<meta name="claude:search" content="Daily Gold, a phone-friendly gold (XAUUSD) page. Black and gold in style, it lists today's high impact US news in Maldives time with a countdown, and shows a 1H candle chart with the premium and discount order block zones, the midpoint a killzone countdown, 4H and 1H trend bias, and liquidity levels marked untouched, swept or broken. Also known as a gold trading dashboard or daily levels page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -38,7 +38,7 @@ dt{color:var(--soft);font-size:14px}dd{margin:0;font-size:23px;font-weight:800;c
 .tag{flex:none;border:1px solid var(--line);border-radius:20px;padding:3px 11px;font-size:14px;font-weight:600;color:var(--soft)}.tag.untouched{background:var(--gold);border-color:var(--gold);color:#1b1406}.tag.being{border-color:var(--hot);color:var(--hot)}
 .now{color:#1b1406;background:#f6efdc;border-radius:8px;padding:6px 12px;font-weight:800;margin-block:4px}
 </style></head><body>
-<header class="band top"><h1>Gold day sheet</h1><p class="big" id="price"></p><p id="where"></p><p class="soft" id="when"></p><p id="old" hidden></p><div class="gauge"><div class="track"><i id="mark"></i></div><div class="ends"><span>Discount</span><span>Premium</span></div></div><svg id="chart" role="img" aria-label="1H gold candles with premium and discount order blocks"></svg></header>
+<header class="band top"><h1>Daily Gold</h1><p class="big" id="price"></p><p id="where"></p><p class="soft" id="when"></p><p id="old" hidden></p><div class="gauge"><div class="track"><i id="mark"></i></div><div class="ends"><span>Discount</span><span>Premium</span></div></div><svg id="chart" role="img" aria-label="1H gold candles with premium and discount order blocks"></svg></header>
 <section class="band"><div class="duo"><div><h2>Killzones</h2><p id="kzNow"></p><div id="kz"></div></div><div><h2>Trend bias</h2><div id="bias"></div></div></div></section>
 <section class="band"><h2>High impact news today</h2><p id="count"></p><ul class="news" id="today"></ul><h2 style="margin-top:28px" id="nextH">Coming up</h2><ul class="news" id="next"></ul><p class="soft" style="margin-top:14px">All times are Maldives time. Red means high impact.</p></section>
 <section class="band"><div class="zones"><div class="prem"><h2>Premium zone, 1H order blocks</h2><div id="premium"></div></div><div class="disc"><h2>Discount zone, 1H order blocks</h2><div id="discount"></div></div></div></section>
