@@ -60,6 +60,15 @@ footer{margin-top:20px;display:grid;gap:8px}
 @media(min-width:700px){.two{grid-template-columns:1fr 1fr}}
 @media(min-width:1000px){.grid{grid-template-columns:repeat(12,minmax(0,1fr))}.c3{grid-column:span 3}.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c8{grid-column:span 8}.c7{grid-column:span 7}}
 
+/* beginner guide */
+.q{position:relative;flex:none;width:28px;height:28px;padding:0;border-radius:50%;border:1px solid #6b6779;background:transparent;color:var(--ink);font:600 14px Poppins,system-ui,sans-serif;cursor:pointer}.q::after{content:"";position:absolute;inset:-9px}.q:hover{border-color:var(--prem)}.q[aria-expanded=true]{background:var(--prem);border-color:var(--prem);color:#17130a}.q:focus-visible{outline:2px solid var(--prem);outline-offset:2px}
+.qh{display:flex;justify-content:space-between;align-items:center;gap:12px}.qh>:first-child{min-width:0}
+.gx{background:var(--in);border:1px solid #6d5a2a;border-radius:12px;padding:14px;margin:10px 0 14px;font-size:14px;line-height:1.55}.gx[hidden]{display:none}.gx p,.gl p{margin:0 0 8px}.gx p:last-child,.gl p:last-child{margin:0}.gt1{color:var(--prem);font-weight:600}.gx svg,.gl svg{display:block;width:100%;max-width:340px;height:auto;margin:4px 0 10px}
+.hero .gx{background:#17171df2}
+.gl{column-gap:28px}.gl details{break-inside:avoid}.gl details{border-top:1px solid var(--line);margin:0;padding:0;font-size:14px;line-height:1.55}.gl summary{cursor:pointer;padding:13px 0;font-size:15px;font-weight:500;color:var(--ink)}.gl details>div{padding:0 0 14px}
+@media(min-width:760px){.gl{columns:2}}
+@media(min-width:1000px){#chart{max-height:460px}}@media(min-width:1000px) and (max-width:1160px){.topbar .topin{gap:14px}.topbar .menu{gap:0}.topbar .menu a{padding-left:9px;padding-right:9px}}
+.hero .qh+.gx+.track{margin-top:12px}
 /* telegram links */
 .tg{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.tg svg{width:44px;height:44px;flex:none}.tg div{flex:1 1 150px;min-width:0}.tg a{background:#1b74a8;color:#fff;text-decoration:none;font-weight:600;font-size:15px;border-radius:10px;padding:11px 20px;text-align:center}.tg a:hover{background:#2182bb}.tg a:focus-visible{outline:2px solid var(--prem);outline-offset:2px}
 @media(max-width:559px){.tg a{flex:1 1 100%}}
@@ -85,7 +94,7 @@ html{scroll-padding-top:120px;scroll-behavior:smooth}@media(prefers-reduced-moti
 @media(min-width:560px){.calc{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:1000px){.c4s{grid-column:span 4}.topin{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:22px;padding:8px 14px}.brand{display:contents}.brand .id{order:0}.menu{order:1;margin:0}.pill{order:2}html{scroll-padding-top:76px}}
 </style></head><body>
-<header class="topbar"><div class="topin"><div class="brand"><div class="id" style="display:flex;align-items:center;gap:10px;flex:1"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe9a6"/><stop offset="1" stop-color="#c98f1f"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg)"/><path d="M8 21l5-7 4 4 7-9" fill="none" stroke="#17130a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>Daily Gold</h1></div><span class="pill" id="mk"><i></i><span></span></span></div><nav class="menu" aria-label="Sections"><a href="#overview">Overview</a><a href="#chart-s">Chart</a><a href="#news-s">News</a><a href="#levels-s">Levels</a><a href="#drivers">Drivers</a><a href="#stats-s">Statistics</a><a href="#tools">Tools</a><a href="#telegram">Telegram</a></nav></div></header>
+<header class="topbar"><div class="topin"><div class="brand"><div class="id" style="display:flex;align-items:center;gap:10px;flex:1"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe9a6"/><stop offset="1" stop-color="#c98f1f"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg)"/><path d="M8 21l5-7 4 4 7-9" fill="none" stroke="#17130a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>Daily Gold</h1></div><span class="pill" id="mk"><i></i><span></span></span></div><nav class="menu" aria-label="Sections"><a href="#overview">Overview</a><a href="#chart-s">Chart</a><a href="#news-s">News</a><a href="#levels-s">Levels</a><a href="#drivers">Drivers</a><a href="#stats-s">Statistics</a><a href="#tools">Tools</a><a href="#telegram">Telegram</a><a href="#guide">Guide</a></nav></div></header>
 <div class="wrap">
 <p id="old" hidden></p>
 <main class="grid">
@@ -124,6 +133,9 @@ html{scroll-padding-top:120px;scroll-behavior:smooth}@media(prefers-reduced-moti
 <section class="card c6"><div class="tg"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#1b74a8"/><path d="M10 21.5l22-9-3.6 20-7.2-5.3-3.7 3.6-.7-6.3L27 16.8 14.6 23z" fill="#fff"/></svg><div><h3>Scalping Trades Yaman</h3><p class="soft">Telegram channel, automated signals</p></div><a href="https://t.me/daily_mv" target="_blank" rel="noopener noreferrer" aria-label="Open channel: Scalping Trades Yaman">Open channel</a></div></section>
 <section class="card c6"><div class="tg"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#1b74a8"/><path d="M10 21.5l22-9-3.6 20-7.2-5.3-3.7 3.6-.7-6.3L27 16.8 14.6 23z" fill="#fff"/></svg><div><h3>Dollar Pips by Suood</h3><p class="soft">Telegram group</p></div><a href="https://t.me/+yP6inG5KPFJjM2Fl" target="_blank" rel="noopener noreferrer" aria-label="Join group: Dollar Pips by Suood">Join group</a></div></section>
 <p class="soft" style="grid-column:1/-1">Signals in these groups come from their own admins. Daily Gold does not check them, and they are not financial advice.</p>
+
+<h2 class="sh" id="guide">Beginner guide</h2>
+<section class="card" style="grid-column:1/-1"><p class="soft" style="margin-bottom:12px">Tap a word to see what it means. You can also tap the ? on any card above.</p><div class="gl" id="gl"></div></section>
 </main>
 <footer class="soft"><p>All times are Maldives time. Premium is above the midpoint of the current 1H range and discount is below it. An order block is the last opposite candle before a move that broke structure. It is removed once a 1H candle closes through it.</p><p>Everything is worked out by a script from MT5 candles, so it can differ from your TradingView indicators. News is from the Forex Factory weekly calendar. These are areas to watch, not trade signals or financial advice.</p></footer>
 </div><div id="tip" hidden></div>
@@ -303,6 +315,34 @@ if(S){
   $('barsT').innerHTML='<table><tr><th>Day</th>'+SE.map(([k])=>`<th>${k}</th>`).join('')+'</tr>'+S.sessions.map(q=>`<tr><td>${day(q.t)}</td>`+SE.map(([k])=>`<td>${r0(q[k])}</td>`).join('')+'</tr>').join('')+'</table>';
   $('hoursT').innerHTML='<table><tr><th>Hour from</th><th>Average candle</th></tr>'+S.hours.map(q=>`<tr><td>${String(q[0]).padStart(2,'0')}:00</td><td>${q[1].toFixed(1)}</td></tr>`).join('')+'</table>';
 }else for(const i of['sesC','madeC','hourC'])$(i).hidden=true,$('gauge').parentNode.hidden=true;
+// beginner guide: [term, what it is, why it matters, remember, drawing]
+{const cd=(x,o,c,h,l,g)=>`<path d="M${x} ${h}V${l}" stroke="${g?'#43d18c':'#ff6b74'}" stroke-width="2"/><rect x="${x-7}" y="${Math.min(o,c)}" width="14" height="${Math.abs(o-c)}" fill="${g?'#43d18c':'#ff6b74'}"/>`,
+ln=(y,t)=>`<line x1="8" x2="292" y1="${y}" y2="${y}" stroke="#b9b5c6" stroke-dasharray="4 4"/><text x="8" y="${y-7}" fill="#b9b5c6" font-size="12">${t}</text>`,
+OB=`<svg viewBox="0 0 300 112" role="img" aria-label="A red candle marked as the order block, followed by green candles that rise above an old high"><rect x="75" y="66" width="217" height="38" fill="#4db4f0" opacity=".25"/>${ln(40,'Old high')}${cd(44,52,74,46,82,0)+cd(82,72,96,66,104,0)+cd(116,94,64,56,98,1)+cd(150,64,32,26,70,1)+cd(184,32,14,8,38,1)}<text x="200" y="90" fill="#f4f2fa" font-size="12">Order block</text></svg>`,
+SW=`<svg viewBox="0 0 300 112" role="img" aria-label="A candle goes above yesterday's high, then closes back below it, and price falls">${ln(38,"Yesterday's high")}${cd(130,96,74,68,102,1)+cd(160,74,52,46,80,1)+cd(190,52,58,14,64,0)+cd(220,58,80,54,86,0)}<text x="202" y="22" fill="#f4f2fa" font-size="12">Swept</text></svg>`,
+T={
+pd:['Premium and discount','The 1H range is split in half. The upper half is called premium and the lower half is called discount.','Many traders look for sells in premium and buys in discount, so they are not selling low or buying high.','Price can stay in one half for a long time when the trend is strong.'],
+adr:['Average daily range','How far gold usually moves from its low to its high in one day. This page uses the last 14 days.','If most of the usual range is already used, there may be less room left for a big move today.','On big news days gold can go well past 100%.'],
+kz:['Killzone','A set time of day when a big market, such as London or New York, is getting busy.','Gold often moves more at busy times, so many traders only watch the chart then.','It tells you when to watch, not which way price will go.'],
+tr:['Bullish and bearish','Bullish means price is moving up and breaking old highs. Bearish means it is moving down and breaking old lows.','Many traders prefer to trade in the same direction as the bigger timeframes, such as the 4H.','A trend can change at any time, and timeframes often disagree.'],
+rsi:['RSI','A number from 0 to 100 that shows how strong recent moves up have been compared with moves down.','Above 70 means price has risen fast. Below 30 means it has fallen fast.','A high or low RSI is not a signal by itself. Strong trends can keep it there for days.'],
+ob:['Order block','The last opposite candle before a strong move that broke an old high or low.','Traders watch it because price sometimes reacts when it comes back to that area.','It can fail. On this page a zone is removed once a 1H candle closes through it.',OB],
+liq:['Liquidity','Places where many stop orders probably sit, such as just above yesterday\'s high or just below yesterday\'s low.','Price can move quickly when those orders are hit.','Nobody can see the real orders. These levels are a good guess, not a fact.'],
+sw:['Swept and broken','Swept means price went past a level, then soon closed back on the side it came from. Broken means it went past and stayed there.','A sweep can be a sign that the move past the level had no strength.','A sweep does not always mean price will turn around.',SW],
+nw:['NFP, CPI, PCE and the Fed','NFP is the US jobs report. CPI and PCE show how fast prices are rising. The Fed is the US central bank, which sets interest rates.','These can move gold a lot within minutes, because they affect the dollar and interest rates.','Spreads get wider and prices can jump, so a stop may close at a worse price than you set.'],
+us:['Dollar strength','How the US dollar is doing today against other major currencies.','Gold is priced in dollars, so gold often falls when the dollar rises, and rises when it falls.','Often is not always. Some days both move the same way.'],
+lot:['Lot, risk and stop distance','A lot is the size of your trade. Risk is how much of your account you can lose. Stop distance is how far your stop is from your entry.','A bigger stop needs a smaller lot to keep the same risk.','The calculator does not include spread or slippage, so a real loss can be a little bigger.']},
+bd=t=>`${t[4]||''}<p>${t[1]}</p><p><span class="gt1">Why it matters:</span> ${t[2]}</p><p><span class="gt1">Remember:</span> ${t[3]}</p>`;
+$('gl').innerHTML=Object.values(T).map(t=>`<details><summary>${t[0]}</summary><div>${bd(t)}</div></details>`).join('');
+[['where',['pd']],['gauge',['adr']],['kz',['kz']],['bias',['tr','rsi']],['premium',['ob']],['liqA',['liq','sw']],['reC',['nw']],['usdC',['us']],['calcC',['lot']]].forEach(([id,ks])=>{
+  const sec=$(id).closest('section'),hd=id==='where'?$(id):sec.querySelector('h3'),b=document.createElement('button'),p=document.createElement('div'),row=hd.closest('.hd'),w=document.createElement('div');
+  b.type='button';b.className='q';b.textContent='?';b.setAttribute('aria-label','Explain '+ks.map(k=>T[k][0]).join(', '));b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','g-'+id);
+  p.className='gx';p.id='g-'+id;p.hidden=true;p.innerHTML=ks.map((k,i)=>`<p class="gt1"${i?' style="margin-top:16px"':''}>${T[k][0]}</p>${bd(T[k])}`).join('');
+  w.className='qh';
+  if(row){const e=row.lastElementChild;e.before(w);w.append(e,b);row.after(p)}
+  else{w.style.cssText='margin:'+(hd.style.marginTop||'0')+' 0 '+(hd.style.marginBottom||'0');hd.style.margin=0;hd.before(w);w.append(hd,b);w.after(p)}
+  b.onclick=()=>{p.hidden=!p.hidden;b.setAttribute('aria-expanded',String(!p.hidden))};
+})}
 // highlight the section being read
 {const A=[...document.querySelectorAll('.menu a')],H=A.map(a=>document.querySelector(a.getAttribute('href')));let c=-1;
 const on=()=>{let i=H.findLastIndex(h=>h.getBoundingClientRect().top<170);if(innerHeight+scrollY>=document.body.scrollHeight-4)i=H.length-1;i=Math.max(0,i);if(i===c)return;c=i;A.forEach((a,j)=>j===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));const m=A[i].parentNode;m.scrollLeft=A[i].offsetLeft-m.offsetLeft-40};
