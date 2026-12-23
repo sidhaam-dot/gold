@@ -216,9 +216,9 @@ if(U){
 }else $('usdC').hidden=true;
 if(X){
   const mx=Math.max(...X.items.map(x=>x.m15));
-  $('reS').textContent=`Typical high to low move in the first 15 minutes. An ordinary 15 minutes is ${pip(X.usual)}, the thin line.`;
+  $('reS').textContent=`Average high to low move in the first 15 minutes. An ordinary 15 minutes averages ${pip(X.usual)}, the thin line.`;
   $('reL').innerHTML=X.items.map(x=>`<div class="re"><div class="t"><span>${esc(x.name)}</span><span>${pip(x.m15)} <span class="soft" style="font-weight:400">in 15 min</span></span></div><div class="b"><i style="width:${x.m15/mx*100}%"></i><u style="left:${X.usual/mx*100}%"></u></div><p class="soft">First hour ${pip(x.h1)}. Biggest 15 minutes ${pip(x.max)}, ${f(x.maxAt,{day:'numeric',month:'short'})}</p>${x.next&&x.next>Date.now()/1000?`<span class="chip High" style="display:inline-block;margin-top:6px">Next: ${day(x.next)}, ${hm(x.next)}</span>`:''}</div>`).join('');
-  $('reF').textContent=`Middle value of the last ${Math.min(...X.items.map(x=>x.n))} to ${Math.max(...X.items.map(x=>x.n))} releases. 1 pip is $0.10. It shows size, not direction, and the next move can be much bigger.`;
+  $('reF').textContent=`Average of the last ${Math.min(...X.items.map(x=>x.n))} to ${Math.max(...X.items.map(x=>x.n))} releases. 1 pip is $0.10. It shows size, not direction, and the next move can be much bigger.`;
 }else $('reC').hidden=true;
 // killzones are set in New York time, so daylight saving is handled
 const ny=(t,o)=>new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hourCycle:'h23',...o}).format(new Date(t*1000));
@@ -244,7 +244,7 @@ function clock(now,nx,K){
   if(B.length===2)R.push(['Trend',B[0].dir===B[1].dir&&B[0].dir?`4H and 1H both ${B[0].dir>0?'bullish':'bearish'}`:'4H and 1H disagree']);
   if(S)R.push(['Range',`${Math.round((D.dayHigh-D.dayLow)/S.adr*100)}% of a usual day used`]);
   if(D.usd)R.push(['Dollar',`${Math.abs(D.usd.today)<=.04?'Flat':D.usd.today>0?'Up':'Down'} today (${pc(D.usd.today)})`]);
-  if(nx){const T={'Core PCE':'PCE inflation','CPI':'CPI inflation','Non-Farm':'Jobs report (NFP)','Federal Funds':'Fed rate decision','Retail Sales':'Retail sales'},k=Object.keys(T).find(k=>nx.name.includes(k)),r=k&&D.react?.items.find(x=>x.name===T[k]);R.push(['Next news',`${esc(nx.name)}, ${f(nx.t,{weekday:'short'})} ${hm(nx.t)}${r?`. Usually moves ${pip(r.m15)} in 15 minutes`:''}`])}
+  if(nx){const T={'Core PCE':'PCE inflation','CPI':'CPI inflation','Non-Farm':'Jobs report (NFP)','Federal Funds':'Fed rate decision','Retail Sales':'Retail sales'},k=Object.keys(T).find(k=>nx.name.includes(k)),r=k&&D.react?.items.find(x=>x.name===T[k]);R.push(['Next news',`${esc(nx.name)}, ${f(nx.t,{weekday:'short'})} ${hm(nx.t)}${r?`. Average move ${pip(r.m15)} in 15 minutes`:''}`])}
   R.push(['Killzone',K[0].a<=now?`${K[0].name} is open, closes in ${left(K[0].b-now)}`:`${K[0].name} opens in ${left(K[0].a-now)}`]);
   $('glance').innerHTML=R.map(([a,b])=>`<li><span>${a}</span><b>${b}</b></li>`).join('');
 }
