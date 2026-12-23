@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>Daily Gold</title>
 <meta name="description" content="Daily gold (XAUUSD) dashboard: price, 1H order block zones, high impact news, killzones, trend bias, liquidity levels and session ranges, in Maldives time.">
-<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0e0e12">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f4f3f8">
 <meta property="og:title" content="Daily Gold"><meta property="og:description" content="Gold (XAUUSD) price, levels, news and sessions for today, in Maldives time."><meta property="og:type" content="website"><meta property="og:url" content="https://mygolddaily.com/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e3b440'/%3E%3Cpath d='M8 21l5-7 4 4 7-9' fill='none' stroke='%2317130a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -29,7 +29,7 @@ h1{font-size:24px;line-height:1.2;font-weight:700}h2{font-size:17px;line-height:
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .tile{background:var(--in);border-radius:14px;padding:12px 14px}.tile dd{font-size:19px;font-weight:600;line-height:1.3}.tile dt{color:var(--soft);font-size:13px}
 .seg{display:flex;background:var(--in);border-radius:22px;padding:4px}.seg button{border:0;background:none;color:var(--soft);font:500 13px Poppins,system-ui,sans-serif;padding:8px 14px;border-radius:18px;cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--ink);color:#17151f}button:focus-visible,summary:focus-visible,svg:focus-visible{outline:2px solid var(--prem);outline-offset:2px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}button:focus-visible,summary:focus-visible,svg:focus-visible{outline:2px solid var(--prem);outline-offset:2px}
 svg{display:block;width:100%;touch-action:pan-y}svg text{font:500 12px Poppins,system-ui,sans-serif;fill:var(--soft)}svg .v{fill:var(--ink);font-weight:600}
 #chart{height:340px}#bars,#hours{height:230px}#usd{height:250px}.card>#usd,.card>#chart,.card>#bars,.card>#hours{flex:1 0 auto}#gauge{height:170px}#donut{height:210px}
 .key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--soft)}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;flex:none}
@@ -45,14 +45,14 @@ svg{display:block;width:100%;touch-action:pan-y}svg text{font:500 12px Poppins,s
 .chip.untouched{background:#3a2c66;color:#d5c5ff}.chip.swept{background:#17452f;color:#9ff0c4}.chip.being{background:#5a1f2b;color:#ffb3b8}
 .sub{margin:16px 0 4px;font-size:14px;font-weight:600;color:var(--soft)}
 .zone{background:var(--in);border-radius:14px;padding:14px;margin-top:10px;border-left:5px solid var(--c)}.zone b{display:block;font-size:19px;font-weight:600}.in{font-weight:600;color:var(--down)}
-.now{background:var(--ink);color:#17151f;border-radius:10px;padding:6px 12px;font-weight:600;margin:4px 0}.now+.row{border-top:0}
+.now{background:var(--ink);color:var(--bg);border-radius:10px;padding:6px 12px;font-weight:600;margin:4px 0}.now+.row{border-top:0}
 details{margin-top:12px;font-size:13px;color:var(--soft)}summary{cursor:pointer;padding:6px 0}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:right;padding:5px 8px;border-top:1px solid var(--line);font-weight:400}th:first-child,td:first-child{text-align:left}
 .sig{border-radius:14px;padding:14px;margin-bottom:10px;color:#fff}.sig.buy{background:linear-gradient(120deg,#12684a,#1c4f78)}.sig.sell{background:linear-gradient(120deg,#a02c44,#6b2a7d)}.sig p{font-size:13px;margin-top:8px}
 .sig dl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.sig dt{font-size:13px}.sig dd{font-weight:600;font-size:16px}
 .steps{margin:0 0 12px;padding:0;list-style:none}.steps li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;padding:9px 0}.steps i{width:30px;height:30px;border-radius:50%;background:var(--in);color:var(--soft);display:grid;place-items:center;font-style:normal;font-weight:600;font-size:14px}.steps .ok i{background:linear-gradient(135deg,#8a63e8,#e2528f);color:#fff}.steps strong{display:block;font-weight:600}
 .rt{font-size:14px;color:var(--ink)}.rt td{padding:9px 5px;font-weight:500;white-space:nowrap}.rt th{white-space:nowrap}.rt th{color:var(--soft);font-size:13px}
 .pairs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:14px}.pairs div{background:var(--in);border-radius:12px;padding:8px 6px;text-align:center}.pairs b{display:block;font-weight:600;font-size:13px}
-.re{padding:10px 0}.re+.re{border-top:1px solid var(--line)}.re .t{display:flex;justify-content:space-between;gap:10px;font-weight:600}.re .b{position:relative;height:10px;border-radius:5px;background:var(--in);margin:8px 0 6px}.re .b i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#8a63e8,#e2528f,#d98524)}.re .b u{position:absolute;top:-3px;width:2px;height:16px;background:#fff}
+.re{padding:10px 0}.re+.re{border-top:1px solid var(--line)}.re .t{display:flex;justify-content:space-between;gap:10px;font-weight:600}.re .b{position:relative;height:10px;border-radius:5px;background:var(--in);margin:8px 0 6px}.re .b i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#8a63e8,#e2528f,#d98524)}.re .b u{position:absolute;top:-3px;width:2px;height:16px;background:var(--ink)}
 .two{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
 #tip{position:fixed;z-index:9;pointer-events:none;background:#08080b;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px;max-width:220px}
 footer{margin-top:20px;display:grid;gap:8px}
@@ -82,19 +82,29 @@ html{scroll-padding-top:120px;scroll-behavior:smooth}@media(prefers-reduced-moti
 .menu{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-top:6px}.menu::-webkit-scrollbar{display:none}.menu a{flex:none;color:var(--soft);text-decoration:none;font-size:14px;font-weight:500;padding:9px 12px 10px;border-bottom:2px solid transparent}.menu a:hover{color:var(--ink)}.menu a[aria-current]{color:var(--ink);border-color:var(--prem)}.menu a:focus-visible{outline:2px solid var(--prem);outline-offset:-2px}
 .sh{grid-column:1/-1;font-size:20px;font-weight:600;margin-top:18px}.sh:first-child{margin-top:0}
 .glance{list-style:none;margin:16px 0 0;display:grid;gap:7px;font-size:14px}.glance li{display:grid;grid-template-columns:86px 1fr;gap:10px}.glance span{color:#cfc6e6}.glance b{font-weight:500}
-.day{position:relative;height:34px;border-radius:8px;background:var(--in);margin:4px 0 6px;overflow:hidden}.day span{position:absolute;top:0;bottom:0;display:grid;place-items:center;font-size:12px;font-weight:600;color:#fff;overflow:hidden;white-space:nowrap}.day i{position:absolute;top:0;bottom:0;width:2px;background:#fff}
+.day{position:relative;height:34px;border-radius:8px;background:var(--in);margin:4px 0 6px;overflow:hidden}.day span{position:absolute;top:0;bottom:0;display:grid;place-items:center;font-size:12px;font-weight:600;color:#fff;overflow:hidden;white-space:nowrap}.day i{position:absolute;top:0;bottom:0;width:2px;background:var(--ink)}
 .hrs{display:flex;justify-content:space-between;font-size:12px;color:var(--soft);margin-bottom:12px}
 .gt{width:100%;font-size:14px}.gt td{padding:11px 4px;font-weight:500}.gt th{font-size:13px;color:var(--soft);padding:4px}.gt tr:first-child th{border-top:0}
 .stat{display:flex;justify-content:space-between;gap:12px;padding:10px 0;font-size:14px}.stat+.stat{border-top:1px solid var(--line)}.stat span{color:var(--soft)}.stat b{font-weight:600;text-align:right}
-.meter{position:relative;height:8px;border-radius:4px;background:var(--in);margin:10px 0 6px}.meter i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:linear-gradient(90deg,#8a63e8,#e2528f,#d98524);max-width:100%}.meter u{position:absolute;top:-4px;width:4px;height:16px;margin-left:-2px;border-radius:2px;background:#fff}
+.meter{position:relative;height:8px;border-radius:4px;background:var(--in);margin:10px 0 6px}.meter i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:linear-gradient(90deg,#8a63e8,#e2528f,#d98524);max-width:100%}.meter u{position:absolute;top:-4px;width:4px;height:16px;margin-left:-2px;border-radius:2px;background:var(--ink)}
 .odds{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.odds div{background:var(--in);border-radius:12px;padding:12px}.odds b{display:block;font-size:22px;font-weight:600;line-height:1.3}
 .timers{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:auto}.timers div{background:var(--in);border-radius:10px;padding:8px 6px;text-align:center}.timers b{display:block;font-size:14px;font-weight:600}
 .calc{display:grid;gap:12px;grid-template-columns:1fr}.calc label{display:grid;gap:5px;font-size:13px;color:var(--soft)}.calc input{width:100%;background:var(--in);border:1px solid #6b6779;border-radius:10px;color:var(--ink);font:600 17px Poppins,system-ui,sans-serif;padding:11px 12px}.calc input:focus-visible{outline:2px solid var(--prem);outline-offset:1px}
 .res{background:linear-gradient(120deg,#3c2a72,#7a2c63);border-radius:14px;padding:16px;margin-top:14px}.res b{display:block;font-size:32px;line-height:1.2;font-weight:700}.res p{font-size:14px;color:#efe6fb}
 @media(min-width:560px){.calc{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:1000px){.c4s{grid-column:span 4}.topin{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:22px;padding:8px 14px}.brand{display:contents}.brand .id{order:0}.menu{order:1;margin:0}.pill{order:2}html{scroll-padding-top:76px}}
-</style></head><body>
-<header class="topbar"><div class="topin"><div class="brand"><div class="id" style="display:flex;align-items:center;gap:10px;flex:1"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe9a6"/><stop offset="1" stop-color="#c98f1f"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg)"/><path d="M8 21l5-7 4 4 7-9" fill="none" stroke="#17130a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>Daily Gold</h1></div><span class="pill" id="mk"><i></i><span></span></span></div><nav class="menu" aria-label="Sections"><a href="#overview">Overview</a><a href="#chart-s">Chart</a><a href="#news-s">News</a><a href="#levels-s">Levels</a><a href="#drivers">Drivers</a><a href="#stats-s">Statistics</a><a href="#tools">Tools</a><a href="#telegram">Telegram</a><a href="#guide">Guide</a></nav></div></header>
+/* white theme */
+.th{flex:none;width:36px;height:36px;display:grid;place-items:center;padding:0;border:1px solid var(--line);border-radius:50%;background:none;color:var(--ink);cursor:pointer}.th svg{width:18px;height:18px}.th .sun,[data-theme=light] .th .moon{display:block}[data-theme=light] .th .sun,.th .moon{display:none}
+.topend{display:flex;align-items:center;gap:8px}@media(min-width:1000px){.topend{order:2}}
+[data-theme=light]{color-scheme:light;--bg:#f4f3f8;--card:#fff;--in:#f0eef6;--line:#dedae8;--ink:#1b1824;--soft:#625d72;--asia:#7a4fe0;--lon:#cf3a7c;--ny:#b8680f;--oth:#77728a;--prem:#c48a08;--disc:#1b76b8;--up:#0a7547;--down:#c4263a}
+[data-theme=light] .card:not(.hero){box-shadow:0 1px 3px #2a1f4a14}
+[data-theme=light] #old{color:#fff}[data-theme=light] #tip{background:#fff;box-shadow:0 4px 16px #2a1f4a26}
+[data-theme=light] .hero{--ink:#fff;--soft:#e2dbf2;--in:#2b2145;--line:#5a4a86;--prem:#f2c14b;--disc:#4db4f0;--up:#5fe3a4;--down:#ff9aa1;color:#fff;border-color:transparent;background:radial-gradient(110% 130% at 100% 0,#b23a86 0,#6238b4 40%,#38276a 100%)}
+[data-theme=light] .res{color:#fff}
+[data-theme=light] .chip.High,[data-theme=light] .chip.being{background:#fde3e6;color:#9c1a2c}[data-theme=light] .chip.Medium{background:#fcecc9;color:#6f4a00}[data-theme=light] .chip.untouched{background:#e8e0ff;color:#4a2ba0}[data-theme=light] .chip.swept{background:#d8f3e5;color:#0a5c38}
+[data-theme=light] .gx{border-color:#d9bd7a}[data-theme=light] .card:not(.hero) .gt1{color:#8a5c00}[data-theme=light] .news .past{opacity:.8}
+</style><script>{let t;try{t=localStorage.theme}catch(e){}if(t!=="dark")document.documentElement.dataset.theme="light"}</script></head><body>
+<header class="topbar"><div class="topin"><div class="brand"><div class="id" style="display:flex;align-items:center;gap:10px;flex:1"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe9a6"/><stop offset="1" stop-color="#c98f1f"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg)"/><path d="M8 21l5-7 4 4 7-9" fill="none" stroke="#17130a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>Daily Gold</h1></div><div class="topend"><span class="pill" id="mk"><i></i><span></span></span><button class="th" id="th" type="button" aria-label="Switch between dark and white background"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.500 4a7 7 0 0 0 10.500 10.500z"/></svg></button></div></div><nav class="menu" aria-label="Sections"><a href="#overview">Overview</a><a href="#chart-s">Chart</a><a href="#news-s">News</a><a href="#levels-s">Levels</a><a href="#drivers">Drivers</a><a href="#stats-s">Statistics</a><a href="#tools">Tools</a><a href="#telegram">Telegram</a><a href="#guide">Guide</a></nav></div></header>
 <div class="wrap">
 <p id="old" hidden></p>
 <main class="grid">
@@ -192,7 +202,7 @@ if(U){
 }else $('usdC').hidden=true;
 if(X){
   const mx=Math.max(...X.items.map(x=>x.m15));
-  $('reS').textContent=`Typical high to low move in the first 15 minutes. An ordinary 15 minutes is $${X.usual.toFixed(0)}, the white line.`;
+  $('reS').textContent=`Typical high to low move in the first 15 minutes. An ordinary 15 minutes is $${X.usual.toFixed(0)}, the thin line.`;
   $('reL').innerHTML=X.items.map(x=>`<div class="re"><div class="t"><span>${esc(x.name)}</span><span>$${x.m15.toFixed(0)}</span></div><div class="b"><i style="width:${x.m15/mx*100}%"></i><u style="left:${X.usual/mx*100}%"></u></div><p class="soft">First hour $${x.h1.toFixed(0)}. Biggest 15 minutes $${x.max.toFixed(0)}, ${f(x.maxAt,{day:'numeric',month:'short'})}</p>${x.next&&x.next>Date.now()/1000?`<span class="chip High" style="display:inline-block;margin-top:6px">Next: ${day(x.next)}, ${hm(x.next)}</span>`:''}</div>`).join('');
   $('reF').textContent=`Middle value of the last ${Math.min(...X.items.map(x=>x.n))} to ${Math.max(...X.items.map(x=>x.n))} releases. It shows size, not direction, and the next move can be much bigger.`;
 }else $('reC').hidden=true;
@@ -258,7 +268,7 @@ function candles(){
   let ld=C[0]&&day(C[0][0]),lx=-99;
   C.forEach((c,i)=>{const x=i*w+w/2,u=c[4]>=c[1],a=y(Math.max(c[1],c[4])),b=y(Math.min(c[1],c[4])),q=u?'var(--up)':'var(--down)',bw=Math.min(14,w*.7);s+=`<line x1="${x}" x2="${x}" y1="${y(c[2])}" y2="${y(c[3])}" stroke="${q}"/><rect x="${x-bw/2}" y="${a}" width="${bw}" height="${Math.max(1,b-a)}" rx="1" fill="${q}"/>`;
     const k=day(c[0]);if(k!==ld){ld=k;if(x-lx>62&&x<W-R-26){lx=x;s+=`<text x="${x}" y="${H-4}" text-anchor="middle">${f(c[0],{weekday:'short',day:'numeric'})}</text>`}}});
-  s+=`<line x1="0" x2="${W-R}" y1="${y(D.price)}" y2="${y(D.price)}" stroke="#fff" stroke-width="1.5"/><rect x="${W-R+2}" y="${y(D.price)-11}" width="${R-2}" height="22" rx="6" fill="#fff"/><text x="${W-R/2+1}" y="${y(D.price)+4}" text-anchor="middle" style="fill:#17151f;font-weight:600">${D.price.toFixed(1)}</text>`;
+  s+=`<line x1="0" x2="${W-R}" y1="${y(D.price)}" y2="${y(D.price)}" stroke="var(--ink)" stroke-width="1.5"/><rect x="${W-R+2}" y="${y(D.price)-11}" width="${R-2}" height="22" rx="6" fill="var(--ink)"/><text x="${W-R/2+1}" y="${y(D.price)+4}" text-anchor="middle" style="fill:var(--bg);font-weight:600">${D.price.toFixed(1)}</text>`;
   const used=[y(D.price)+4];for(const[p,t]of[[D.mid,'Midpoint'],...Z.flatMap(z=>[[z.top,z.top.toFixed(1)],[z.bot,z.bot.toFixed(1)]])]){if(p>hi||p<lo)continue;const q=y(p)+4;if(used.some(u=>Math.abs(u-q)<17))continue;used.push(q);s+=`<text x="${W-R+6}" y="${q}">${t}</text>`}
   v.innerHTML=s;
   hover(v,i=>{const c=C[i];return`<b>${day(c[0])}, ${hm(c[0])}</b><br>Open ${n(c[1])}<br>High ${n(c[2])}<br>Low ${n(c[3])}<br>Close ${n(c[4])}`},x=>x>W-R?null:Math.max(0,Math.min(C.length-1,Math.floor(x/w))));
@@ -268,7 +278,7 @@ function gauge(){
   const pt=(p,q)=>{const a=Math.PI*(1-Math.min(p,MAX)/MAX);return[cx+q*Math.cos(a),cy-q*Math.sin(a)]},arc=(a,b)=>{const[x,y]=pt(a,r),[X,Y]=pt(b,r);return`M${x} ${y}A${r} ${r} 0 0 1 ${X} ${Y}`};
   const[nx,ny2]=pt(pc,r-22),[tx,ty]=pt(100,r+15),[ux,uy]=pt(100,r-13);
   v.setAttribute('aria-label',`${Math.round(pc)}% of the usual daily range used`);
-  v.innerHTML=`<defs><linearGradient id="gg"><stop stop-color="#8a63e8"/><stop offset=".6" stop-color="#e2528f"/><stop offset="1" stop-color="#f0a040"/></linearGradient></defs><path d="${arc(0,MAX)}" fill="none" stroke="var(--in)" stroke-width="22"/><path d="${arc(0,Math.max(1,pc))}" fill="none" stroke="url(#gg)" stroke-width="22"/><line x1="${ux}" y1="${uy}" x2="${tx-(tx-cx)*.03}" y2="${ty+(cy-ty)*.03}" stroke="#fff" stroke-width="2"/><text x="${tx+4}" y="${ty-2}">100%</text><line x1="${cx}" y1="${cy}" x2="${nx}" y2="${ny2}" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="8" fill="var(--ink)"/>`;
+  v.innerHTML=`<defs><linearGradient id="gg"><stop stop-color="#8a63e8"/><stop offset=".6" stop-color="#e2528f"/><stop offset="1" stop-color="#f0a040"/></linearGradient></defs><path d="${arc(0,MAX)}" fill="none" stroke="var(--in)" stroke-width="22"/><path d="${arc(0,Math.max(1,pc))}" fill="none" stroke="url(#gg)" stroke-width="22"/><line x1="${ux}" y1="${uy}" x2="${tx-(tx-cx)*.03}" y2="${ty+(cy-ty)*.03}" stroke="var(--ink)" stroke-width="2"/><text x="${tx+4}" y="${ty-2}">100%</text><line x1="${cx}" y1="${cy}" x2="${nx}" y2="${ny2}" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="8" fill="var(--ink)"/>`;
   $('gaugeT').innerHTML=`<b style="font-size:24px;font-weight:600">${Math.round(pc)}%</b><br><span class="soft">Moved ${n(used)} today. A usual day is ${n(S.adr)} (14 day average).</span>`;
 }
 const SE=[['Asian','--asia'],['London','--lon'],['New York','--ny']],r0=x=>x==null?'None yet':x.toFixed(1);
@@ -287,7 +297,7 @@ function hours(){
   s=`<defs><linearGradient id="hl"><stop stop-color="#8a63e8"/><stop offset=".55" stop-color="#e2528f"/><stop offset="1" stop-color="#d98524"/></linearGradient></defs>`+s+`<path d="${line}L${P.at(-1)[0]} ${y(0)}L${P[0][0]} ${y(0)}Z" fill="url(#hl)" opacity=".14"/><path d="${line}" fill="none" stroke="url(#hl)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${P[pk][0]}" cy="${P[pk][1]}" r="5" fill="var(--ink)" stroke="var(--card)" stroke-width="2"/><g id="cur"></g>`;
   const st=W<460?4:2;Q.forEach((q,i)=>{if(i%st===0&&i<Q.length-1||i===0)s+=`<text x="${P[i][0]}" y="${H-4}" text-anchor="middle">${h2(q[0]).slice(0,W<460?5:5)}</text>`});
   v.innerHTML=s;$('hourS').textContent=`Average 1H candle in dollars, last ${S.hourDays} days. Biggest: ${h2(Q[pk][0])} to ${h2((Q[pk][0]+1)%24)}, at ${mx.toFixed(1)}`;
-  hover(v,i=>{$('cur').innerHTML=`<line x1="${P[i][0]}" x2="${P[i][0]}" y1="10" y2="${y(0)}" stroke="var(--soft)"/><circle cx="${P[i][0]}" cy="${P[i][1]}" r="5" fill="#fff"/>`;return`<b>${h2(Q[i][0])} to ${h2((Q[i][0]+1)%24)}</b><br>Average ${Q[i][1].toFixed(1)}`},x=>Math.max(0,Math.min(Q.length-1,Math.round((x-L-8)/g))));
+  hover(v,i=>{$('cur').innerHTML=`<line x1="${P[i][0]}" x2="${P[i][0]}" y1="10" y2="${y(0)}" stroke="var(--soft)"/><circle cx="${P[i][0]}" cy="${P[i][1]}" r="5" fill="var(--ink)"/>`;return`<b>${h2(Q[i][0])} to ${h2((Q[i][0]+1)%24)}</b><br>Average ${Q[i][1].toFixed(1)}`},x=>Math.max(0,Math.min(Q.length-1,Math.round((x-L-8)/g))));
 }
 function usd(){
   // two panels with their own scale, because gold moves several times more than the dollar
@@ -297,7 +307,7 @@ function usd(){
     s+=`<rect x="0" y="${y0}" width="${W-R}" height="${ph}" rx="8" fill="var(--in)" opacity=".55"/><circle cx="12" cy="${y0+12}" r="4" fill="${c}"/><text class="v" x="22" y="${y0+16}">${nm}</text><path d="${z.map((x,i)=>(i?'L':'M')+(g*i).toFixed(1)+' '+y(x).toFixed(1)).join('')}" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round"/><text class="v" x="${W-R+6}" y="${y(z.at(-1))+4}">${z.at(-1)<0?'-':'+'}${Math.abs(z.at(-1)).toFixed(1)}%</text>`});
   let ld=day(Q[0][0]),lx=-99;Q.forEach((q,i)=>{const k=day(q[0]);if(k!==ld){ld=k;if(g*i-lx>50&&g*i<W-R-20&&g*i>20){lx=g*i;s+=`<text x="${g*i}" y="${H-4}" text-anchor="middle">${f(q[0],{weekday:'short',day:'numeric'})}</text>`}}});
   v.innerHTML=s+'<g id="uc"></g>';
-  hover(v,i=>{$('uc').innerHTML=`<line x1="${g*i}" x2="${g*i}" y1="0" y2="${H-B}" stroke="var(--soft)"/><circle cx="${g*i}" cy="${Y[0](Q[i][1])}" r="4" fill="#fff"/><circle cx="${g*i}" cy="${Y[1](Q[i][2])}" r="4" fill="#fff"/>`;return`<b>${day(Q[i][0])}, ${hm(Q[i][0])}</b><br>Dollar ${Q[i][1].toFixed(2)}%<br>Gold ${Q[i][2].toFixed(2)}%<br>since ${day(Q[0][0])}`},x=>x>W-R?null:Math.max(0,Math.min(Q.length-1,Math.round(x/g))));
+  hover(v,i=>{$('uc').innerHTML=`<line x1="${g*i}" x2="${g*i}" y1="0" y2="${H-B}" stroke="var(--soft)"/><circle cx="${g*i}" cy="${Y[0](Q[i][1])}" r="4" fill="var(--ink)"/><circle cx="${g*i}" cy="${Y[1](Q[i][2])}" r="4" fill="var(--ink)"/>`;return`<b>${day(Q[i][0])}, ${hm(Q[i][0])}</b><br>Dollar ${Q[i][1].toFixed(2)}%<br>Gold ${Q[i][2].toFixed(2)}%<br>since ${day(Q[0][0])}`},x=>x>W-R?null:Math.max(0,Math.min(Q.length-1,Math.round(x/g))));
 }
 function donut(){
   const v=$('donut'),W=v.clientWidth,H=v.clientHeight,cx=W/2,cy=H/2,r=78,T=Object.values(S.made).reduce((a,b)=>a+b,0);let a0=-Math.PI/2,s='';
@@ -316,10 +326,10 @@ if(S){
   $('hoursT').innerHTML='<table><tr><th>Hour from</th><th>Average candle</th></tr>'+S.hours.map(q=>`<tr><td>${String(q[0]).padStart(2,'0')}:00</td><td>${q[1].toFixed(1)}</td></tr>`).join('')+'</table>';
 }else for(const i of['sesC','madeC','hourC'])$(i).hidden=true,$('gauge').parentNode.hidden=true;
 // beginner guide: [term, what it is, why it matters, remember, drawing]
-{const cd=(x,o,c,h,l,g)=>`<path d="M${x} ${h}V${l}" stroke="${g?'#43d18c':'#ff6b74'}" stroke-width="2"/><rect x="${x-7}" y="${Math.min(o,c)}" width="14" height="${Math.abs(o-c)}" fill="${g?'#43d18c':'#ff6b74'}"/>`,
-ln=(y,t)=>`<line x1="8" x2="292" y1="${y}" y2="${y}" stroke="#b9b5c6" stroke-dasharray="4 4"/><text x="8" y="${y-7}" fill="#b9b5c6" font-size="12">${t}</text>`,
-OB=`<svg viewBox="0 0 300 112" role="img" aria-label="A red candle marked as the order block, followed by green candles that rise above an old high"><rect x="75" y="66" width="217" height="38" fill="#4db4f0" opacity=".25"/>${ln(40,'Old high')}${cd(44,52,74,46,82,0)+cd(82,72,96,66,104,0)+cd(116,94,64,56,98,1)+cd(150,64,32,26,70,1)+cd(184,32,14,8,38,1)}<text x="200" y="90" fill="#f4f2fa" font-size="12">Order block</text></svg>`,
-SW=`<svg viewBox="0 0 300 112" role="img" aria-label="A candle goes above yesterday's high, then closes back below it, and price falls">${ln(38,"Yesterday's high")}${cd(130,96,74,68,102,1)+cd(160,74,52,46,80,1)+cd(190,52,58,14,64,0)+cd(220,58,80,54,86,0)}<text x="202" y="22" fill="#f4f2fa" font-size="12">Swept</text></svg>`,
+{const cd=(x,o,c,h,l,g)=>`<path d="M${x} ${h}V${l}" stroke="${g?'var(--up)':'var(--down)'}" stroke-width="2"/><rect x="${x-7}" y="${Math.min(o,c)}" width="14" height="${Math.abs(o-c)}" fill="${g?'var(--up)':'var(--down)'}"/>`,
+ln=(y,t)=>`<line x1="8" x2="292" y1="${y}" y2="${y}" stroke="var(--soft)" stroke-dasharray="4 4"/><text x="8" y="${y-7}" fill="var(--soft)" font-size="12">${t}</text>`,
+OB=`<svg viewBox="0 0 300 112" role="img" aria-label="A red candle marked as the order block, followed by green candles that rise above an old high"><rect x="75" y="66" width="217" height="38" fill="var(--disc)" opacity=".25"/>${ln(40,'Old high')}${cd(44,52,74,46,82,0)+cd(82,72,96,66,104,0)+cd(116,94,64,56,98,1)+cd(150,64,32,26,70,1)+cd(184,32,14,8,38,1)}<text x="200" y="90" fill="var(--ink)" font-size="12">Order block</text></svg>`,
+SW=`<svg viewBox="0 0 300 112" role="img" aria-label="A candle goes above yesterday's high, then closes back below it, and price falls">${ln(38,"Yesterday's high")}${cd(130,96,74,68,102,1)+cd(160,74,52,46,80,1)+cd(190,52,58,14,64,0)+cd(220,58,80,54,86,0)}<text x="202" y="22" fill="var(--ink)" font-size="12">Swept</text></svg>`,
 T={
 pd:['Premium and discount','The 1H range is split in half. The upper half is called premium and the lower half is called discount.','Many traders look for sells in premium and buys in discount, so they are not selling low or buying high.','Price can stay in one half for a long time when the trend is strong.'],
 adr:['Average daily range','How far gold usually moves from its low to its high in one day. This page uses the last 14 days.','If most of the usual range is already used, there may be less room left for a big move today.','On big news days gold can go well past 100%.'],
@@ -343,6 +353,9 @@ $('gl').innerHTML=Object.values(T).map(t=>`<details><summary>${t[0]}</summary><d
   else{w.style.cssText='margin:'+(hd.style.marginTop||'0')+' 0 '+(hd.style.marginBottom||'0');hd.style.margin=0;hd.before(w);w.append(hd,b);w.after(p)}
   b.onclick=()=>{p.hidden=!p.hidden;b.setAttribute('aria-expanded',String(!p.hidden))};
 })}
+// dark or white background, remembered on this device
+{const R=document.documentElement,mt=document.querySelector('meta[name=theme-color]'),c=()=>mt.content=R.dataset.theme==='light'?'#f4f3f8':'#0e0e12';c();
+$('th').onclick=()=>{const l=R.dataset.theme!=='light';l?R.dataset.theme='light':delete R.dataset.theme;c();try{localStorage.theme=l?'light':'dark'}catch(e){}}}
 // highlight the section being read
 {const A=[...document.querySelectorAll('.menu a')],H=A.map(a=>document.querySelector(a.getAttribute('href')));let c=-1;
 const on=()=>{let i=H.findLastIndex(h=>h.getBoundingClientRect().top<170);if(innerHeight+scrollY>=document.body.scrollHeight-4)i=H.length-1;i=Math.max(0,i);if(i===c)return;c=i;A.forEach((a,j)=>j===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));const m=A[i].parentNode;m.scrollLeft=A[i].offsetLeft-m.offsetLeft-40};
