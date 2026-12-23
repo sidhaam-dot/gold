@@ -421,4 +421,27 @@ function amd(){const v=$('amd'),W=v.clientWidth,H=v.clientHeight,R=62,B=22,T0=20
   s+=[[0,'start'],[2,'middle'],[4,'middle'],[5,'middle']].map(([i,k])=>`<text x="${X(A.times[i])}" y="${H-5}" text-anchor="${k}">${hm(A.times[i])}</text>`).join('');
   v.innerHTML=s;hover(v,i=>{const c=C[i];$('ac').innerHTML=`<line x1="${M[i]}" x2="${M[i]}" y1="${T0}" y2="${H-B}" stroke="var(--soft)"/><circle cx="${M[i]}" cy="${y(c[4])}" r="4" fill="var(--ink)"/>`;return`<b>${hm(c[0])}, 15m</b><br>High ${n(c[2])}<br>Low ${n(c[3])}<br>Close ${n(c[4])}`},x=>{const i=Math.round((x/(W-R)*(b-a)-450)/900),u=a+i*900,k=C.findIndex(c=>c[0]===u);return k<0?null:k})}
 const ro=new ResizeObserver(()=>{candles();if(A)amd();if(U)usd();if(S){gauge();bars();hours();donut()}});ro.observe($('chart'));ro.observe($('amd'));ro.observe($('gauge'));ro.observe($('bars'));ro.observe($('hours'));ro.observe($('usd'));
+// an open page loads new data by itself: look every 2 minutes, wait for a quiet moment, then come back exactly as it was
+{const B=['cA','cR','cS'],all=q=>[...document.querySelectorAll(q)],mem=(k,v)=>{try{if(v===undefined)return JSON.parse(sessionStorage.getItem(k));sessionStorage.setItem(k,JSON.stringify(v));return true}catch(e){return null}};
+let fresh=false,touch=0,pick={};
+const K=mem('dayKeep');mem('dayKeep',null);
+if(K&&Date.now()-K.at<60000){
+  B.forEach((i,j)=>$(i).value=K.calc[j]);$('calc').oninput();
+  all('.q').forEach((b,i)=>{if(K.q.includes(i))b.click()});all('#gl details').forEach((d,i)=>d.open=K.gl.includes(i));
+  for(const k in K.pick)all(`#${k} button`)[K.pick[k]]?.click();pick=K.pick;
+  document.activeElement?.blur();
+  // return to the same card, not the same height: cards above it may have grown or shrunk
+  const back=()=>{const c=all('main section')[K.card];if(c&&K.y>0&&Date.now()-touch>1500)scrollBy({top:c.getBoundingClientRect().top-K.top,behavior:'instant'})};
+  back();requestAnimationFrame(back);setTimeout(back,400)}
+for(const k of['span','pfS'])$(k).addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick[k]=[...b.parentNode.children].indexOf(b)},true);
+for(const k of['pointerdown','pointermove','keydown','scroll','touchmove'])addEventListener(k,()=>touch=Date.now(),{passive:true});
+const swap=()=>{
+  if(!fresh||document.hidden||Date.now()-touch<15000||B.includes(document.activeElement?.id)||String(getSelection()))return;
+  // at most one refresh in 3 minutes, so two servers with different copies can never cause a loop
+  if(Date.now()-(mem('dayLast')||0)<180000||!mem('dayLast',Date.now()))return;
+  const on=q=>all(q).map((e,i)=>e.open||e.getAttribute('aria-expanded')==='true'?i:-1).filter(i=>i>=0);
+  const C=all('main section'),card=Math.max(0,C.findIndex(c=>c.getBoundingClientRect().bottom>120));
+  if(mem('dayKeep',{at:Date.now(),y:scrollY,card,top:C[card].getBoundingClientRect().top,calc:B.map(i=>$(i).value),q:on('.q'),gl:on('#gl details'),pick}))location.reload()};
+const look=async()=>{if(document.hidden||fresh)return;try{const r=await fetch('data.js',{cache:'no-cache'});if(!r.ok)return;const u=/"updated": ?(\d+)/.exec(await r.text());if(u&&+u[1]>D.updated)fresh=true}catch(e){}};
+setInterval(look,120000);setInterval(swap,5000);document.addEventListener('visibilitychange',()=>look().then(swap))}
 })()</script></body></html>
