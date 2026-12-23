@@ -144,7 +144,7 @@ html{scroll-padding-top:120px;scroll-behavior:smooth}@media(prefers-reduced-moti
 <section class="card c5" id="perfC"><h3 style="margin-bottom:8px">Bigger picture</h3><div id="perf"></div></section>
 
 <h2 class="sh" id="stats-s">Statistics</h2>
-<section class="card c7" id="sesC"><div class="hd"><div><h3>Session ranges</h3><p class="soft">Dollars from high to low, last 7 trading days</p></div><div class="key" id="sesK"></div></div><svg id="bars" role="img" aria-label="Range of the Asian, London and New York sessions for the last 7 trading days"></svg><details><summary>Show the numbers</summary><div class="tw" id="barsT"></div></details></section>
+<section class="card c7" id="sesC"><div class="hd"><div><h3>Session ranges</h3><p class="soft">Pips from high to low, last 7 trading days</p></div><div class="key" id="sesK"></div></div><svg id="bars" role="img" aria-label="Range of the Asian, London and New York sessions for the last 7 trading days"></svg><details><summary>Show the numbers in pips</summary><div class="tw" id="barsT"></div></details></section>
 <section class="card c5" id="madeC"><h3>When the day's high and low form</h3><p class="soft" id="madeS"></p><svg id="donut" role="img" aria-label="Share of daily highs and lows formed in each session"></svg><div id="madeK"></div></section>
 <section class="card" style="grid-column:1/-1" id="hourC"><h3>Busiest hours</h3><p class="soft" id="hourS"></p><svg id="hours" role="img" aria-label="Average 1H candle size by hour of the day"></svg><details><summary>Show the numbers</summary><div class="tw" id="hoursT"></div></details></section>
 
@@ -311,23 +311,23 @@ function gauge(){
   v.innerHTML=`<defs><linearGradient id="gg"><stop stop-color="#8a63e8"/><stop offset=".6" stop-color="#e2528f"/><stop offset="1" stop-color="#f0a040"/></linearGradient></defs><path d="${arc(0,MAX)}" fill="none" stroke="var(--in)" stroke-width="22"/><path d="${arc(0,Math.max(1,pc))}" fill="none" stroke="url(#gg)" stroke-width="22"/><line x1="${ux}" y1="${uy}" x2="${tx-(tx-cx)*.03}" y2="${ty+(cy-ty)*.03}" stroke="var(--ink)" stroke-width="2"/><text x="${tx+4}" y="${ty-2}">100%</text><line x1="${cx}" y1="${cy}" x2="${nx}" y2="${ny2}" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="8" fill="var(--ink)"/><path id="gaP" d="M${cx-R} ${cy}A${R} ${R} 0 0 1 ${cx+R} ${cy}" fill="none"/><text class="gp"><textPath href="#gaP" startOffset="${at}" text-anchor="middle">${lab}</textPath></text>`;
   $('gaugeT').innerHTML=`<b style="font-size:30px;line-height:1.2;font-weight:700">${lab}</b><br><b style="font-weight:600">moved today</b><br><span class="soft">${Math.round(pc)}% of a usual day (${pip(S.adr)}, 14 day average)</span>`;
 }
-const SE=[['Asian','--asia'],['London','--lon'],['New York','--ny']],r0=x=>x==null?'None yet':x.toFixed(1);
+const SE=[['Asian','--asia'],['London','--lon'],['New York','--ny']],r0=x=>x==null?'None yet':pip(x);
 const nice=x=>{const k=x/3,p=10**Math.floor(Math.log10(k)),u=[1,2,2.5,5,10].find(q=>q*p>=k)*p;return u};
-const axis=(mx,W,H,L,B)=>{const u=nice(mx),top=Math.ceil(mx/u)*u,y=p=>10+(top-p)/top*(H-B-10);let s='';for(let p=0;p<=top+.01;p+=u)s+=`<line x1="${L}" x2="${W}" y1="${y(p)}" y2="${y(p)}" stroke="var(--line)"/><text x="${L-8}" y="${y(p)+4}" text-anchor="end">${+p.toFixed(1)}</text>`;return[s,y]};
+const axis=(mx,W,H,L,B)=>{const u=nice(mx),top=Math.ceil(mx/u)*u,y=p=>10+(top-p)/top*(H-B-10);let s='';for(let p=0;p<=top+.01;p+=u)s+=`<line x1="${L}" x2="${W}" y1="${y(p)}" y2="${y(p)}" stroke="var(--line)"/><text x="${L-8}" y="${y(p)+4}" text-anchor="end">${Math.round(p*10).toLocaleString('en-US')}</text>`;return[s,y]};
 function bars(){
-  const v=$('bars'),W=v.clientWidth,H=v.clientHeight,L=34,B=24,Q=S.sessions,mx=Math.max(...Q.flatMap(q=>SE.map(([k])=>q[k]||0)));
+  const v=$('bars'),W=v.clientWidth,H=v.clientHeight,L=44,B=24,Q=S.sessions,mx=Math.max(...Q.flatMap(q=>SE.map(([k])=>q[k]||0)));
   let[s,y]=axis(mx,W,H,L,B);const g=(W-L)/Q.length,bw=Math.min(18,(g-10)/3-2);
   s='<defs>'+SE.map(([,c])=>`<linearGradient id="g${c}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="var(${c})"/><stop offset="1" stop-color="var(${c})" stop-opacity=".55"/></linearGradient>`).join('')+'</defs>'+s;
   Q.forEach((q,i)=>{const x0=L+g*i+g/2-(bw*3+4)/2;SE.forEach(([k,c],j)=>{if(q[k]==null)return;const x=x0+j*(bw+2),a=y(q[k]),b=y(0),R=Math.min(4,bw/2);s+=`<path d="M${x} ${b}V${a+R}q0 ${-R} ${R} ${-R}h${bw-2*R}q${R} 0 ${R} ${R}V${b}z" fill="url(#g${c})"/>`});s+=`<text x="${L+g*i+g/2}" y="${H-4}" text-anchor="middle">${i===Q.length-1&&day(q.t)===day(D.priceAt)?'Today':f(q.t,{weekday:'short'})}</text>`});
   v.innerHTML=s;hover(v,i=>`<b>${day(Q[i].t)}</b>`+SE.map(([k,c])=>`<br><i class="dot" style="background:var(${c})"></i>${k} ${r0(Q[i][k])}${Q[i].open===k?' so far':''}`).join(''),x=>x<L?null:Math.min(Q.length-1,Math.floor((x-L)/g)));
 }
 function hours(){
-  const v=$('hours'),W=v.clientWidth,H=v.clientHeight,L=34,B=24,Q=S.hours,mx=Math.max(...Q.map(q=>q[1]));let[s,y]=axis(mx,W,H,L,B);
+  const v=$('hours'),W=v.clientWidth,H=v.clientHeight,L=44,B=24,Q=S.hours,mx=Math.max(...Q.map(q=>q[1]));let[s,y]=axis(mx,W,H,L,B);
   const g=(W-L-16)/(Q.length-1),P=Q.map((q,i)=>[L+8+g*i,y(q[1])]),line=P.map((p,i)=>(i?'L':'M')+p).join(''),pk=Q.findIndex(q=>q[1]===mx),h2=h=>String(h).padStart(2,'0')+':00';
   s=`<defs><linearGradient id="hl"><stop stop-color="#8a63e8"/><stop offset=".55" stop-color="#e2528f"/><stop offset="1" stop-color="#d98524"/></linearGradient></defs>`+s+`<path d="${line}L${P.at(-1)[0]} ${y(0)}L${P[0][0]} ${y(0)}Z" fill="url(#hl)" opacity=".14"/><path d="${line}" fill="none" stroke="url(#hl)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${P[pk][0]}" cy="${P[pk][1]}" r="5" fill="var(--ink)" stroke="var(--card)" stroke-width="2"/><g id="cur"></g>`;
   const st=W<460?4:2;Q.forEach((q,i)=>{if(i%st===0&&i<Q.length-1||i===0)s+=`<text x="${P[i][0]}" y="${H-4}" text-anchor="middle">${h2(q[0]).slice(0,W<460?5:5)}</text>`});
-  v.innerHTML=s;$('hourS').textContent=`Average 1H candle in dollars, last ${S.hourDays} days. Biggest: ${h2(Q[pk][0])} to ${h2((Q[pk][0]+1)%24)}, at ${mx.toFixed(1)}`;
-  hover(v,i=>{$('cur').innerHTML=`<line x1="${P[i][0]}" x2="${P[i][0]}" y1="10" y2="${y(0)}" stroke="var(--soft)"/><circle cx="${P[i][0]}" cy="${P[i][1]}" r="5" fill="var(--ink)"/>`;return`<b>${h2(Q[i][0])} to ${h2((Q[i][0]+1)%24)}</b><br>Average ${Q[i][1].toFixed(1)}`},x=>Math.max(0,Math.min(Q.length-1,Math.round((x-L-8)/g))));
+  v.innerHTML=s;$('hourS').textContent=`Average 1H candle in pips, last ${S.hourDays} days. Biggest: ${h2(Q[pk][0])} to ${h2((Q[pk][0]+1)%24)}, at ${pip(mx)}`;
+  hover(v,i=>{$('cur').innerHTML=`<line x1="${P[i][0]}" x2="${P[i][0]}" y1="10" y2="${y(0)}" stroke="var(--soft)"/><circle cx="${P[i][0]}" cy="${P[i][1]}" r="5" fill="var(--ink)"/>`;return`<b>${h2(Q[i][0])} to ${h2((Q[i][0]+1)%24)}</b><br>Average ${pip(Q[i][1])}`},x=>Math.max(0,Math.min(Q.length-1,Math.round((x-L-8)/g))));
 }
 function usd(){
   // two panels with their own scale, because gold moves several times more than the dollar
@@ -352,8 +352,8 @@ if(S){
   $('sesK').innerHTML=SE.map(([k,c])=>`<span><i class="dot" style="background:var(${c})"></i>${k}</span>`).join('');
   $('madeS').textContent=`Highs and lows of the last ${S.madeDays} finished days`;
   $('madeK').innerHTML=[...SE,['Other','--oth']].map(([k,c])=>`<div class="row"><div><strong><i class="dot" style="background:var(${c})"></i>${k}</strong><span class="soft">${hrs[k]}</span></div><b>${S.made[k]} (${Math.round(S.made[k]/T*100)}%)</b></div>`).join('');
-  $('barsT').innerHTML='<table><tr><th>Day</th>'+SE.map(([k])=>`<th>${k}</th>`).join('')+'</tr>'+S.sessions.map(q=>`<tr><td>${day(q.t)}</td>`+SE.map(([k])=>`<td>${r0(q[k])}</td>`).join('')+'</tr>').join('')+'</table>';
-  $('hoursT').innerHTML='<table><tr><th>Hour from</th><th>Average candle</th></tr>'+S.hours.map(q=>`<tr><td>${String(q[0]).padStart(2,'0')}:00</td><td>${q[1].toFixed(1)}</td></tr>`).join('')+'</table>';
+  $('barsT').innerHTML='<table><tr><th>Day</th>'+SE.map(([k])=>`<th>${k}</th>`).join('')+'</tr>'+S.sessions.map(q=>`<tr><td>${day(q.t)}</td>`+SE.map(([k])=>`<td>${r0(q[k]).replace(' pips','')}</td>`).join('')+'</tr>').join('')+'</table>';
+  $('hoursT').innerHTML='<table><tr><th>Hour from</th><th>Average candle</th></tr>'+S.hours.map(q=>`<tr><td>${String(q[0]).padStart(2,'0')}:00</td><td>${pip(q[1])}</td></tr>`).join('')+'</table>';
 }else for(const i of['sesC','madeC','hourC'])$(i).hidden=true,$('gauge').parentNode.hidden=true;
 // beginner guide: [term, what it is, why it matters, remember, drawing]
 {const cd=(x,o,c,h,l,g)=>`<path d="M${x} ${h}V${l}" stroke="${g?'var(--up)':'var(--down)'}" stroke-width="2"/><rect x="${x-7}" y="${Math.min(o,c)}" width="14" height="${Math.abs(o-c)}" fill="${g?'var(--up)':'var(--down)'}"/>`,
