@@ -170,6 +170,8 @@ D.bias??=[];D.liq??=[];const S=D.stats;
 const $=i=>document.getElementById(i),TZ='Indian/Maldives';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const f=(t,o)=>new Intl.DateTimeFormat('en-GB',{timeZone:TZ,...o}).format(new Date(t*1000));
+// gold: 1 pip = $0.10
+const pip=v=>Math.round(v*10).toLocaleString('en-US')+' pips';
 const hm=t=>f(t,{hour:'2-digit',minute:'2-digit'}),day=t=>f(t,{weekday:'short',day:'numeric',month:'short'});
 const n=x=>x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const inside=z=>D.price<=z.top&&D.price>=z.bot;
@@ -186,7 +188,7 @@ if(G){
   $('oddS').textContent=hi&&lo?'Today: both have been taken.':hi?'Today: the high has been taken, the low has not.':lo?'Today: the low has been taken, the high has not.':'Today: neither has been taken yet.';
   $('oddL').innerHTML=[['High taken',o.high],['Low taken',o.low],['Both taken',o.both],['Neither',o.none]].map(([a,b])=>`<div><span class="soft">${a}</span><b>${b}%</b></div>`).join('');
   $('oddF').textContent=`How often each one happened over the last ${o.days} days, by the end of the day.`;
-  $('weekC').innerHTML=`<div class="stat" style="padding:0"><span>This week so far</span><b>${n(G.week)}</b></div><div class="meter"><i style="width:${Math.min(100,w)}%"></i></div><p class="soft">${Math.round(w)}% of a usual full week (${G.weekAvg.toFixed(0)})</p>`;
+  $('weekC').innerHTML=`<div class="stat" style="padding:0"><span>This week so far</span><b>${pip(G.week)}</b></div><div class="meter"><i style="width:${Math.min(100,w)}%"></i></div><p class="soft">${Math.round(w)}% of a usual full week (${pip(G.weekAvg)})</p>`;
   $('perf').innerHTML=`<div class="stat" style="padding-bottom:0"><span>12 month range</span><b>${Math.round(pos)}% of the way up</b></div><div class="meter" style="flex:none"><i style="width:100%;opacity:.55"></i><u style="left:${pos}%"></u></div><div class="ends" style="margin:0 0 6px"><span class="soft">${n(G.yearLow)}</span><span class="soft">${n(G.yearHigh)}</span></div>`+G.perf.map(x=>kv(x.name,pc(x.chg),cl(x.chg))).join('')+kv('200 day average',`${n(G.avg200)}, price is ${D.price>G.avg200?'above':'below'}`)+(v?kv('Silver today',`${n(v.price)} (${pc(v.chg)})`,cl(v.chg))+kv('Gold to silver ratio',v.ratio.toFixed(1)):'');
 }else for(const i of['oddC','perfC'])$(i).hidden=true;
 // lot size: one lot is contract ounces, so a $1 move is worth that many dollars
@@ -291,7 +293,7 @@ function gauge(){
   const[nx,ny2]=pt(pc,r-22),[tx,ty]=pt(100,r+15),[ux,uy]=pt(100,r-13);
   v.setAttribute('aria-label',`${Math.round(pc)}% of the usual daily range used`);
   v.innerHTML=`<defs><linearGradient id="gg"><stop stop-color="#8a63e8"/><stop offset=".6" stop-color="#e2528f"/><stop offset="1" stop-color="#f0a040"/></linearGradient></defs><path d="${arc(0,MAX)}" fill="none" stroke="var(--in)" stroke-width="22"/><path d="${arc(0,Math.max(1,pc))}" fill="none" stroke="url(#gg)" stroke-width="22"/><line x1="${ux}" y1="${uy}" x2="${tx-(tx-cx)*.03}" y2="${ty+(cy-ty)*.03}" stroke="var(--ink)" stroke-width="2"/><text x="${tx+4}" y="${ty-2}">100%</text><line x1="${cx}" y1="${cy}" x2="${nx}" y2="${ny2}" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="8" fill="var(--ink)"/>`;
-  $('gaugeT').innerHTML=`<b style="font-size:24px;font-weight:600">${Math.round(pc)}%</b><br><span class="soft">Moved ${n(used)} today. A usual day is ${n(S.adr)} (14 day average).</span>`;
+  $('gaugeT').innerHTML=`<b style="font-size:24px;font-weight:600">${Math.round(pc)}%</b><br><span class="soft">Moved ${pip(used)} today. A usual day is ${pip(S.adr)} (14 day average).</span>`;
 }
 const SE=[['Asian','--asia'],['London','--lon'],['New York','--ny']],r0=x=>x==null?'None yet':x.toFixed(1);
 const nice=x=>{const k=x/3,p=10**Math.floor(Math.log10(k)),u=[1,2,2.5,5,10].find(q=>q*p>=k)*p;return u};
@@ -344,7 +346,7 @@ OB=`<svg viewBox="0 0 300 112" role="img" aria-label="A red candle marked as the
 SW=`<svg viewBox="0 0 300 112" role="img" aria-label="A candle goes above yesterday's high, then closes back below it, and price falls">${ln(38,"Yesterday's high")}${cd(130,96,74,68,102,1)+cd(160,74,52,46,80,1)+cd(190,52,58,14,64,0)+cd(220,58,80,54,86,0)}<text x="202" y="22" fill="var(--ink)" font-size="12">Swept</text></svg>`,
 T={
 pd:['Premium and discount','The 1H range is split in half. The upper half is called premium and the lower half is called discount.','Many traders look for sells in premium and buys in discount, so they are not selling low or buying high.','Price can stay in one half for a long time when the trend is strong.'],
-adr:['Average daily range','How far gold usually moves from its low to its high in one day. This page uses the last 14 days.','If most of the usual range is already used, there may be less room left for a big move today.','On big news days gold can go well past 100%.'],
+adr:['Average daily range','How far gold usually moves from its low to its high in one day. This page uses the last 14 days and counts 1 pip as $0.10, so a $1 move is 10 pips.','If most of the usual range is already used, there may be less room left for a big move today.','On big news days gold can go well past 100%.'],
 kz:['Killzone','A set time of day when a big market, such as London or New York, is getting busy.','Gold often moves more at busy times, so many traders only watch the chart then.','It tells you when to watch, not which way price will go.'],
 tr:['Bullish and bearish','Bullish means price is moving up and breaking old highs. Bearish means it is moving down and breaking old lows.','Many traders prefer to trade in the same direction as the bigger timeframes, such as the 4H.','A trend can change at any time, and timeframes often disagree.'],
 rsi:['RSI','A number from 0 to 100 that shows how strong recent moves up have been compared with moves down.','Above 70 means price has risen fast. Below 30 means it has fallen fast.','A high or low RSI is not a signal by itself. Strong trends can keep it there for days.'],
