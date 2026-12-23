@@ -280,7 +280,7 @@ const GAPS=VIEW.map(v=>v[1].length?gaps(v[1]):[]);
 const mark=()=>{btn('#tf').forEach((b,i)=>b.setAttribute('aria-pressed',i===tf));btn('#span').forEach((b,i)=>{b.textContent=VIEW[tf][2][i][0];b.setAttribute('aria-pressed',i===span)});
   $('chartH').textContent=VIEW[tf][0]+' chart';
   const near=g=>Math.max(g.bot-D.price,D.price-g.top,0),L=[...GAPS[tf]].sort((a,b)=>near(a)-near(b)),g=L[0];
-  $('fvgT').textContent=(g?`${L.length} open ${VIEW[tf][0]} FVG${L.length>1?'s':''}. Nearest to price: ${g.up?'bullish':'bearish'}, ${g.bot.toFixed(1)} to ${g.top.toFixed(1)}.`:`No open ${VIEW[tf][0]} FVGs right now.`)+(tf?` 5M candles up to ${hm(D.priceAt)}. The page updates every 30 minutes.`:'')};
+  $('fvgT').textContent=(g?`${L.length} open ${VIEW[tf][0]} FVG${L.length>1?'s':''}. Nearest to price: ${g.up?'bullish':'bearish'}, ${g.bot.toFixed(1)} to ${g.top.toFixed(1)}.`:`No open ${VIEW[tf][0]} FVGs right now.`)+(tf?` 5M candles up to ${hm(D.priceAt)}. The page updates every 10 minutes.`:'')};
 btn('#tf').forEach((b,i)=>b.onclick=()=>{tf=i;mark();candles()});btn('#span').forEach((b,i)=>b.onclick=()=>{span=i;mark();candles()});mark();
 function candles(){
   const v=$('chart'),W=v.clientWidth,H=v.clientHeight,R=64,B=22,C=VIEW[tf][1].slice(-VIEW[tf][2][span][1]);if(!W||!C.length)return;
