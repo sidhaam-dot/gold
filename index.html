@@ -223,8 +223,8 @@ if(U){
 }else $('usdC').hidden=true;
 if(X){
   const mx=Math.max(...X.items.map(x=>x.m15));
-  $('reS').textContent=`Average high to low move in the first 15 minutes. An ordinary 15 minutes averages ${pip(X.usual)}, the thin line.`;
-  $('reL').innerHTML=X.items.map(x=>`<div class="re"><div class="t"><span>${esc(x.name.replace('Fed rate decision','FOMC (Fed rate decision)'))}</span><span style="white-space:nowrap;flex:none">${pip(x.m15)} <span class="soft" style="font-weight:400">in 15 min</span></span></div><div class="b"><i style="width:${x.m15/mx*100}%"></i><u style="left:${X.usual/mx*100}%"></u></div><p class="soft">First hour ${pip(x.h1)}. Biggest 15 minutes ${pip(x.max)}, ${f(x.maxAt,{day:'numeric',month:'short'})}</p>${x.next&&x.next>Date.now()/1000?`<span class="chip High" style="display:inline-block;margin-top:6px">Next: ${day(x.next)}, ${hm(x.next)}</span>`:''}</div>`).join('');
+  $('reS').textContent=`Average high to low move in the first 15 minutes. An ordinary 15 minutes averages ${pip(X.usual)}, the thin line.${X.usual1?` An ordinary minute averages ${pip(X.usual1)}.`:''}`;
+  $('reL').innerHTML=X.items.map(x=>`<div class="re"><div class="t"><span>${esc(x.name.replace('Fed rate decision','FOMC (Fed rate decision)'))}</span><span style="white-space:nowrap;flex:none">${pip(x.m15)} <span class="soft" style="font-weight:400">in 15 min</span></span></div><div class="b"><i style="width:${x.m15/mx*100}%"></i><u style="left:${X.usual/mx*100}%"></u></div><p class="soft">${x.m1?`<b style="color:var(--ink);font-weight:600">First minute ${pip(x.m1)}</b>. `:''}First hour ${pip(x.h1)}. Biggest 15 minutes ${pip(x.max)}, ${f(x.maxAt,{day:'numeric',month:'short'})}</p>${x.next&&x.next>Date.now()/1000?`<span class="chip High" style="display:inline-block;margin-top:6px">Next: ${day(x.next)}, ${hm(x.next)}</span>`:''}</div>`).join('');
   $('reF').textContent=`Average of the last ${Math.min(...X.items.map(x=>x.n))} to ${Math.max(...X.items.map(x=>x.n))} releases. 1 pip is $0.10. It shows size, not direction, and the next move can be much bigger.`;
 }else $('reC').hidden=true;
 // killzones are set in New York time, so daylight saving is handled
