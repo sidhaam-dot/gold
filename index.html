@@ -31,7 +31,7 @@ h1{font-size:24px;line-height:1.2;font-weight:700}h2{font-size:17px;line-height:
 .seg{display:flex;background:var(--in);border-radius:22px;padding:4px}.seg button{border:0;background:none;color:var(--soft);font:500 13px Poppins,system-ui,sans-serif;padding:8px 14px;border-radius:18px;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}button:focus-visible,summary:focus-visible,svg:focus-visible{outline:2px solid var(--prem);outline-offset:2px}
 svg{display:block;width:100%;touch-action:pan-y}svg text{font:500 12px Poppins,system-ui,sans-serif;fill:var(--soft)}svg .v{fill:var(--ink);font-weight:600}
-#chart{height:340px}#bars,#hours{height:230px}#usd{height:250px}.card>#usd,.card>#chart,.card>#bars,.card>#hours{flex:1 0 auto}#gauge{height:184px}#gauge .gp{font-size:15px;font-weight:700;fill:var(--ink)}#donut{height:210px}
+#chart{height:340px}#bars,#hours{height:230px}#usd{height:250px}.card>#usd,.card>#chart,.card>#bars,.card>#hours{flex:1 0 auto}#gauge{height:184px}#gauge .gp{font-size:15px;font-weight:700;fill:var(--ink)}#madeT{background:var(--in);border-radius:12px;padding:12px 14px;margin:12px 0 4px;font-size:14px;line-height:1.6}#madeT b{font-weight:600}.fr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.fr strong{display:block;font-weight:600;font-size:14px;line-height:1.35}.fr .soft{font-size:13px}.fg{display:grid;grid-template-columns:auto 1fr auto;gap:3px 8px;align-items:center;font-size:13px}.fg b{font-weight:600;text-align:right;min-width:52px}.fb{height:9px}.fb i{display:block;height:100%;min-width:2px;border-radius:0 4px 4px 0}
 .segs{display:flex;flex-wrap:wrap;gap:8px}.fk{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:7px;border:1.5px solid var(--c);background:color-mix(in srgb,var(--c) 25%,transparent)}.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--soft)}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;flex:none}
 .row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0}.row+.row{border-top:1px solid var(--line)}
 .row strong{display:block;font-weight:600}.row b{font-weight:600;text-align:right;flex:none}
@@ -145,7 +145,7 @@ html{scroll-padding-top:120px;scroll-behavior:smooth}@media(prefers-reduced-moti
 
 <h2 class="sh" id="stats-s">Statistics</h2>
 <section class="card c7" id="sesC"><div class="hd"><div><h3>Session ranges</h3><p class="soft">Pips from high to low, last 7 trading days</p></div><div class="key" id="sesK"></div></div><svg id="bars" role="img" aria-label="Range of the Asian, London and New York sessions for the last 7 trading days"></svg><details><summary>Show the numbers in pips</summary><div class="tw" id="barsT"></div></details></section>
-<section class="card c5" id="madeC"><h3>When the day's high and low form</h3><p class="soft" id="madeS"></p><svg id="donut" role="img" aria-label="Share of daily highs and lows formed in each session"></svg><div id="madeK"></div></section>
+<section class="card c5" id="madeC"><h3>When is the day's high and low made?</h3><p class="soft" id="madeS"></p><p id="madeT"></p><div id="madeK"></div><p class="soft" style="margin-top:10px">Some parts of the day are longer than others, so they have more chances. This shows what happened, not what comes next.</p></section>
 <section class="card" style="grid-column:1/-1" id="hourC"><h3>Busiest hours</h3><p class="soft" id="hourS"></p><svg id="hours" role="img" aria-label="Average 1H candle size by hour of the day"></svg><details><summary>Show the numbers</summary><div class="tw" id="hoursT"></div></details></section>
 
 <h2 class="sh" id="tools">Tools</h2>
@@ -339,19 +339,17 @@ function usd(){
   v.innerHTML=s+'<g id="uc"></g>';
   hover(v,i=>{$('uc').innerHTML=`<line x1="${g*i}" x2="${g*i}" y1="0" y2="${H-B}" stroke="var(--soft)"/><circle cx="${g*i}" cy="${Y[0](Q[i][1])}" r="4" fill="var(--ink)"/><circle cx="${g*i}" cy="${Y[1](Q[i][2])}" r="4" fill="var(--ink)"/>`;return`<b>${day(Q[i][0])}, ${hm(Q[i][0])}</b><br>Dollar ${Q[i][1].toFixed(2)}%<br>Gold ${Q[i][2].toFixed(2)}%<br>since ${day(Q[0][0])}`},x=>x>W-R?null:Math.max(0,Math.min(Q.length-1,Math.round(x/g))));
 }
-function donut(){
-  const v=$('donut'),W=v.clientWidth,H=v.clientHeight,cx=W/2,cy=H/2,r=78,T=Object.values(S.made).reduce((a,b)=>a+b,0);let a0=-Math.PI/2,s='';
-  const E=[...SE,['Other','--oth']],cum=[];
-  for(const[k,c]of E){const a1=a0+S.made[k]/T*2*Math.PI,gap=1/r;if(S.made[k]){const A=a0+gap,Z=a1-gap;s+=`<path d="M${cx+r*Math.cos(A)} ${cy+r*Math.sin(A)}A${r} ${r} 0 ${Z-A>Math.PI?1:0} 1 ${cx+r*Math.cos(Z)} ${cy+r*Math.sin(Z)}" fill="none" stroke="var(${c})" stroke-width="30"/>`}cum.push([a0,a1]);a0=a1}
-  const kz=Math.round((T-S.made.Other)/T*100);
-  v.innerHTML=s+`<text class="v" x="${cx}" y="${cy+4}" text-anchor="middle" style="font-size:26px">${kz}%</text><text x="${cx}" y="${cy+22}" text-anchor="middle">in a session</text>`;
-  hover(v,i=>`<b>${E[i][0]}</b><br>${S.made[E[i][0]]} of ${T}`,(x,y)=>{const d=Math.hypot(x-cx,y-cy);if(d<r-18||d>r+18)return null;let a=Math.atan2(y-cy,x-cx);if(a<-Math.PI/2)a+=2*Math.PI;const i=cum.findIndex(([p,q])=>a>=p&&a<q);return i<0?null:i});
-}
 if(S){
-  const u=Date.now()/1000,[mo,da,yr]=ny(u,{year:'numeric',month:'numeric',day:'numeric'}).split('/').map(Number),at=(h)=>hm(nyAt(yr,mo-1,da,h)),hrs={Asian:`${at(20)} to ${hm(nyAt(yr,mo-1,da,23)+3600)}`,London:`${at(2)} to ${at(5)}`,'New York':`${at(7)} to ${at(10)}`,Other:'all other hours'},T=Object.values(S.made).reduce((a,b)=>a+b,0);
+  const u=Date.now()/1000,[mo,da,yr]=ny(u,{year:'numeric',month:'numeric',day:'numeric'}).split('/').map(Number),at=h=>hm(h===24?nyAt(yr,mo-1,da,23)+3600:nyAt(yr,mo-1,da,h));
   $('sesK').innerHTML=SE.map(([k,c])=>`<span><i class="dot" style="background:var(${c})"></i>${k}</span>`).join('');
-  $('madeS').textContent=`Highs and lows of the last ${S.madeDays} finished days`;
-  $('madeK').innerHTML=[...SE,['Other','--oth']].map(([k,c])=>`<div class="row"><div><strong><i class="dot" style="background:var(${c})"></i>${k}</strong><span class="soft">${hrs[k]}</span></div><b>${S.made[k]} (${Math.round(S.made[k]/T*100)}%)</b></div>`).join('');
+  // the day's high and low, in days, for each part of the day in the order it happens
+  $('madeC').hidden=!S.form;
+  if(S.form){const N=S.madeDays,P=[['Market open','',18,20],['Asian session','--asia',20,24],['Between Asian and London','',0,2],['London session','--lon',2,5],['Between London and New York','',5,7],['New York session','--ny',7,10],['After New York','',10,17]],
+    mx=Math.max(...S.form.flat()),dn=n=>n+(n===1?' day':' days'),top=k=>{const m=Math.max(...S.form.map(q=>q[k])),L=S.form.flatMap((q,i)=>q[k]===m?[P[i][0]]:[]);return`${L.map(x=>`<b>${x}</b>`).join(' or ')} (${dn(m)})`},
+    bar=(t,n,c)=>`<span>${t}</span><span class="fb"><i style="width:${n/mx*100}%;background:var(${c})"></i></span><b>${dn(n)}</b>`;
+    $('madeS').textContent=`Every day has one highest and one lowest price. This is when they were made in the last ${N} finished days.`;
+    $('madeT').innerHTML=`Highest price most often: ${top(0)}<br>Lowest price most often: ${top(1)}`;
+    $('madeK').innerHTML=P.map(([k,c,a,b],i)=>`<div class="fr"><div><strong>${c?`<i class="dot" style="background:var(${c})"></i>`:''}${k}</strong><span class="soft">${at(a)} to ${at(b)}</span></div><div class="fg">${bar('High',S.form[i][0],'--up')}${bar('Low',S.form[i][1],'--down')}</div></div>`).join('')}
   $('barsT').innerHTML='<table><tr><th>Day</th>'+SE.map(([k])=>`<th>${k}</th>`).join('')+'</tr>'+S.sessions.map(q=>`<tr><td>${day(q.t)}</td>`+SE.map(([k])=>`<td>${r0(q[k]).replace(' pips','')}</td>`).join('')+'</tr>').join('')+'</table>';
   $('hoursT').innerHTML='<table><tr><th>Hour from</th><th>Average candle</th></tr>'+S.hours.map(q=>`<tr><td>${String(q[0]).padStart(2,'0')}:00</td><td>${pip(q[1])}</td></tr>`).join('')+'</table>';
 }else for(const i of['sesC','madeC','hourC'])$(i).hidden=true,$('gauge').parentNode.hidden=true;
@@ -435,7 +433,7 @@ function amd(){const v=$('amd'),W=v.clientWidth,H=v.clientHeight,R=62,B=22,T0=20
   s+=`<path d="M${pt(2).join('L')}L${pt(3).reverse().join('L')}Z" fill="var(--ink)" opacity=".18"/><path d="M${pt(4).join('L')}" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${M[e]}" cy="${y(C[e][4])}" r="4.5" fill="var(--ink)" stroke="var(--card)" stroke-width="2"/><g id="ac"></g>`;
   s+=[[0,'start'],[2,'middle'],[4,'middle'],[5,'middle']].map(([i,k])=>`<text x="${X(A.times[i])}" y="${H-5}" text-anchor="${k}">${hm(A.times[i])}</text>`).join('');
   v.innerHTML=s;hover(v,i=>{const c=C[i];$('ac').innerHTML=`<line x1="${M[i]}" x2="${M[i]}" y1="${T0}" y2="${H-B}" stroke="var(--soft)"/><circle cx="${M[i]}" cy="${y(c[4])}" r="4" fill="var(--ink)"/>`;return`<b>${hm(c[0])}, 15m</b><br>High ${n(c[2])}<br>Low ${n(c[3])}<br>Close ${n(c[4])}`},x=>{const i=Math.round((x/(W-R)*(b-a)-450)/900),u=a+i*900,k=C.findIndex(c=>c[0]===u);return k<0?null:k})}
-const ro=new ResizeObserver(()=>{candles();if(A)amd();if(U)usd();if(S){gauge();bars();hours();donut()}});ro.observe($('chart'));ro.observe($('amd'));ro.observe($('gauge'));ro.observe($('bars'));ro.observe($('hours'));ro.observe($('usd'));
+const ro=new ResizeObserver(()=>{candles();if(A)amd();if(U)usd();if(S){gauge();bars();hours()}});ro.observe($('chart'));ro.observe($('amd'));ro.observe($('gauge'));ro.observe($('bars'));ro.observe($('hours'));ro.observe($('usd'));
 // an open page loads new data by itself: look every 2 minutes, wait for a quiet moment, then come back exactly as it was
 {const B=['cA','cR','cS'],all=q=>[...document.querySelectorAll(q)],mem=(k,v)=>{try{if(v===undefined)return JSON.parse(sessionStorage.getItem(k));sessionStorage.setItem(k,JSON.stringify(v));return true}catch(e){return null}};
 let fresh=false,touch=0,pick={};
