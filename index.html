@@ -399,7 +399,7 @@ if(A){const x=A.stats,t=A.times.map(hm),up=A.side==='high',sd=A.side,op=up?'low'
   $('amdS').textContent=(A.today?'Today':'Last trading day')+', '+day(A.times[0])+'. Accumulation, manipulation, distribution';
   const lon=st==='asian'?'Waiting':A.m==='none'?(live?'Range not touched yet':'Stayed inside'):A.m==='both'?'Both sides taken':A.m==='swept'?cap(sd)+' swept'+(live?' so far':''):cap(sd)+' broken'+(live?' so far':'');
   const nyc=!(ny||done)?'Waiting':A.m!=='swept'?'No AMD setup':A.opp?cap(op)+' taken':ny?cap(op)+' not taken yet':'Did not follow';
-  $('amdP').innerHTML=[['Asian','--asia',`${t[0]} to ${t[1]}`,st==='asian'?'Forming now':`Range $${(A.hi-A.lo).toFixed(0)}`],['London','--lon',`${t[2]} to ${t[3]}`,lon],['New York','--ny',`${t[4]} to ${t[5]}`,nyc]].map(([a,c,h,v])=>`<div style="--c:var(${c})"><b>${a}</b><span class="soft">${h}</span><em>${v}</em></div>`).join('');
+  $('amdP').innerHTML=[['Asian','--asia',`${t[0]} to ${t[1]}`,st==='asian'?'Forming now':`Range ${pip(A.hi-A.lo)}`],['London','--lon',`${t[2]} to ${t[3]}`,lon],['New York','--ny',`${t[4]} to ${t[5]}`,nyc]].map(([a,c,h,v])=>`<div style="--c:var(${c})"><b>${a}</b><span class="soft">${h}</span><em>${v}</em></div>`).join('');
   const [h,d]=st==='asian'?['The Asian range is forming',`By the end of London, at least one side of it was taken on ${x.taken}% of past days.`]
    :live&&A.m==='none'?['Price is still inside the Asian range',`By the end of London, at least one side was taken on ${x.taken}% of past days.`]
    :A.m==='none'?['Price stayed inside the Asian range through London',`There is no AMD pattern on this day. This happened on ${x.none}% of past days.`]
