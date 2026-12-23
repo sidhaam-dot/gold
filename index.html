@@ -32,7 +32,7 @@ h1{font-size:24px;line-height:1.2;font-weight:700}h2{font-size:17px;line-height:
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}button:focus-visible,summary:focus-visible,svg:focus-visible{outline:2px solid var(--prem);outline-offset:2px}
 svg{display:block;width:100%;touch-action:pan-y}svg text{font:500 12px Poppins,system-ui,sans-serif;fill:var(--soft)}svg .v{fill:var(--ink);font-weight:600}
 #chart{height:340px}#bars,#hours{height:230px}#usd{height:250px}.card>#usd,.card>#chart,.card>#bars,.card>#hours{flex:1 0 auto}#gauge{height:184px}#gauge .gp{font-size:15px;font-weight:700;fill:var(--ink)}#donut{height:210px}
-.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--soft)}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;flex:none}
+.segs{display:flex;flex-wrap:wrap;gap:8px}.fk{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:7px;border:1.5px solid var(--c);background:color-mix(in srgb,var(--c) 25%,transparent)}.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--soft)}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;flex:none}
 .row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0}.row+.row{border-top:1px solid var(--line)}
 .row strong{display:block;font-weight:600}.row b{font-weight:600;text-align:right;flex:none}
 .kz{border-radius:14px;padding:14px;color:#fff;margin-top:10px}.kz.London{background:linear-gradient(120deg,#b52f6a,#7b2a86)}.kz.New{background:linear-gradient(120deg,#a85a0c,#a8335c)}
@@ -124,7 +124,7 @@ html{scroll-padding-top:120px;scroll-behavior:smooth}@media(prefers-reduced-moti
 <section class="card c4"><h3 style="margin-bottom:10px">Sessions and killzones</h3><div class="day" id="dayB" role="img" aria-label="Asian, London and New York sessions across the day"></div><div class="hrs"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div><p id="kzNow"></p><div id="kz" style="margin-bottom:16px"></div><h4 style="margin-top:auto;margin-bottom:8px">Candle closes in</h4><div class="timers" id="tm" style="margin-top:0"></div></section>
 
 <h2 class="sh" id="chart-s">Chart and trend</h2>
-<section class="card c8"><div class="hd"><div><h3>1H chart</h3><div class="key" style="margin-top:6px"><span><i class="dot" style="background:var(--prem)"></i>Premium zone</span><span><i class="dot" style="background:var(--disc)"></i>Discount zone</span></div></div><div class="seg" id="span"><button data-n="24">1 day</button><button data-n="70">3 days</button><button data-n="120">5 days</button></div></div><svg id="chart" role="img" aria-label="1H gold candles with premium and discount order blocks"></svg></section>
+<section class="card c8"><div class="hd"><div><h3 id="chartH">1H chart</h3><div class="key" style="margin-top:6px"><span><i class="dot" style="background:var(--prem)"></i>Premium zone</span><span><i class="dot" style="background:var(--disc)"></i>Discount zone</span><span><i class="fk" style="--c:var(--up)"></i>Bullish FVG</span><span><i class="fk" style="--c:var(--down)"></i>Bearish FVG</span></div></div><div class="segs"><div class="seg" id="tf"><button>1H</button><button>5M</button></div><div class="seg" id="span"><button></button><button></button><button></button></div></div></div><svg id="chart" role="img" aria-label="Gold candles with premium and discount order blocks and fair value gaps"></svg><p class="soft" id="fvgT" style="margin-top:10px"></p></section>
 <section class="card c4"><h3 style="margin-bottom:10px">Trend by timeframe</h3><table class="gt" id="bias"></table><p class="soft" id="biasT" style="margin-top:12px"></p></section>
 <section class="card" style="grid-column:1/-1" id="amdC"><h3>AMD profile</h3><p class="soft" id="amdS"></p><div class="ag"><svg id="amd" role="img" aria-label="Gold price line today across the Asian, London and New York sessions, with the Asian high and low"></svg><div><div class="ap" id="amdP"></div><div class="aw" id="amdT"></div><p class="soft" id="amdF" style="margin-top:10px"></p></div></div>
 <div class="pf" id="pf"><h4>Session profiles</h4><p class="soft">Each session is split into three 90 minute parts. The profile is the part where price makes its turning point. The part names below are the textbook idea, and real days often differ.</p><div class="seg ps" id="pfS"></div><div class="key" id="pfK"></div><div id="pfG"></div><div class="tw"><table class="gt pt" id="pfT"></table></div><p class="soft" id="pfF" style="margin-top:10px"></p></div></section>
@@ -159,7 +159,7 @@ html{scroll-padding-top:120px;scroll-behavior:smooth}@media(prefers-reduced-moti
 <h2 class="sh" id="guide">Beginner guide</h2>
 <section class="card" style="grid-column:1/-1"><p class="soft" style="margin-bottom:12px">Tap a word to see what it means. You can also tap the ? on any card above.</p><div class="gl" id="gl"></div></section>
 </main>
-<footer class="soft"><p>All times are Maldives time. Premium is above the midpoint of the current 1H range and discount is below it. An order block is the last opposite candle before a move that broke structure. It is removed once a 1H candle closes through it.</p><p>Everything is worked out by a script from MT5 candles, so it can differ from your TradingView indicators. News is from the Forex Factory weekly calendar. These are areas to watch, not trade signals or financial advice.</p></footer>
+<footer class="soft"><p>All times are Maldives time. Premium is above the midpoint of the current 1H range and discount is below it. An order block is the last opposite candle before a move that broke structure. It is removed once a 1H candle closes through it. An FVG is removed once price has traded all the way through it.</p><p>Everything is worked out by a script from MT5 candles, so it can differ from your TradingView indicators. News is from the Forex Factory weekly calendar. These are areas to watch, not trade signals or financial advice.</p></footer>
 </div><div id="tip" hidden></div>
 <script src="data.js"></script>
 <script>(async()=>{
@@ -268,24 +268,38 @@ function show(e,h){tip.innerHTML=h;tip.hidden=false;const r=tip.getBoundingClien
 // hover or tap anywhere in a column to see its numbers
 function hover(v,html,at){const go=e=>{const b=v.getBoundingClientRect(),i=at(e.clientX-b.left,e.clientY-b.top);i==null?hide():show(e,html(i))};v.onpointermove=v.onpointerdown=go;v.onpointerleave=hide}
 addEventListener('scroll',hide,{passive:true});
-let span=innerWidth<700?70:120;
-const mark=()=>document.querySelectorAll('#span button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===span));
-document.querySelectorAll('#span button').forEach(b=>b.onclick=()=>{span=+b.dataset.n;mark();candles()});mark();
+// chart choices: timeframe, then how much of it to show
+const M5=D.candles5||[],VIEW=[['1H',D.candles,[['1 day',24],['3 days',70],['5 days',120]]],['5M',M5,[['3 hours',36],['6 hours',72],['12 hours',144]]]],btn=q=>[...document.querySelectorAll(q+' button')];
+let tf=0,span=innerWidth<700?1:2;$('tf').hidden=!M5.length;
+// fair value gap: the space left between the candle before and the candle after a strong one. Gone once price has traded all the way through it; tiny gaps are skipped
+const gaps=C=>{const out=[],e=C.length-1,avg=C.reduce((a,c)=>a+c[2]-c[3],0)/C.length;
+  for(let i=2;i<e;i++)for(const up of[true,false]){const bot=up?C[i-2][2]:C[i][2],top=up?C[i][3]:C[i-2][3];
+    if(top-bot<avg*.1||C.slice(i+1).some(c=>up?c[3]<=bot:c[2]>=top))continue;out.push({t:C[i-1][0],up,top,bot})}
+  return out};
+const GAPS=VIEW.map(v=>v[1].length?gaps(v[1]):[]);
+const mark=()=>{btn('#tf').forEach((b,i)=>b.setAttribute('aria-pressed',i===tf));btn('#span').forEach((b,i)=>{b.textContent=VIEW[tf][2][i][0];b.setAttribute('aria-pressed',i===span)});
+  $('chartH').textContent=VIEW[tf][0]+' chart';
+  const near=g=>Math.max(g.bot-D.price,D.price-g.top,0),L=[...GAPS[tf]].sort((a,b)=>near(a)-near(b)),g=L[0];
+  $('fvgT').textContent=(g?`${L.length} open ${VIEW[tf][0]} FVG${L.length>1?'s':''}. Nearest to price: ${g.up?'bullish':'bearish'}, ${g.bot.toFixed(1)} to ${g.top.toFixed(1)}.`:`No open ${VIEW[tf][0]} FVGs right now.`)+(tf?` 5M candles up to ${hm(D.priceAt)}. The page updates every 30 minutes.`:'')};
+btn('#tf').forEach((b,i)=>b.onclick=()=>{tf=i;mark();candles()});btn('#span').forEach((b,i)=>b.onclick=()=>{span=i;mark();candles()});mark();
 function candles(){
-  const v=$('chart'),W=v.clientWidth,H=v.clientHeight,R=64,B=22,C=D.candles.slice(-span);
+  const v=$('chart'),W=v.clientWidth,H=v.clientHeight,R=64,B=22,C=VIEW[tf][1].slice(-VIEW[tf][2][span][1]);if(!W||!C.length)return;
   const cl=Math.min(...C.map(c=>c[3])),ch=Math.max(...C.map(c=>c[2])),m=(ch-cl)*.35;
   // zones close to the visible candles stretch the scale; far ones are left to the zone list
   const Z=D.zones.filter(z=>z.bot<ch+m&&z.top>cl-m),lo=Math.min(cl,...Z.map(z=>Math.max(z.bot,cl-m)))-4,hi=Math.max(ch,...Z.map(z=>Math.min(z.top,ch+m)))+4;
   const y=p=>6+(hi-p)/(hi-lo)*(H-B-12),w=(W-R)/C.length;let s='';
   for(const z of Z){const a=y(Math.min(z.top,hi)),b=y(Math.max(z.bot,lo)),c=z.side==='premium'?'--prem':'--disc';s+=`<rect x="0" y="${a}" width="${W-R}" height="${Math.max(3,b-a)}" rx="4" fill="var(${c})" opacity=".24"/>`}
   if(D.mid<hi&&D.mid>lo)s+=`<line x1="0" x2="${W-R}" y1="${y(D.mid)}" y2="${y(D.mid)}" stroke="var(--soft)" stroke-width="1.5" stroke-dasharray="6 4"/>`;
-  let ld=C[0]&&day(C[0][0]),lx=-99;
+  // each gap runs from the candle that made it to the right edge
+  const F=GAPS[tf].filter(g=>g.top>lo&&g.bot<hi).map(g=>({...g,x:Math.max(0,C.findIndex(c=>c[0]>=g.t))*w}));
+  for(const g of F){const a=y(Math.min(g.top,hi)),b=y(Math.max(g.bot,lo)),c=g.up?'--up':'--down';s+=`<rect class="fvg" x="${g.x+.75}" y="${a}" width="${W-R-g.x-1.5}" height="${Math.max(3,b-a)}" rx="2" fill="var(${c})" fill-opacity=".2" stroke="var(${c})" stroke-width="1.25"/>`}
+  const dk=c=>tf?hm(c[0]).slice(0,2):day(c[0]);let ld=dk(C[0]),lx=-99;
   C.forEach((c,i)=>{const x=i*w+w/2,u=c[4]>=c[1],a=y(Math.max(c[1],c[4])),b=y(Math.min(c[1],c[4])),q=u?'var(--up)':'var(--down)',bw=Math.min(14,w*.7);s+=`<line x1="${x}" x2="${x}" y1="${y(c[2])}" y2="${y(c[3])}" stroke="${q}"/><rect x="${x-bw/2}" y="${a}" width="${bw}" height="${Math.max(1,b-a)}" rx="1" fill="${q}"/>`;
-    const k=day(c[0]);if(k!==ld){ld=k;if(x-lx>62&&x<W-R-26){lx=x;s+=`<text x="${x}" y="${H-4}" text-anchor="middle">${f(c[0],{weekday:'short',day:'numeric'})}</text>`}}});
+    const k=dk(c);if(k!==ld){ld=k;if(x-lx>62&&x>18&&x<W-R-26){lx=x;s+=`<text x="${x}" y="${H-4}" text-anchor="middle">${tf?hm(c[0]):f(c[0],{weekday:'short',day:'numeric'})}</text>`}}});
   s+=`<line x1="0" x2="${W-R}" y1="${y(D.price)}" y2="${y(D.price)}" stroke="var(--ink)" stroke-width="1.5"/><rect x="${W-R+2}" y="${y(D.price)-11}" width="${R-2}" height="22" rx="6" fill="var(--ink)"/><text x="${W-R/2+1}" y="${y(D.price)+4}" text-anchor="middle" style="fill:var(--bg);font-weight:600">${D.price.toFixed(1)}</text>`;
   const used=[y(D.price)+4];for(const[p,t]of[[D.mid,'Midpoint'],...Z.flatMap(z=>[[z.top,z.top.toFixed(1)],[z.bot,z.bot.toFixed(1)]])]){if(p>hi||p<lo)continue;const q=y(p)+4;if(used.some(u=>Math.abs(u-q)<17))continue;used.push(q);s+=`<text x="${W-R+6}" y="${q}">${t}</text>`}
   v.innerHTML=s;
-  hover(v,i=>{const c=C[i];return`<b>${day(c[0])}, ${hm(c[0])}</b><br>Open ${n(c[1])}<br>High ${n(c[2])}<br>Low ${n(c[3])}<br>Close ${n(c[4])}`},x=>x>W-R?null:Math.max(0,Math.min(C.length-1,Math.floor(x/w))));
+  let py=0;hover(v,i=>{const c=C[i],g=F.find(g=>i*w+w/2>=g.x&&py>=y(g.top)-4&&py<=y(g.bot)+4);return(g?`<b>${g.up?'Bullish':'Bearish'} FVG</b><br>${n(g.bot)} to ${n(g.top)}<br>${pip(g.top-g.bot)}<br>`:'')+`<b>${day(c[0])}, ${hm(c[0])}</b><br>Open ${n(c[1])}<br>High ${n(c[2])}<br>Low ${n(c[3])}<br>Close ${n(c[4])}`},(x,q)=>{py=q;return x>W-R?null:Math.max(0,Math.min(C.length-1,Math.floor(x/w)))});
 }
 function gauge(){
   const v=$('gauge'),W=v.clientWidth,H=v.clientHeight,r=Math.min(W/2-34,H-46),cx=W/2,cy=H-16,used=D.dayHigh-D.dayLow,pc=used/S.adr*100,MAX=150;
@@ -355,6 +369,7 @@ rsi:['RSI','A number from 0 to 100 that shows how strong recent moves up have be
 amd:['AMD','Three steps some traders look for in a day. Accumulation: Asia makes a quiet range. Manipulation: London pushes past one side, then comes back inside. Distribution: New York moves to the other side.','It gives you a simple way to describe how the day has moved so far.','Most days do not finish all three steps, so do not trade it on its own.'],
 pr:['Session profiles','A simple way to describe a session. Split it into three 90 minute parts and see which part made the low of a rising session, or the high of a falling one.','It helps you review how London and New York usually move.','You only know the profile for certain after the session ends. While it is running, it can still change.'],
 ob:['Order block','The last opposite candle before a strong move that broke an old high or low.','Traders watch it because price sometimes reacts when it comes back to that area.','It can fail. On this page a zone is removed once a 1H candle closes through it.',OB],
+fvg:['FVG (fair value gap)','A gap left by a strong move. It is the space between the candle before the strong candle and the candle after it, where their wicks do not meet.','Price sometimes comes back into the gap before it moves on, so traders watch it as an area.','Many gaps are never filled, and many are passed straight through. On this page a gap is removed once price has traded all the way through it.'],
 liq:['Liquidity','Places where many stop orders probably sit, such as just above yesterday\'s high or just below yesterday\'s low.','Price can move quickly when those orders are hit.','Nobody can see the real orders. These levels are a good guess, not a fact.'],
 sw:['Swept and broken','Swept means price went past a level, then soon closed back on the side it came from. Broken means it went past and stayed there.','A sweep can be a sign that the move past the level had no strength.','A sweep does not always mean price will turn around.',SW],
 nw:['NFP, CPI, PCE and FOMC','NFP is the US jobs report. CPI and PCE show how fast prices are rising. FOMC is the meeting where the US central bank, the Fed, sets interest rates.','These can move gold a lot within minutes, because they affect the dollar and interest rates.','Spreads get wider and prices can jump, so a stop may close at a worse price than you set.'],
@@ -362,7 +377,7 @@ us:['Dollar strength','How the US dollar is doing today against other major curr
 lot:['Lot, risk and stop distance','A lot is the size of your trade. Risk is how much of your account you can lose. Stop distance is how far your stop is from your entry.','A bigger stop needs a smaller lot to keep the same risk.','The calculator does not include spread or slippage, so a real loss can be a little bigger.']},
 bd=t=>`${t[4]||''}<p>${t[1]}</p><p><span class="gt1">Why it matters:</span> ${t[2]}</p><p><span class="gt1">Remember:</span> ${t[3]}</p>`;
 $('gl').innerHTML=Object.values(T).map(t=>`<details><summary>${t[0]}</summary><div>${bd(t)}</div></details>`).join('');
-[['where',['pd']],['gauge',['adr']],['kz',['kz']],['bias',['tr','rsi']],['amdC',['amd','pr']],['premium',['ob']],['liqA',['liq','sw']],['reC',['nw']],['usdC',['us']],['calcC',['lot']]].forEach(([id,ks])=>{
+[['where',['pd']],['chart',['fvg','ob']],['gauge',['adr']],['kz',['kz']],['bias',['tr','rsi']],['amdC',['amd','pr']],['premium',['ob']],['liqA',['liq','sw']],['reC',['nw']],['usdC',['us']],['calcC',['lot']]].forEach(([id,ks])=>{
   const sec=$(id).closest('section'),hd=id==='where'?$(id):sec.querySelector('h3'),b=document.createElement('button'),p=document.createElement('div'),row=hd.closest('.hd'),w=document.createElement('div');
   b.type='button';b.className='q';b.textContent='?';b.setAttribute('aria-label','Explain '+ks.map(k=>T[k][0]).join(', '));b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','g-'+id);
   p.className='gx';p.id='g-'+id;p.hidden=true;p.innerHTML=ks.map((k,i)=>`<p class="gt1"${i?' style="margin-top:16px"':''}>${T[k][0]}</p>${bd(T[k])}`).join('');
@@ -433,7 +448,7 @@ if(K&&Date.now()-K.at<60000){
   // return to the same card, not the same height: cards above it may have grown or shrunk
   const back=()=>{const c=all('main section')[K.card];if(c&&K.y>0&&Date.now()-touch>1500)scrollBy({top:c.getBoundingClientRect().top-K.top,behavior:'instant'})};
   back();requestAnimationFrame(back);setTimeout(back,400)}
-for(const k of['span','pfS'])$(k).addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick[k]=[...b.parentNode.children].indexOf(b)},true);
+for(const k of['tf','span','pfS'])$(k).addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick[k]=[...b.parentNode.children].indexOf(b)},true);
 for(const k of['pointerdown','pointermove','keydown','scroll','touchmove'])addEventListener(k,()=>touch=Date.now(),{passive:true});
 const swap=()=>{
   if(!fresh||document.hidden||Date.now()-touch<15000||B.includes(document.activeElement?.id)||String(getSelection()))return;
