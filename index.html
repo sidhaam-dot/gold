@@ -93,6 +93,10 @@ html{scroll-padding-top:120px;scroll-behavior:smooth}@media(prefers-reduced-moti
 .res{background:linear-gradient(120deg,#3c2a72,#7a2c63);border-radius:14px;padding:16px;margin-top:14px}.res b{display:block;font-size:32px;line-height:1.2;font-weight:700}.res p{font-size:14px;color:#efe6fb}
 @media(min-width:560px){.calc{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:1000px){.c4s{grid-column:span 4}.topin{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:22px;padding:8px 14px}.brand{display:contents}.brand .id{order:0}.menu{order:1;margin:0}.pill{order:2}html{scroll-padding-top:76px}}
+/* amd profile */
+#amd{height:250px}.ag{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);margin-top:12px}.ap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.ap div{background:var(--in);border-top:4px solid var(--c);border-radius:0 0 12px 12px;padding:10px;font-size:14px;line-height:1.4}.ap b{display:block;font-weight:600}.ap em{display:block;font-style:normal;font-weight:500;margin-top:6px}
+.aw{background:var(--in);border-radius:12px;padding:14px;margin-top:10px}.aw b{display:block;font-size:16px;font-weight:600;margin-bottom:2px}
+@media(min-width:1000px){.ag{grid-template-columns:7fr 5fr;gap:24px}#amd{height:290px}}
 /* white theme */
 .th{flex:none;width:36px;height:36px;display:grid;place-items:center;padding:0;border:1px solid var(--line);border-radius:50%;background:none;color:var(--ink);cursor:pointer}.th svg{width:18px;height:18px}.th .sun,[data-theme=light] .th .moon{display:block}[data-theme=light] .th .sun,.th .moon{display:none}
 .topend{display:flex;align-items:center;gap:8px}@media(min-width:1000px){.topend{order:2}}
@@ -116,6 +120,7 @@ html{scroll-padding-top:120px;scroll-behavior:smooth}@media(prefers-reduced-moti
 <h2 class="sh" id="chart-s">Chart and trend</h2>
 <section class="card c8"><div class="hd"><div><h3>1H chart</h3><div class="key" style="margin-top:6px"><span><i class="dot" style="background:var(--prem)"></i>Premium zone</span><span><i class="dot" style="background:var(--disc)"></i>Discount zone</span></div></div><div class="seg" id="span"><button data-n="24">1 day</button><button data-n="70">3 days</button><button data-n="120">5 days</button></div></div><svg id="chart" role="img" aria-label="1H gold candles with premium and discount order blocks"></svg></section>
 <section class="card c4"><h3 style="margin-bottom:10px">Trend by timeframe</h3><table class="gt" id="bias"></table><p class="soft" id="biasT" style="margin-top:12px"></p></section>
+<section class="card" style="grid-column:1/-1" id="amdC"><h3>AMD profile</h3><p class="soft" id="amdS"></p><div class="ag"><svg id="amd" role="img" aria-label="Gold candles today across the Asian, London and New York sessions, with the Asian high and low"></svg><div><div class="ap" id="amdP"></div><div class="aw" id="amdT"></div><p class="soft" id="amdF" style="margin-top:10px"></p></div></div></section>
 
 <h2 class="sh" id="news-s">News</h2>
 <section class="card c6"><h3 style="margin-bottom:8px">US news today</h3><p id="count"></p><ul class="news" id="today"></ul><h4 id="nextH">Coming up</h4><ul class="news" id="next"></ul></section>
@@ -336,6 +341,7 @@ adr:['Average daily range','How far gold usually moves from its low to its high 
 kz:['Killzone','A set time of day when a big market, such as London or New York, is getting busy.','Gold often moves more at busy times, so many traders only watch the chart then.','It tells you when to watch, not which way price will go.'],
 tr:['Bullish and bearish','Bullish means price is moving up and breaking old highs. Bearish means it is moving down and breaking old lows.','Many traders prefer to trade in the same direction as the bigger timeframes, such as the 4H.','A trend can change at any time, and timeframes often disagree.'],
 rsi:['RSI','A number from 0 to 100 that shows how strong recent moves up have been compared with moves down.','Above 70 means price has risen fast. Below 30 means it has fallen fast.','A high or low RSI is not a signal by itself. Strong trends can keep it there for days.'],
+amd:['AMD','Three steps some traders look for in a day. Accumulation: Asia makes a quiet range. Manipulation: London pushes past one side, then comes back inside. Distribution: New York moves to the other side.','It gives you a simple way to describe how the day has moved so far.','Most days do not finish all three steps, so do not trade it on its own.'],
 ob:['Order block','The last opposite candle before a strong move that broke an old high or low.','Traders watch it because price sometimes reacts when it comes back to that area.','It can fail. On this page a zone is removed once a 1H candle closes through it.',OB],
 liq:['Liquidity','Places where many stop orders probably sit, such as just above yesterday\'s high or just below yesterday\'s low.','Price can move quickly when those orders are hit.','Nobody can see the real orders. These levels are a good guess, not a fact.'],
 sw:['Swept and broken','Swept means price went past a level, then soon closed back on the side it came from. Broken means it went past and stayed there.','A sweep can be a sign that the move past the level had no strength.','A sweep does not always mean price will turn around.',SW],
@@ -344,7 +350,7 @@ us:['Dollar strength','How the US dollar is doing today against other major curr
 lot:['Lot, risk and stop distance','A lot is the size of your trade. Risk is how much of your account you can lose. Stop distance is how far your stop is from your entry.','A bigger stop needs a smaller lot to keep the same risk.','The calculator does not include spread or slippage, so a real loss can be a little bigger.']},
 bd=t=>`${t[4]||''}<p>${t[1]}</p><p><span class="gt1">Why it matters:</span> ${t[2]}</p><p><span class="gt1">Remember:</span> ${t[3]}</p>`;
 $('gl').innerHTML=Object.values(T).map(t=>`<details><summary>${t[0]}</summary><div>${bd(t)}</div></details>`).join('');
-[['where',['pd']],['gauge',['adr']],['kz',['kz']],['bias',['tr','rsi']],['premium',['ob']],['liqA',['liq','sw']],['reC',['nw']],['usdC',['us']],['calcC',['lot']]].forEach(([id,ks])=>{
+[['where',['pd']],['gauge',['adr']],['kz',['kz']],['bias',['tr','rsi']],['amdC',['amd']],['premium',['ob']],['liqA',['liq','sw']],['reC',['nw']],['usdC',['us']],['calcC',['lot']]].forEach(([id,ks])=>{
   const sec=$(id).closest('section'),hd=id==='where'?$(id):sec.querySelector('h3'),b=document.createElement('button'),p=document.createElement('div'),row=hd.closest('.hd'),w=document.createElement('div');
   b.type='button';b.className='q';b.textContent='?';b.setAttribute('aria-label','Explain '+ks.map(k=>T[k][0]).join(', '));b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','g-'+id);
   p.className='gx';p.id='g-'+id;p.hidden=true;p.innerHTML=ks.map((k,i)=>`<p class="gt1"${i?' style="margin-top:16px"':''}>${T[k][0]}</p>${bd(T[k])}`).join('');
@@ -360,5 +366,32 @@ $('th').onclick=()=>{const l=R.dataset.theme!=='light';l?R.dataset.theme='light'
 {const A=[...document.querySelectorAll('.menu a')],H=A.map(a=>document.querySelector(a.getAttribute('href')));let c=-1;
 const on=()=>{let i=H.findLastIndex(h=>h.getBoundingClientRect().top<170);if(innerHeight+scrollY>=document.body.scrollHeight-4)i=H.length-1;i=Math.max(0,i);if(i===c)return;c=i;A.forEach((a,j)=>j===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));const m=A[i].parentNode;m.scrollLeft=A[i].offsetLeft-m.offsetLeft-40};
 addEventListener('scroll',on,{passive:true});on()}
-const ro=new ResizeObserver(()=>{candles();if(U)usd();if(S){gauge();bars();hours();donut()}});ro.observe($('chart'));ro.observe($('gauge'));ro.observe($('bars'));ro.observe($('hours'));ro.observe($('usd'));
+// AMD: Asian range, then London, then New York. A description of the day, not a signal
+const A=D.amd;$('amdC').hidden=!A;
+if(A){const x=A.stats,t=A.times.map(hm),up=A.side==='high',sd=A.side,op=up?'low':'high',cap=w=>w[0].toUpperCase()+w.slice(1),st=A.stage,live=st==='gap'||st==='london',ny=st==='ny',done=st==='done';
+  $('amdS').textContent=(A.today?'Today':'Last trading day')+', '+day(A.times[0])+'. Accumulation, manipulation, distribution';
+  const lon=st==='asian'?'Waiting':A.m==='none'?(live?'Range not touched yet':'Stayed inside'):A.m==='both'?'Both sides taken':A.m==='swept'?cap(sd)+' swept'+(live?' so far':''):cap(sd)+' broken'+(live?' so far':'');
+  const nyc=!(ny||done)?'Waiting':A.m!=='swept'?'No AMD setup':A.opp?cap(op)+' taken':ny?cap(op)+' not taken yet':'Did not follow';
+  $('amdP').innerHTML=[['Asian','--asia',`${t[0]} to ${t[1]}`,st==='asian'?'Forming now':`Range $${(A.hi-A.lo).toFixed(0)}`],['London','--lon',`${t[2]} to ${t[3]}`,lon],['New York','--ny',`${t[4]} to ${t[5]}`,nyc]].map(([a,c,h,v])=>`<div style="--c:var(${c})"><b>${a}</b><span class="soft">${h}</span><em>${v}</em></div>`).join('');
+  const [h,d]=st==='asian'?['The Asian range is forming',`By the end of London, at least one side of it was taken on ${x.taken}% of past days.`]
+   :live&&A.m==='none'?['Price is still inside the Asian range',`By the end of London, at least one side was taken on ${x.taken}% of past days.`]
+   :A.m==='none'?['Price stayed inside the Asian range through London',`There is no AMD pattern on this day. This happened on ${x.none}% of past days.`]
+   :A.m==='both'?['Both sides of the Asian range were taken',`There is no clear AMD pattern on this day. This happened on ${x.both}% of past days.`]
+   :A.m==='broken'?[`Price ${live?'is':'closed London'} ${up?'above the Asian high':'below the Asian low'}`,live?'It has not come back inside the range, so there is no sweep yet.':`It did not come back inside, so there is no AMD pattern on this day. This happened on ${x.broken}% of past days.`]
+   :live?[`The Asian ${sd} was swept and price is back inside`,'London is not finished, so this can still change.']
+   :done&&A.opp?['A full AMD day',`The ${sd} was swept by the end of London, then New York took the ${op}. This happened on only ${x.full}% of past days.`]
+   :done?['New York did not complete the pattern',`The ${sd} was swept by the end of London, but New York did not take the ${op}. After a sweep, New York took the other side only ${x.opp}% of the time.`]
+   :A.opp?[`New York has taken the Asian ${op}`,`The ${sd} was swept first, so all three steps have happened. That is true of only ${x.full}% of past days.`]
+   :[`The Asian ${sd} was swept, then price came back inside`,`After this, New York moved ${up?'down':'up'}, the way AMD expects, only ${x.move}% of the time.`];
+  $('amdT').innerHTML=`<b>${h}</b><span class="soft">${d}</span>`;
+  $('amdF').textContent=`Shows what has happened, not what comes next. Percentages are from ${x.days.toLocaleString('en-US')} gold days since ${f(x.since,{month:'short',year:'numeric'})}. Moves are counted from ${t[1]}, when the Asian session ends.`}
+function amd(){const v=$('amd'),W=v.clientWidth,H=v.clientHeight,R=62,B=22,T0=20,C=A.candles,[a,b]=[A.times[0],A.times[5]];if(!W||!C.length)return;
+  const X=u=>(u-a)/(b-a)*(W-R),hi=Math.max(A.hi,...C.map(c=>c[2])),lo=Math.min(A.lo,...C.map(c=>c[3])),pd=(hi-lo)*.06||1,y=p=>T0+6+(hi+pd-p)/(hi-lo+2*pd)*(H-B-T0-6),w=Math.max(2,(W-R)/56-1.5);
+  let s=[['Asian','--asia',0,1],['London','--lon',2,3],['New York','--ny',4,5]].map(([k,c,i,j])=>{const p=X(A.times[i]),q=X(A.times[j]);return`<rect x="${p}" y="0" width="${q-p}" height="${H-B}" fill="var(${c})" opacity=".13"/><text class="v" x="${(p+q)/2}" y="15" text-anchor="middle">${W<520&&j===5?'NY':k}</text>`}).join('');
+  const ya=y(A.hi),yb=Math.max(y(A.lo),ya+16);
+  s+=[[A.hi,ya],[A.lo,yb]].map(([p,l])=>`<line x1="0" x2="${W-R}" y1="${y(p)}" y2="${y(p)}" stroke="var(--soft)" stroke-dasharray="5 4"/><text x="${W-R+6}" y="${l+4}">${p.toFixed(1)}</text>`).join('');
+  s+=C.map(c=>{const m=X(c[0]+450),g=c[4]>=c[1],k=g?'var(--up)':'var(--down)';return`<path d="M${m} ${y(c[2])}V${y(c[3])}" stroke="${k}"/><rect x="${m-w/2}" y="${y(Math.max(c[1],c[4]))}" width="${w}" height="${Math.max(1,Math.abs(y(c[1])-y(c[4])))}" fill="${k}"/>`}).join('');
+  s+=[[0,'start'],[2,'middle'],[4,'middle'],[5,'middle']].map(([i,k])=>`<text x="${X(A.times[i])}" y="${H-5}" text-anchor="${k}">${hm(A.times[i])}</text>`).join('');
+  v.innerHTML=s;hover(v,i=>{const c=C[i];return`<b>${hm(c[0])}, 15m</b><br>High ${n(c[2])}<br>Low ${n(c[3])}<br>Close ${n(c[4])}`},x=>{const i=Math.round((x/(W-R)*(b-a)-450)/900),u=a+i*900,k=C.findIndex(c=>c[0]===u);return k<0?null:k})}
+const ro=new ResizeObserver(()=>{candles();if(A)amd();if(U)usd();if(S){gauge();bars();hours();donut()}});ro.observe($('chart'));ro.observe($('amd'));ro.observe($('gauge'));ro.observe($('bars'));ro.observe($('hours'));ro.observe($('usd'));
 })()</script></body></html>
