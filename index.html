@@ -97,6 +97,7 @@ html{scroll-padding-top:120px;scroll-behavior:smooth}@media(prefers-reduced-moti
 #amd{height:250px}.ag{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);margin-top:12px}.ap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.ap div{background:var(--in);border-top:4px solid var(--c);border-radius:0 0 12px 12px;padding:10px;font-size:14px;line-height:1.4}.ap b{display:block;font-weight:600}.ap em{display:block;font-style:normal;font-weight:500;margin-top:6px}
 .aw{background:var(--in);border-radius:12px;padding:14px;margin-top:10px}.aw b{display:block;font-size:16px;font-weight:600;margin-bottom:2px}
 @media(min-width:1000px){.ag{grid-template-columns:7fr 5fr;gap:24px}#amd{height:290px}}
+h2:has(.dev){display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;column-gap:12px}.dev{font-size:13px;font-weight:500;color:var(--soft)}
 /* session profiles */
 .pf{border-top:1px solid var(--line);margin-top:18px;padding-top:16px}.pf h4{margin:0 0 2px;font-size:15px;color:var(--ink)}
 .ps{margin:14px 0 12px;width:fit-content;max-width:100%}.pr{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:16px 0 8px;font-weight:600}.pr .soft{font-weight:400}
@@ -119,7 +120,7 @@ html{scroll-padding-top:120px;scroll-behavior:smooth}@media(prefers-reduced-moti
 <div class="wrap">
 <p id="old" hidden></p>
 <main class="grid">
-<h2 class="sh" id="overview">Overview</h2>
+<h2 class="sh" id="overview">Overview<span class="dev">Developed by: Mohamed Sidhaam</span></h2>
 <section class="card hero c5"><div style="display:flex;justify-content:space-between;gap:10px"><p class="soft">Gold, XAUUSD</p><p class="soft" id="when"></p></div><p class="big" id="price"></p><p class="chg" id="chg"></p><ul class="glance" id="glance"></ul><p id="where" class="soft" style="margin-top:16px"></p><div class="track"><i id="mark"></i></div><div class="ends"><span>Discount</span><span>Premium</span></div></section>
 <section class="card c3"><h3>Daily range used</h3><svg id="gauge" role="img"></svg><p style="text-align:center" id="gaugeT"></p><div id="weekC" style="margin-top:auto;padding-top:14px"></div></section>
 <section class="card c4"><h3 style="margin-bottom:10px">Sessions and killzones</h3><div class="day" id="dayB" role="img" aria-label="Asian, London and New York sessions across the day"></div><div class="hrs"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div><p id="kzNow"></p><div id="kz" style="margin-bottom:16px"></div><h4 style="margin-top:auto;margin-bottom:8px">Candle closes in</h4><div class="timers" id="tm" style="margin-top:0"></div></section>
