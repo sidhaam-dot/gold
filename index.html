@@ -31,7 +31,7 @@ h1{font-size:24px;line-height:1.2;font-weight:700}h2{font-size:17px;line-height:
 .seg{display:flex;background:var(--in);border-radius:22px;padding:4px}.seg button{border:0;background:none;color:var(--soft);font:500 13px Poppins,system-ui,sans-serif;padding:8px 14px;border-radius:18px;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}button:focus-visible,summary:focus-visible,svg:focus-visible{outline:2px solid var(--prem);outline-offset:2px}
 svg{display:block;width:100%;touch-action:pan-y}svg text{font:500 12px Poppins,system-ui,sans-serif;fill:var(--soft)}svg .v{fill:var(--ink);font-weight:600}
-#chart{height:340px}#bars,#hours{height:230px}#usd{height:250px}.card>#usd,.card>#chart,.card>#bars,.card>#hours{flex:1 0 auto}#gauge{height:184px}#gauge .gp{font-size:15px;font-weight:700;fill:var(--ink)}#perfS{font-size:14px;line-height:1.6;margin:0 0 14px}#perfS b{font-weight:600}.pq{margin-bottom:4px}.pq td:last-child{font-weight:600}.stat .down{color:var(--down)}.stat .up{color:var(--up)}#madeT{background:var(--in);border-radius:12px;padding:12px 14px;margin:12px 0 4px;font-size:14px;line-height:1.6}#madeT b{font-weight:600}.fr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.fr strong{display:block;font-weight:600;font-size:14px;line-height:1.35}.fr .soft{font-size:13px}.fg{display:grid;grid-template-columns:auto 1fr auto;gap:3px 8px;align-items:center;font-size:13px}.fg b{font-weight:600;text-align:right;min-width:52px}.fb{height:9px}.fb i{display:block;height:100%;min-width:2px;border-radius:0 4px 4px 0}
+#chart{height:340px;touch-action:pan-y;cursor:crosshair}#chart.dg{cursor:grabbing}#chart .lt{font-size:11.5px;font-weight:600;fill:color-mix(in srgb,var(--asia) 72%,var(--ink));paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}.lk{display:inline-block;width:16px;margin-right:7px;vertical-align:middle;border-top:2.5px solid var(--asia)}.seg button:disabled{opacity:.35;cursor:default}#zoom button{min-width:40px}#zoom button:nth-child(-n+2){font-size:18px;line-height:1;font-weight:600}#bars,#hours{height:230px}#usd{height:250px}.card>#usd,.card>#chart,.card>#bars,.card>#hours{flex:1 0 auto}#gauge{height:184px}#gauge .gp{font-size:15px;font-weight:700;fill:var(--ink)}#perfS{font-size:14px;line-height:1.6;margin:0 0 14px}#perfS b{font-weight:600}.pq{margin-bottom:4px}.pq td:last-child{font-weight:600}.stat .down{color:var(--down)}.stat .up{color:var(--up)}#madeT{background:var(--in);border-radius:12px;padding:12px 14px;margin:12px 0 4px;font-size:14px;line-height:1.6}#madeT b{font-weight:600}.fr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.fr strong{display:block;font-weight:600;font-size:14px;line-height:1.35}.fr .soft{font-size:13px}.fg{display:grid;grid-template-columns:auto 1fr auto;gap:3px 8px;align-items:center;font-size:13px}.fg b{font-weight:600;text-align:right;min-width:52px}.fb{height:9px}.fb i{display:block;height:100%;min-width:2px;border-radius:0 4px 4px 0}
 .segs{display:flex;flex-wrap:wrap;gap:8px}.fk{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:7px;border:1.5px solid var(--c);background:color-mix(in srgb,var(--c) 25%,transparent)}.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--soft)}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;flex:none}
 .row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0}.row+.row{border-top:1px solid var(--line)}
 .row strong{display:block;font-weight:600}.row b{font-weight:600;text-align:right;flex:none}
@@ -123,7 +123,7 @@ h2:has(.dev){display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 <section class="card c4"><h3 style="margin-bottom:10px">Sessions and killzones</h3><div class="day" id="dayB" role="img" aria-label="Asian, London and New York sessions across the day"></div><div class="hrs"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div><p id="kzNow"></p><div id="kz" style="margin-bottom:16px"></div><h4 style="margin-top:auto;margin-bottom:8px">Candle closes in</h4><div class="timers" id="tm" style="margin-top:0"></div></section>
 
 <h2 class="sh" id="chart-s">Chart and trend</h2>
-<section class="card c8"><div class="hd"><div><h3 id="chartH">1H chart</h3><div class="key" style="margin-top:6px"><span><i class="dot" style="background:var(--prem)"></i>Premium zone</span><span><i class="dot" style="background:var(--disc)"></i>Discount zone</span><span><i class="fk" style="--c:var(--up)"></i>Bullish FVG</span><span><i class="fk" style="--c:var(--down)"></i>Bearish FVG</span></div></div><div class="segs"><div class="seg" id="tf"><button>1H</button><button>5M</button></div><div class="seg" id="span"><button></button><button></button><button></button></div></div></div><svg id="chart" role="img" aria-label="Gold candles with premium and discount order blocks and fair value gaps"></svg><p class="soft" id="fvgT" style="margin-top:10px"></p></section>
+<section class="card c8"><div class="hd"><div><h3 id="chartH">1H chart</h3><div class="key" style="margin-top:6px"><span><i class="dot" style="background:var(--prem)"></i>Premium zone</span><span><i class="dot" style="background:var(--disc)"></i>Discount zone</span><span><i class="fk" style="--c:var(--up)"></i>Bullish FVG</span><span><i class="fk" style="--c:var(--down)"></i>Bearish FVG</span><span><i class="lk"></i>Liquidity</span></div></div><div class="segs"><div class="seg" id="tf"><button>1H</button><button>5M</button></div><div class="seg" id="span"><button></button><button></button><button></button></div><div class="seg" id="zoom"><button type="button" aria-label="Zoom out">−</button><button type="button" aria-label="Zoom in">+</button><button type="button">Reset</button></div><div class="seg" id="lqB"><button type="button" aria-pressed="true">Liquidity</button></div></div></div><svg id="chart" role="img" aria-label="Gold candles with premium and discount order blocks, fair value gaps and liquidity levels"></svg><p class="soft" id="fvgT" style="margin-top:10px"></p><p class="soft" id="lqT"></p></section>
 <section class="card c4"><h3 style="margin-bottom:10px">Trend by timeframe</h3><table class="gt" id="bias"></table><p class="soft" id="biasT" style="margin-top:12px"></p></section>
 <section class="card" style="grid-column:1/-1" id="amdC"><h3>AMD profile</h3><p class="soft" id="amdS"></p><div class="ag"><svg id="amd" role="img" aria-label="Gold price line today across the Asian, London and New York sessions, with the Asian high and low"></svg><div><div class="ap" id="amdP"></div><div class="aw" id="amdT"></div><p class="soft" id="amdF" style="margin-top:10px"></p></div></div>
 <div class="pf" id="pf"><h4>Session profiles</h4><p class="soft">Each session is split into three 90 minute parts. The profile is the part where price makes its turning point. The part names below are the textbook idea, and real days often differ.</p><div class="seg ps" id="pfS"></div><div class="key" id="pfK"></div><div id="pfG"></div><div class="tw"><table class="gt pt" id="pfT"></table></div><p class="soft" id="pfF" style="margin-top:10px"></p></div></section>
@@ -270,36 +270,63 @@ function hover(v,html,at){const go=e=>{const b=v.getBoundingClientRect(),i=at(e.
 addEventListener('scroll',hide,{passive:true});
 // chart choices: timeframe, then how much of it to show
 const M5=D.candles5||[],VIEW=[['1H',D.candles,[['1 day',24],['3 days',70],['5 days',120]]],['5M',M5,[['3 hours',36],['6 hours',72],['12 hours',144]]]],btn=q=>[...document.querySelectorAll(q+' button')];
-let tf=0,span=innerWidth<700?1:2;$('tf').hidden=!M5.length;
+let tf=0,span=innerWidth<700?1:2,zn=0,ze=0,LQ=true,drag=false;$('tf').hidden=!M5.length;
 // fair value gap: the space left between the candle before and the candle after a strong one. Gone once price has traded all the way through it; tiny gaps are skipped
 const gaps=C=>{const out=[],e=C.length-1,avg=C.reduce((a,c)=>a+c[2]-c[3],0)/C.length;
   for(let i=2;i<e;i++)for(const up of[true,false]){const bot=up?C[i-2][2]:C[i][2],top=up?C[i][3]:C[i-2][3];
     if(top-bot<avg*.1||C.slice(i+1).some(c=>up?c[3]<=bot:c[2]>=top))continue;out.push({t:C[i-1][0],up,top,bot})}
   return out};
 const GAPS=VIEW.map(v=>v[1].length?gaps(v[1]):[]);
-const mark=()=>{btn('#tf').forEach((b,i)=>b.setAttribute('aria-pressed',i===tf));btn('#span').forEach((b,i)=>{b.textContent=VIEW[tf][2][i][0];b.setAttribute('aria-pressed',i===span)});
+// zoom and move: zn = candles shown, ze = newer candles hidden past the right edge
+const base=()=>Math.min(VIEW[tf][2][span][1],VIEW[tf][1].length),moved=()=>zn!==base()||ze>0;
+const win=(c,e)=>{const N=VIEW[tf][1].length;zn=Math.max(Math.min(12,N),Math.min(N,Math.round(c)));ze=Math.max(0,Math.min(N-zn,Math.round(e)));mark();candles()};
+// zoom while the candle at this point (0 = left edge, 1 = right edge) stays where it is
+const zoomAt=(c,e,k,at)=>{const N=VIEW[tf][1].length,m=Math.max(Math.min(12,N),Math.min(N,c*k));win(m,e+(1-at)*(c-m))};
+const mark=()=>{btn('#tf').forEach((b,i)=>b.setAttribute('aria-pressed',i===tf));btn('#span').forEach((b,i)=>{b.textContent=VIEW[tf][2][i][0];b.setAttribute('aria-pressed',i===span&&!moved())});
+  const N=VIEW[tf][1].length,[o,z,r]=btn('#zoom');o.disabled=zn>=N;z.disabled=zn<=Math.min(12,N);r.disabled=!moved();
   $('chartH').textContent=VIEW[tf][0]+' chart';
   const near=g=>Math.max(g.bot-D.price,D.price-g.top,0),L=[...GAPS[tf]].sort((a,b)=>near(a)-near(b)),g=L[0];
   $('fvgT').textContent=(g?`${L.length} open ${VIEW[tf][0]} FVG${L.length>1?'s':''}. Nearest to price: ${g.up?'bullish':'bearish'}, ${g.bot.toFixed(1)} to ${g.top.toFixed(1)}.`:`No open ${VIEW[tf][0]} FVGs right now.`)+(tf?` 5M candles up to ${hm(D.priceAt)}. The page updates every 10 minutes.`:'')};
-btn('#tf').forEach((b,i)=>b.onclick=()=>{tf=i;mark();candles()});btn('#span').forEach((b,i)=>b.onclick=()=>{span=i;mark();candles()});mark();
+btn('#tf').forEach((b,i)=>b.onclick=()=>{tf=i;win(base(),0)});btn('#span').forEach((b,i)=>b.onclick=()=>{span=i;win(base(),0)});zn=base();mark();
+btn('#zoom').forEach((b,i)=>b.onclick=()=>i>1?win(base(),0):zoomAt(zn,ze,i?.7:1/.7,ze?.5:1));
+btn('#lqB')[0].onclick=e=>{LQ=!LQ;e.currentTarget.setAttribute('aria-pressed',LQ);candles()};
+// drag sideways to see older candles, pinch with two fingers or Ctrl + mouse wheel to zoom
+{const v=$('chart'),P=new Map();let g=null;const pw=()=>v.clientWidth-64,at=x=>Math.max(0,Math.min(1,(x-v.getBoundingClientRect().left)/pw()));
+const from=()=>{const p=[...P.values()];g=p.length?{x:p.reduce((a,b)=>a+b)/p.length,d:p.length>1?Math.max(20,Math.abs(p[0]-p[1])):0,zn,ze}:null};
+v.addEventListener('pointerdown',e=>{if(e.button)return;P.set(e.pointerId,e.clientX);try{v.setPointerCapture(e.pointerId)}catch(_){}from()});
+v.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;P.set(e.pointerId,e.clientX);const p=[...P.values()],x=p.reduce((a,b)=>a+b)/p.length,dx=x-g.x;
+  if(!drag&&Math.abs(dx)<6&&p.length<2)return;drag=true;v.classList.add('dg');hide();
+  if(p.length>1)zoomAt(g.zn,g.ze,g.d/Math.max(20,Math.abs(p[0]-p[1])),at(g.x));else win(g.zn,g.ze+dx/pw()*g.zn)});
+const up=e=>{P.delete(e.pointerId);from();if(!P.size){drag=false;v.classList.remove('dg')}};v.addEventListener('pointerup',up);v.addEventListener('pointercancel',up);
+v.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();hide();zoomAt(zn,ze,Math.exp(Math.max(-60,Math.min(60,e.deltaY))*.004),at(e.clientX))},{passive:false})}
 function candles(){
-  const v=$('chart'),W=v.clientWidth,H=v.clientHeight,R=64,B=22,C=VIEW[tf][1].slice(-VIEW[tf][2][span][1]);if(!W||!C.length)return;
-  const cl=Math.min(...C.map(c=>c[3])),ch=Math.max(...C.map(c=>c[2])),m=(ch-cl)*.35;
+  const v=$('chart'),W=v.clientWidth,H=v.clientHeight,R=64,B=22,A5=VIEW[tf][1],C=A5.slice(A5.length-ze-zn,A5.length-ze);if(!W||!C.length)return;
+  const cl=Math.min(...C.map(c=>c[3])),ch=Math.max(...C.map(c=>c[2])),m=(ch-cl)*.35,e=Math.min(4,(ch-cl)*.12);
   // zones close to the visible candles stretch the scale; far ones are left to the zone list
-  const Z=D.zones.filter(z=>z.bot<ch+m&&z.top>cl-m),lo=Math.min(cl,...Z.map(z=>Math.max(z.bot,cl-m)))-4,hi=Math.max(ch,...Z.map(z=>Math.min(z.top,ch+m)))+4;
+  // liquidity levels: the same price is one line, and far ones are named under the chart
+  const V=[];if(LQ)for(const l of D.liq){const o=V.find(o=>Math.abs(o.price-l.price)<.005);o?o.all.push(l):V.push({price:l.price,all:[l]})}
+  for(const l of V){l.un=l.all.some(a=>a.status==='untouched');l.txt=l.all.map(a=>a.name).join(' and ')+(l.un?'':', '+l.all[0].status);l.on=l.price<ch+m&&l.price>cl-m}
+  const Y=V.filter(l=>l.on),far=V.filter(l=>!l.on);$('lqT').textContent=far.length?`Liquidity outside this view: ${far.map(l=>`${l.all.map(a=>a.name).join(' and ')} ${n(l.price)} (${l.un?'untouched':l.all[0].status})`).join('; ')}.`:'';
+  const Z=D.zones.filter(z=>z.bot<ch+m&&z.top>cl-m),lo=Math.min(cl,...Z.map(z=>Math.max(z.bot,cl-m)),...Y.map(l=>l.price))-e,hi=Math.max(ch,...Z.map(z=>Math.min(z.top,ch+m)),...Y.map(l=>l.price))+e;
   const y=p=>6+(hi-p)/(hi-lo)*(H-B-12),w=(W-R)/C.length;let s='';
   for(const z of Z){const a=y(Math.min(z.top,hi)),b=y(Math.max(z.bot,lo)),c=z.side==='premium'?'--prem':'--disc';s+=`<rect x="0" y="${a}" width="${W-R}" height="${Math.max(3,b-a)}" rx="4" fill="var(${c})" opacity=".24"/>`}
   if(D.mid<hi&&D.mid>lo)s+=`<line x1="0" x2="${W-R}" y1="${y(D.mid)}" y2="${y(D.mid)}" stroke="var(--soft)" stroke-width="1.5" stroke-dasharray="6 4"/>`;
   // each gap runs from the candle that made it to the right edge
-  const F=GAPS[tf].filter(g=>g.top>lo&&g.bot<hi).map(g=>({...g,x:Math.max(0,C.findIndex(c=>c[0]>=g.t))*w}));
+  const F=GAPS[tf].filter(g=>g.top>lo&&g.bot<hi&&g.t<=C[C.length-1][0]).map(g=>({...g,x:Math.max(0,C.findIndex(c=>c[0]>=g.t))*w}));
   for(const g of F){const a=y(Math.min(g.top,hi)),b=y(Math.max(g.bot,lo)),c=g.up?'--up':'--down';s+=`<rect class="fvg" x="${g.x+.75}" y="${a}" width="${W-R-g.x-1.5}" height="${Math.max(3,b-a)}" rx="2" fill="var(${c})" fill-opacity=".2" stroke="var(${c})" stroke-width="1.25"/>`}
-  const dk=c=>tf?hm(c[0]).slice(0,2):day(c[0]);let ld=dk(C[0]),lx=-99;
+  for(const l of Y)s+=`<line class="lq1" x1="0" x2="${W-R}" y1="${y(l.price)}" y2="${y(l.price)}" stroke="var(--asia)" stroke-width="${l.un?2:1.75}"${l.un?'':' stroke-dasharray="2 4"'}/>`;
+  // fewer candles, closer time labels
+  const near=C.length<=(tf?40:30),dk=c=>near?Math.floor((c[0]+18000)/(tf?900:14400)):tf?hm(c[0]).slice(0,2):day(c[0]),dt=c=>tf||near&&hm(c[0])!=='00:00'?hm(c[0]):f(c[0],{weekday:'short',day:'numeric'});let ld=dk(C[0]),lx=-99;
   C.forEach((c,i)=>{const x=i*w+w/2,u=c[4]>=c[1],a=y(Math.max(c[1],c[4])),b=y(Math.min(c[1],c[4])),q=u?'var(--up)':'var(--down)',bw=Math.min(14,w*.7);s+=`<line x1="${x}" x2="${x}" y1="${y(c[2])}" y2="${y(c[3])}" stroke="${q}"/><rect x="${x-bw/2}" y="${a}" width="${bw}" height="${Math.max(1,b-a)}" rx="1" fill="${q}"/>`;
-    const k=dk(c);if(k!==ld){ld=k;if(x-lx>62&&x>18&&x<W-R-26){lx=x;s+=`<text x="${x}" y="${H-4}" text-anchor="middle">${tf?hm(c[0]):f(c[0],{weekday:'short',day:'numeric'})}</text>`}}});
-  s+=`<line x1="0" x2="${W-R}" y1="${y(D.price)}" y2="${y(D.price)}" stroke="var(--ink)" stroke-width="1.5"/><rect x="${W-R+2}" y="${y(D.price)-11}" width="${R-2}" height="22" rx="6" fill="var(--ink)"/><text x="${W-R/2+1}" y="${y(D.price)+4}" text-anchor="middle" style="fill:var(--bg);font-weight:600">${D.price.toFixed(1)}</text>`;
-  const used=[y(D.price)+4];for(const[p,t]of[[D.mid,'Midpoint'],...Z.flatMap(z=>[[z.top,z.top.toFixed(1)],[z.bot,z.bot.toFixed(1)]])]){if(p>hi||p<lo)continue;const q=y(p)+4;if(used.some(u=>Math.abs(u-q)<17))continue;used.push(q);s+=`<text x="${W-R+6}" y="${q}">${t}</text>`}
+    const k=dk(c);if(k!==ld){ld=k;if(x-lx>62&&x>18&&x<W-R-26){lx=x;s+=`<text x="${x}" y="${H-4}" text-anchor="middle">${dt(c)}</text>`}}});
+  // names sit on their line; when two lines are close, the next name moves along
+  const bx=[];for(const l of Y){const k=l.txt.length*6.6+8,b=y(l.price);let q;for(const x of[6,6+(W-R)*.34,6+(W-R)*.67]){for(const t of[b-5,b+14])if(!q&&x+k<W-R&&t>11&&t<H-B&&!bx.some(o=>x<o[0]+o[2]&&o[0]<x+k&&Math.abs(o[1]-t)<14))q=[x,t,k]}if(q){bx.push(q);s+=`<text class="lt" x="${q[0]}" y="${q[1]}">${l.txt}</text>`}}
+  // when older candles are shown, price can be outside the view: its tag then stays at the edge
+  const py0=Math.max(12,Math.min(H-B-8,y(D.price)));if(D.price<=hi&&D.price>=lo)s+=`<line x1="0" x2="${W-R}" y1="${py0}" y2="${py0}" stroke="var(--ink)" stroke-width="1.5"/>`;
+  s+=`<rect x="${W-R+2}" y="${py0-11}" width="${R-2}" height="22" rx="6" fill="var(--ink)"/><text x="${W-R/2+1}" y="${py0+4}" text-anchor="middle" style="fill:var(--bg);font-weight:600">${D.price.toFixed(1)}</text>`;
+  const used=[py0+4];for(const[p,t]of[[D.mid,'Midpoint'],...Y.map(l=>[l.price,l.price.toFixed(1)]),...Z.flatMap(z=>[[z.top,z.top.toFixed(1)],[z.bot,z.bot.toFixed(1)]])]){if(p>hi||p<lo)continue;const q=y(p)+4;if(used.some(u=>Math.abs(u-q)<17))continue;used.push(q);s+=`<text x="${W-R+6}" y="${q}">${t}</text>`}
   v.innerHTML=s;
-  let py=0;hover(v,i=>{const c=C[i],g=F.find(g=>i*w+w/2>=g.x&&py>=y(g.top)-4&&py<=y(g.bot)+4);return(g?`<b>${g.up?'Bullish':'Bearish'} FVG</b><br>${n(g.bot)} to ${n(g.top)}<br>${pip(g.top-g.bot)}<br>`:'')+`<b>${day(c[0])}, ${hm(c[0])}</b><br>Open ${n(c[1])}<br>High ${n(c[2])}<br>Low ${n(c[3])}<br>Close ${n(c[4])}`},(x,q)=>{py=q;return x>W-R?null:Math.max(0,Math.min(C.length-1,Math.floor(x/w)))});
+  let py=0;hover(v,i=>{const c=C[i],g=F.find(g=>i*w+w/2>=g.x&&py>=y(g.top)-4&&py<=y(g.bot)+4),l=Y.find(l=>Math.abs(y(l.price)-py)<6);return(l?`<b>${l.all.map(a=>a.name).join(' and ')}</b><br>${n(l.price)}, ${l.all[0].status}<br>${pip(Math.abs(l.price-D.price))} from price<br>`:'')+(g?`<b>${g.up?'Bullish':'Bearish'} FVG</b><br>${n(g.bot)} to ${n(g.top)}<br>${pip(g.top-g.bot)}<br>`:'')+`<b>${day(c[0])}, ${hm(c[0])}</b><br>Open ${n(c[1])}<br>High ${n(c[2])}<br>Low ${n(c[3])}<br>Close ${n(c[4])}`},(x,q)=>{py=q;return x>W-R||drag?null:Math.max(0,Math.min(C.length-1,Math.floor(x/w)))});
 }
 function gauge(){
   const v=$('gauge'),W=v.clientWidth,H=v.clientHeight,r=Math.min(W/2-34,H-46),cx=W/2,cy=H-16,used=D.dayHigh-D.dayLow,pc=used/S.adr*100,MAX=150;
@@ -443,7 +470,7 @@ const K=mem('dayKeep');mem('dayKeep',null);
 if(K&&Date.now()-K.at<60000){
   B.forEach((i,j)=>$(i).value=K.calc[j]);$('calc').oninput();
   all('.q').forEach((b,i)=>{if(K.q.includes(i))b.click()});all('#gl details').forEach((d,i)=>d.open=K.gl.includes(i));
-  for(const k in K.pick)all(`#${k} button`)[K.pick[k]]?.click();pick=K.pick;
+  for(const k in K.pick)all(`#${k} button`)[K.pick[k]]?.click();pick=K.pick;if(K.view){const[c,t,l]=K.view;if(!l)btn('#lqB')[0].click();const a=VIEW[tf][1],i=t?a.findIndex(x=>x[0]===t):-1;if(c)win(c,i<0?0:a.length-1-i)}
   document.activeElement?.blur();
   // return to the same card, not the same height: cards above it may have grown or shrunk
   const back=()=>{const c=all('main section')[K.card];if(c&&K.y>0&&Date.now()-touch>1500)scrollBy({top:c.getBoundingClientRect().top-K.top,behavior:'instant'})};
@@ -456,7 +483,7 @@ const swap=()=>{
   if(Date.now()-(mem('dayLast')||0)<180000||!mem('dayLast',Date.now()))return;
   const on=q=>all(q).map((e,i)=>e.open||e.getAttribute('aria-expanded')==='true'?i:-1).filter(i=>i>=0);
   const C=all('main section'),card=Math.max(0,C.findIndex(c=>c.getBoundingClientRect().bottom>120));
-  if(mem('dayKeep',{at:Date.now(),y:scrollY,card,top:C[card].getBoundingClientRect().top,calc:B.map(i=>$(i).value),q:on('.q'),gl:on('#gl details'),pick}))location.reload()};
+  if(mem('dayKeep',{at:Date.now(),y:scrollY,card,top:C[card].getBoundingClientRect().top,calc:B.map(i=>$(i).value),q:on('.q'),gl:on('#gl details'),pick,view:[moved()?zn:0,ze?VIEW[tf][1][VIEW[tf][1].length-1-ze][0]:0,LQ]}))location.reload()};
 const look=async()=>{if(document.hidden||fresh)return;try{const r=await fetch('data.js',{cache:'no-cache'});if(!r.ok)return;const u=/"updated": ?(\d+)/.exec(await r.text());if(u&&+u[1]>D.updated)fresh=true}catch(e){}};
 setInterval(look,120000);setInterval(swap,5000);document.addEventListener('visibilitychange',()=>look().then(swap))}
 })()</script></body></html>
