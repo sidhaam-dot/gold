@@ -160,7 +160,7 @@ h2:has(.dev){display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 // always ask for the newest data file; fall back to the copy already loaded
 let D=window.GOLD;
 try{const t=await(await fetch('data.js',{cache:'no-cache'})).text(),j=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));if(!D||j.updated>=D.updated)D=j}catch{}
-D.bias??=[];D.liq??=[];const S=D.stats;
+D.bias??=[];D.liq=[...D.liq||[],...D.liqS||[]].sort((a,b)=>b.price-a.price);const S=D.stats;
 const $=i=>document.getElementById(i),TZ='Indian/Maldives';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const f=(t,o)=>new Intl.DateTimeFormat('en-GB',{timeZone:TZ,...o}).format(new Date(t*1000));
@@ -304,7 +304,7 @@ function candles(){
   const cl=Math.min(...C.map(c=>c[3])),ch=Math.max(...C.map(c=>c[2])),m=(ch-cl)*.35,e=Math.min(4,(ch-cl)*.12);
   // zones close to the visible candles stretch the scale; far ones are left to the zone list
   // liquidity levels: the same price is one line, and far ones are named under the chart
-  const V=[];if(LQ)for(const l of[...D.liq,...D.liqS||[]]){const o=V.find(o=>Math.abs(o.price-l.price)<.005);o?o.all.push(l):V.push({price:l.price,all:[l]})}
+  const V=[];if(LQ)for(const l of D.liq){const o=V.find(o=>Math.abs(o.price-l.price)<.005);o?o.all.push(l):V.push({price:l.price,all:[l]})}
   for(const l of V){l.un=l.all.some(a=>a.status==='untouched');l.txt=l.all.map(a=>a.name.replace(/(.*) \(previous day\)/,'Prev. $1').replace('New York','NY')).join(', ')+(l.un?'':', '+l.all[0].status);l.on=l.price<ch+m&&l.price>cl-m}
   const Y=V.filter(l=>l.on),far=V.filter(l=>!l.on);$('lqT').textContent=far.length?`Liquidity outside this view: ${far.map(l=>`${l.all.map(a=>a.name).join(' and ')} ${n(l.price)} (${l.un?'untouched':l.all[0].status})`).join('; ')}.`:'';
   const Z=D.zones.filter(z=>z.bot<ch+m&&z.top>cl-m),lo=Math.min(cl,...Z.map(z=>Math.max(z.bot,cl-m)),...Y.map(l=>l.price))-e,hi=Math.max(ch,...Z.map(z=>Math.min(z.top,ch+m)),...Y.map(l=>l.price))+e;
