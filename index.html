@@ -90,6 +90,11 @@ html{scroll-padding-top:120px;scroll-behavior:smooth}@media(prefers-reduced-moti
 .res{background:linear-gradient(120deg,#3c2a72,#7a2c63);border-radius:14px;padding:16px;margin-top:14px}.res b{display:block;font-size:32px;line-height:1.2;font-weight:700}.res p{font-size:14px;color:#efe6fb}
 @media(min-width:560px){.calc{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:1000px){.c4s{grid-column:span 4}.topin{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:22px;padding:8px 14px}.brand{display:contents}.brand .id{order:0}.menu{order:1;margin:0}.pill{order:2}html{scroll-padding-top:76px}}
+/* pair buttons */
+.ld{display:inline-block;font-size:12px;font-weight:600;color:var(--soft);border:1px solid var(--line);border-radius:5px;padding:0 5px;margin-right:3px}
+.prs{display:flex;gap:4px;margin-top:10px;background:var(--in);border-radius:12px;padding:4px}.prs>*{flex:1;text-align:center;color:var(--soft);text-decoration:none;font-size:14px;font-weight:600;padding:9px 14px;border-radius:9px;white-space:nowrap}.prs a:hover{color:var(--ink)}.prs a[aria-current]{background:var(--ink);color:var(--bg)}.prs a:focus-visible{outline:2px solid var(--prem);outline-offset:2px}
+@media(min-width:1000px){.prs{order:4;margin-bottom:8px;grid-column:1/-1;margin-top:0;width:max-content}.prs>*{flex:none;padding:6px 18px}}@media(min-width:1240px){.prs{order:2;grid-column:auto;padding:3px;gap:2px;width:max-content;margin:0}.topbar .topend{order:3}.prs>*{flex:none;padding:6px 11px}.topbar .topin{grid-template-columns:auto 1fr auto auto;gap:18px}.topbar .menu{gap:0}.topbar .menu a{padding-left:8px;padding-right:8px}}
+@media(max-width:999px){html{scroll-padding-top:172px}}
 /* amd profile */
 #amd{height:250px}.ag{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);margin-top:12px}.ap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.ap div{background:var(--in);border-top:4px solid var(--c);border-radius:0 0 12px 12px;padding:10px;font-size:14px;line-height:1.4}.ap b{display:block;font-weight:600}.ap em{display:block;font-style:normal;font-weight:500;margin-top:6px}
 .aw{background:var(--in);border-radius:12px;padding:14px;margin-top:10px}.aw b{display:block;font-size:16px;font-weight:600;margin-bottom:2px}
@@ -113,12 +118,12 @@ h2:has(.dev){display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 [data-theme=light] .chip.High,[data-theme=light] .chip.being{background:#fde3e6;color:#9c1a2c}[data-theme=light] .chip.Medium{background:#fcecc9;color:#6f4a00}[data-theme=light] .chip.untouched{background:#e8e0ff;color:#4a2ba0}[data-theme=light] .chip.swept{background:#d8f3e5;color:#0a5c38}
 [data-theme=light] .gx{border-color:#d9bd7a}[data-theme=light] .card:not(.hero) .gt1{color:#8a5c00}[data-theme=light] .news .past{opacity:.8}
 </style><script>{let t;try{t=localStorage.theme}catch(e){}if(t!=="dark")document.documentElement.dataset.theme="light"}</script></head><body>
-<header class="topbar"><div class="topin"><div class="brand"><div class="id" style="display:flex;align-items:center;gap:10px;flex:1"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe9a6"/><stop offset="1" stop-color="#c98f1f"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg)"/><path d="M8 21l5-7 4 4 7-9" fill="none" stroke="#17130a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>Daily Gold</h1></div><div class="topend"><span class="pill" id="mk"><i></i><span></span></span><button class="th" id="th" type="button" aria-label="Switch between dark and white background"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.500 4a7 7 0 0 0 10.500 10.500z"/></svg></button></div></div><nav class="menu" aria-label="Sections"><a href="#overview">Overview</a><a href="#chart-s">Chart</a><a href="#news-s">News</a><a href="#levels-s">Levels</a><a href="#drivers">Drivers</a><a href="#stats-s">Statistics</a><a href="#tools">Tools</a><a href="#guide">Guide</a></nav></div></header>
+<header class="topbar"><div class="topin"><div class="brand"><div class="id" style="display:flex;align-items:center;gap:10px;flex:1"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe9a6"/><stop offset="1" stop-color="#c98f1f"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg)"/><path d="M8 21l5-7 4 4 7-9" fill="none" stroke="#17130a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>Daily Gold</h1></div><div class="topend"><span class="pill" id="mk"><i></i><span></span></span><button class="th" id="th" type="button" aria-label="Switch between dark and white background"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.500 4a7 7 0 0 0 10.500 10.500z"/></svg></button></div></div><nav class="prs" id="prs" aria-label="Pairs"></nav><nav class="menu" aria-label="Sections"><a href="#overview">Overview</a><a href="#chart-s">Chart</a><a href="#news-s">News</a><a href="#levels-s">Levels</a><a href="#drivers">Drivers</a><a href="#stats-s">Statistics</a><a href="#tools">Tools</a><a href="#guide">Guide</a></nav></div></header>
 <div class="wrap">
 <p id="old" hidden></p>
 <main class="grid">
 <h2 class="sh" id="overview">Overview<span class="dev">Developed by: Mohamed Sidhaam</span></h2>
-<section class="card hero c5"><div style="display:flex;justify-content:space-between;gap:10px"><p class="soft">Gold, XAUUSD</p><p class="soft" id="when"></p></div><p class="big" id="price"></p><p class="chg" id="chg"></p><ul class="glance" id="glance"></ul><p id="where" class="soft" style="margin-top:16px"></p><div class="track"><i id="mark"></i></div><div class="ends"><span>Discount</span><span>Premium</span></div></section>
+<section class="card hero c5"><div style="display:flex;justify-content:space-between;gap:10px"><p class="soft" id="full">Gold, XAUUSD</p><p class="soft" id="when"></p></div><p class="big" id="price"></p><p class="chg" id="chg"></p><ul class="glance" id="glance"></ul><p id="where" class="soft" style="margin-top:16px"></p><div class="track"><i id="mark"></i></div><div class="ends"><span>Discount</span><span>Premium</span></div></section>
 <section class="card c3"><h3>Daily range used</h3><svg id="gauge" role="img"></svg><p style="text-align:center" id="gaugeT"></p><div id="weekC" style="margin-top:auto;padding-top:14px"></div></section>
 <section class="card c4"><h3 style="margin-bottom:10px">Sessions and killzones</h3><div class="day" id="dayB" role="img" aria-label="Asian, London and New York sessions across the day"></div><div class="hrs"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div><p id="kzNow"></p><div id="kz" style="margin-bottom:16px"></div><h4 style="margin-top:auto;margin-bottom:8px">Candle closes in</h4><div class="timers" id="tm" style="margin-top:0"></div></section>
 
@@ -129,8 +134,8 @@ h2:has(.dev){display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 <div class="pf" id="pf"><h4>Session profiles</h4><p class="soft">Each session is split into three 90 minute parts. The profile is the part where price makes its turning point. The part names below are the textbook idea, and real days often differ.</p><div class="seg ps" id="pfS"></div><div class="key" id="pfK"></div><div id="pfG"></div><div class="tw"><table class="gt pt" id="pfT"></table></div><p class="soft" id="pfF" style="margin-top:10px"></p></div></section>
 
 <h2 class="sh" id="news-s">News</h2>
-<section class="card c6"><h3 style="margin-bottom:8px">US news today</h3><p id="count"></p><ul class="news" id="today"></ul><h4 id="nextH">Coming up</h4><ul class="news" id="next"></ul></section>
-<section class="card c6" id="reC"><h3>How gold reacts to news</h3><p class="soft" id="reS" style="margin-bottom:8px"></p><div id="reL"></div><p class="soft" id="reF" style="margin-top:12px"></p></section>
+<section class="card c6"><h3 style="margin-bottom:8px" id="nwH">US news today</h3><p id="count"></p><ul class="news" id="today"></ul><h4 id="nextH">Coming up</h4><ul class="news" id="next"></ul></section>
+<section class="card c6" id="reC"><h3 id="reH">How gold reacts to news</h3><p class="soft" id="reS" style="margin-bottom:8px"></p><div id="reL"></div><p class="soft" id="reF" style="margin-top:12px"></p></section>
 
 <h2 class="sh" id="levels-s">Levels</h2>
 <section class="card c8"><h3 style="margin-bottom:12px">1H order block zones</h3><div class="two"><div style="--c:var(--prem)"><h4 style="margin-top:0">Premium, above the midpoint</h4><div id="premium"></div></div><div style="--c:var(--disc)"><h4 style="margin-top:0">Discount, below the midpoint</h4><div id="discount"></div></div></div></section>
@@ -138,7 +143,7 @@ h2:has(.dev){display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 <section class="card c8"><h3 style="margin-bottom:12px">Liquidity levels</h3><div class="two"><div><h4 style="margin-top:0">Above price</h4><div id="liqA"></div></div><div><h4 style="margin-top:0">Below price</h4><div id="liqB"></div></div></div><p class="soft" style="margin-top:12px">Swept means price went past the level and a 15m candle closed back within 3 candles. Broken means it did not. Equal highs and lows appear only while untouched.</p></section>
 <section class="card c4"><h3 style="margin-bottom:8px">Key prices</h3><div id="levels"></div></section>
 
-<h2 class="sh" id="drivers">What is driving gold</h2>
+<h2 class="sh" id="drivers">What is driving <span id="drH">gold</span></h2>
 <section class="card c7" id="usdC"><div class="hd"><div><h3>Dollar strength</h3><p class="soft">US dollar today, against five major currencies</p></div><b id="usdN" style="font-size:22px;font-weight:600"></b></div><p id="usdT"></p><svg id="usd" role="img" aria-label="Dollar strength and gold over the last 5 trading days" style="margin-top:10px"></svg><div class="pairs" id="usdP"></div><p class="soft" id="usdF" style="margin-top:12px"></p></section>
 <section class="card c5" id="perfC"><h3 style="margin-bottom:8px">Bigger picture</h3><p id="perfS"></p><div id="perf"></div></section>
 
@@ -148,7 +153,7 @@ h2:has(.dev){display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 <section class="card" style="grid-column:1/-1" id="hourC"><h3>Busiest hours</h3><p class="soft" id="hourS"></p><svg id="hours" role="img" aria-label="Average 1H candle size by hour of the day"></svg><details><summary>Show the numbers</summary><div class="tw" id="hoursT"></div></details></section>
 
 <h2 class="sh" id="tools">Tools</h2>
-<section class="card" style="grid-column:1/-1" id="calcC"><h3>Lot size calculator</h3><p class="soft" style="margin-bottom:14px">For gold. Nothing you type is saved or sent anywhere.</p><form class="calc" id="calc" onsubmit="return false"><label>Account size (USD)<input id="cA" type="number" inputmode="decimal" min="0" step="any" value="1000"></label><label>Risk per trade (%)<input id="cR" type="number" inputmode="decimal" min="0" max="100" step="any" value="1"></label><label>Stop distance ($ in gold price)<input id="cS" type="number" inputmode="decimal" min="0" step="any" value="10"></label></form><div class="res" aria-live="polite"><b id="cL"></b><p id="cT"></p></div><p class="soft" style="margin-top:12px" id="cN"></p></section>
+<section class="card" style="grid-column:1/-1" id="calcC"><h3>Lot size calculator</h3><p class="soft" style="margin-bottom:14px">For <span id="caH">gold</span>. Nothing you type is saved or sent anywhere.</p><form class="calc" id="calc" onsubmit="return false"><label>Account size (USD)<input id="cA" type="number" inputmode="decimal" min="0" step="any" value="1000"></label><label>Risk per trade (%)<input id="cR" type="number" inputmode="decimal" min="0" max="100" step="any" value="1"></label><label><span id="stH">Stop distance ($ in gold price)</span><input id="cS" type="number" inputmode="decimal" min="0" step="any" value="10"></label></form><div class="res" aria-live="polite"><b id="cL"></b><p id="cT"></p></div><p class="soft" style="margin-top:12px" id="cN"></p></section>
 
 <h2 class="sh" id="guide">Beginner guide</h2>
 <section class="card" style="grid-column:1/-1"><p class="soft" style="margin-bottom:12px">Tap a word to see what it means. You can also tap the ? on any card above.</p><div class="gl" id="gl"></div></section>
@@ -161,21 +166,27 @@ h2:has(.dev){display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 let D=window.GOLD;
 try{const t=await(await fetch('data.js',{cache:'no-cache'})).text(),j=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));if(!D||j.updated>=D.updated)D=j}catch{}
 D.bias??=[];D.liq=[...D.liq||[],...D.liqS||[]].sort((a,b)=>b.price-a.price);const S=D.stats;
+// what differs between the pairs: pips in a price of 1, decimals, axis decimals, round number step, market open hour in New York
+const P0={XAUUSD:{name:'Gold',a:'gold',full:'Gold, XAUUSD',k:10,d:2,ax:1,step:50,open:18,pipT:'1 pip is $0.10.'},
+GBPUSD:{name:'GBPUSD',a:'GBPUSD',full:'British pound, GBPUSD',k:10000,d:5,ax:4,step:.005,open:17,unit:'pounds',lands:'UK and US',cur:'the pound',pipT:'1 pip is 0.0001.'},
+EURUSD:{name:'EURUSD',a:'EURUSD',full:'Euro, EURUSD',k:10000,d:5,ax:4,step:.005,open:17,unit:'euros',lands:'Eurozone and US',cur:'the euro',pipT:'1 pip is 0.0001.'}}[D.sym||'XAUUSD'],FX=P0.d>2;
 const $=i=>document.getElementById(i),TZ='Indian/Maldives';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const f=(t,o)=>new Intl.DateTimeFormat('en-GB',{timeZone:TZ,...o}).format(new Date(t*1000));
-// gold: 1 pip = $0.10
-const pip=v=>Math.round(v*10).toLocaleString('en-US')+' pips';
+const pip=v=>{const x=v*P0.k;return(FX&&x<9.95?x.toFixed(1):Math.round(x).toLocaleString('en-US'))+' pips'};
 const hm=t=>f(t,{hour:'2-digit',minute:'2-digit'}),day=t=>f(t,{weekday:'short',day:'numeric',month:'short'});
-const n=x=>x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const n=(x,d=P0.d)=>x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}),ax=x=>x.toFixed(P0.ax),far=x=>FX?pip(x):n(x);
+{const B=location.pathname.replace(/[^/]*$/,'').replace(/(gbpusd|eurusd)\/$/,'');$('prs').innerHTML=[['XAUUSD','Gold',''],['GBPUSD','GBPUSD','gbpusd/'],['EURUSD','EURUSD','eurusd/']].map(([s,t,h])=>`<a href="${B+h}"${s===(D.sym||'XAUUSD')?' aria-current="page"':''}>${t}</a>`).join('')}
+if(FX){const a=P0.a;$('full').textContent=P0.full;$('nwH').textContent=P0.lands+' news today';$('reH').textContent=`How ${a} reacts to news`;$('drH').textContent=$('caH').textContent=a;$('stH').textContent='Stop distance (pips)';$('cS').value=20;
+for(const[i,o]of[['chart','Gold'],['amd','Gold'],['usd','gold']])$(i).setAttribute('aria-label',$(i).getAttribute('aria-label').replace(o,a))}
 const inside=z=>D.price<=z.top&&D.price>=z.bot;
 const half=D.price>D.mid?'premium':'discount';
 $('price').textContent=n(D.price);$('where').textContent=`In the ${half} half of the 1H range`;$('mark').style.left=Math.max(1,Math.min(99,(D.price-D.rangeLow)/(D.rangeHigh-D.rangeLow)*100))+'%';
 $('when').textContent=`${day(D.priceAt)}, ${hm(D.priceAt)}`;
-const sg=x=>(x<0?'-':'+')+n(Math.abs(x));
-if(S){const c=D.price-S.prevClose;$('chg').className='chg '+(c<0?'down':'up');$('chg').textContent=`${c<0?'▼':'▲'} ${sg(c)} (${sg(c/S.prevClose*100)}%) today`}else $('chg').hidden=true;
+const sg=x=>(x<0?'-':'+')+n(Math.abs(x),2);
+if(S){const c=D.price-S.prevClose;$('chg').className='chg '+(c<0?'down':'up');$('chg').textContent=`${c<0?'▼':'▲'} ${FX?(c<0?'-':'+')+pip(Math.abs(c)):sg(c)} (${sg(c/S.prevClose*100)}%) today`}else $('chg').hidden=true;
 const G=D.mkt,kv=(a,b,c='')=>`<div class="stat"><span>${a}</span><b class="${c}">${b}</b></div>`,pc=x=>(x<0?'-':'+')+Math.abs(x).toFixed(2)+'%',cl=x=>x<0?'down':'up';
-{const up=Math.ceil((D.price+.01)/50)*50,dn=Math.floor(D.price/50)*50;
+{const e=10**-P0.d,q=P0.step,up=Math.ceil((D.price+e)/q)*q,dn=Math.floor(D.price/q+1e-7)*q;
 $('levels').innerHTML=[['Today',D.dayHigh,D.dayLow],['Yesterday',D.pdh,D.pdl],...(S?[['This week',S.weekHigh,S.weekLow]]:[]),['1H range',D.rangeHigh,D.rangeLow],...(G?[['12 months',G.yearHigh,G.yearLow]]:[]),['Round numbers',up,dn]].reduce((h,[a,x,y])=>h+`<tr><td>${a}</td><td>${n(x)}</td><td>${n(y)}</td></tr>`,'<table class="gt"><tr><th></th><th>High</th><th>Low</th></tr>')+'</table>'+kv('1H range midpoint',n(D.mid))}
 if(G){
   const o=G.odds,hi=D.dayHigh>D.pdh,lo=D.dayLow<D.pdl,w=G.week/G.weekAvg*100,pos=Math.max(0,Math.min(100,(D.price-G.yearLow)/(G.yearHigh-G.yearLow)*100)),v=G.silver;
@@ -184,41 +195,42 @@ if(G){
   $('oddF').textContent=`How often each one happened over the last ${o.days} days, by the end of the day.`;
   $('weekC').innerHTML=`<div class="stat" style="padding:0"><span>This week so far</span><b>${pip(G.week)}</b></div><div class="meter"><i style="width:${Math.min(100,w)}%"></i></div><p class="soft">${Math.round(w)}% of a usual full week (${pip(G.weekAvg)})</p>`;
   // plain words first, then the old prices next to the change
-  const n0=x=>Math.round(x).toLocaleString('en-US'),WH={Week:'1 week ago',Month:'1 month ago','3 months':'3 months ago','This year':'Start of this year','12 months':'12 months ago'},mv=x=>Math.abs(x)<.005?'No change':`${Math.abs(x).toFixed(2)}% ${x<0?'lower':'higher'}`,yr=G.perf.find(x=>x.name==='12 months'),be=D.price<G.avg200;
-  $('perfS').innerHTML=`Gold is <b>${pos<15?'near its lowest price':pos>85?'near its highest price':pos<50?'in the lower half of its range':'in the upper half of its range'}</b> of the last 12 months.${yr?` It is <b>${mv(yr.chg)}</b> than a year ago.`.replace('No change</b> than','about the same</b> as'):''}`;
+  const n0=x=>FX?x.toFixed(4):Math.round(x).toLocaleString('en-US'),WH={Week:'1 week ago',Month:'1 month ago','3 months':'3 months ago','This year':'Start of this year','12 months':'12 months ago'},mv=x=>Math.abs(x)<.005?'No change':`${Math.abs(x).toFixed(2)}% ${x<0?'lower':'higher'}`,yr=G.perf.find(x=>x.name==='12 months'),be=D.price<G.avg200;
+  $('perfS').innerHTML=`${P0.name} is <b>${pos<15?'near its lowest price':pos>85?'near its highest price':pos<50?'in the lower half of its range':'in the upper half of its range'}</b> of the last 12 months.${yr?` It is <b>${mv(yr.chg)}</b> than a year ago.`.replace('No change</b> than','about the same</b> as'):''}`;
   $('perf').innerHTML=`<div class="meter" style="flex:none"><i style="width:100%;opacity:.55"></i><u style="left:${pos}%"></u></div><div class="ends" style="margin:0 0 10px"><span class="soft">Lowest ${n0(G.yearLow)}</span><span class="soft">Now <b style="color:var(--ink);font-weight:600">${n0(D.price)}</b></span><span class="soft">Highest ${n0(G.yearHigh)}</span></div>`
     +`<table class="gt pq"><tr><th>Compared with</th><th>Price then</th><th>Now</th></tr>`+G.perf.map(x=>`<tr><td>${WH[x.name]||x.name}</td><td>${n0(x.was??D.price/(1+x.chg/100))}</td><td class="${cl(x.chg)}">${mv(x.chg)}</td></tr>`).join('')
     +`<tr><td>200 day average</td><td>${n0(G.avg200)}</td><td class="${be?'down':'up'}">Price is ${be?'below':'above'}</td></tr></table>`
     +(v?kv('Silver',`${n(v.price)}, <span class="${cl(v.chg)}">${Math.abs(v.chg)<.005?'no change':(v.chg<0?'down ':'up ')+Math.abs(v.chg).toFixed(2)+'%'} today</span>`)+kv('1 ounce of gold buys',`${v.ratio.toFixed(1)} ounces of silver`):'');
 }else for(const i of['oddC','perfC'])$(i).hidden=true;
 // lot size: one lot is contract ounces, so a $1 move is worth that many dollars
-{const oz=G?.contract||100,st=G?.lotStep||.01,mn=G?.minLot||.01,q=i=>parseFloat($(i).value),us=x=>'$'+x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+{const oz=FX?(G?.contract||1e5)/P0.k:G?.contract||100,st=G?.lotStep||.01,mn=G?.minLot||.01,q=i=>parseFloat($(i).value),us=x=>'$'+x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const go=()=>{const a=q('cA'),r=q('cR'),d=q('cS');if(!(a>0&&r>0&&r<=100&&d>0)){$('cL').textContent='Fill in all three boxes';$('cT').textContent='Use numbers above zero, and a risk of 100% or less.';return}
   const want=a*r/100,lot=Math.floor(want/(d*oz)/st+1e-9)*st;
   if(lot<mn-1e-9){$('cL').textContent='Too small to trade';$('cT').textContent=`Your risk is ${us(want)}, but the smallest trade (${mn} lots) would lose ${us(mn*d*oz)} at this stop.`;return}
   $('cL').textContent=lot.toFixed(2)+' lots';$('cT').textContent=`You would lose about ${us(lot*d*oz)} if the stop is hit (${(lot*d*oz/a*100).toFixed(2)}% of the account).`};
-$('calc').oninput=go;go();$('cN').textContent=`One lot is ${oz} ounces here, so check your own broker. The result is rounded down, and does not include spread or slippage.`}
+$('calc').oninput=go;go();$('cN').textContent=`One lot is ${FX?(oz*P0.k).toLocaleString('en-US')+' '+P0.unit+` here, so 1 pip is worth $${oz} per lot. Brokers can differ,`:oz+' ounces here,'} so check your own broker. The result is rounded down, and does not include spread or slippage.`}
 for(const s of['premium','discount']){
   const q=D.zones.filter(z=>z.side===s);
-  $(s).innerHTML=q.map(z=>`<div class="zone"><b>${n(z.bot)} to ${n(z.top)}</b>${inside(z)?'<div class="in">Price was inside at the last update</div>':`<div>${n(s==='premium'?z.bot-D.price:D.price-z.top)} away from price</div>`}<div class="soft">Formed ${day(z.formed)}, ${hm(z.formed)}. ${z.tapped?'Already tapped':'Not tapped yet'}. Fails on a 1H close ${s==='premium'?'above '+n(z.top):'below '+n(z.bot)}.</div></div>`).join('')||'<p>No valid order block here right now.</p>';
+  $(s).innerHTML=q.map(z=>`<div class="zone"><b>${n(z.bot)} to ${n(z.top)}</b>${inside(z)?'<div class="in">Price was inside at the last update</div>':`<div>${far(s==='premium'?z.bot-D.price:D.price-z.top)} away from price</div>`}<div class="soft">Formed ${day(z.formed)}, ${hm(z.formed)}. ${z.tapped?'Already tapped':'Not tapped yet'}. Fails on a 1H close ${s==='premium'?'above '+n(z.top):'below '+n(z.bot)}.</div></div>`).join('')||'<p>No valid order block here right now.</p>';
 }
 $('bias').innerHTML='<tr><th>Timeframe</th><th>Trend</th><th>RSI 14</th></tr>'+D.bias.map(b=>`<tr><td>${esc(b.tf)}<br><span class="soft">${b.since?'since '+f(b.since,{day:'numeric',month:'short'})+', '+hm(b.since):''}</span></td><td class="${b.dir>0?'up':b.dir<0?'down':''}">${b.dir>0?'▲ Bullish':b.dir<0?'▼ Bearish':'Unclear'}</td><td>${b.rsi==null?'':b.rsi.toFixed(0)}</td></tr>`).join('');
 {const u=D.bias.filter(b=>b.dir>0).length,d=D.bias.filter(b=>b.dir<0).length,N=D.bias.length;$('biasT').textContent=(u===N||d===N?`All ${N} timeframes are ${u?'bullish':'bearish'}.`:`${d} of ${N} bearish, ${u} of ${N} bullish.`)+' Times show the candle that last closed through a swing. RSI above 70 is stretched up, below 30 stretched down.'}
-{const li=l=>`<div class="row"><div><strong>${n(l.price)}</strong><span class="soft">${esc(l.name)}, ${n(Math.abs(l.price-D.price))} away</span></div><span class="chip ${esc(l.status.split(' ')[0])}">${esc(l.status[0].toUpperCase()+l.status.slice(1))}</span></div>`,no='<p class="soft">None right now.</p>';
+{const li=l=>`<div class="row"><div><strong>${n(l.price)}</strong><span class="soft">${esc(l.name)}, ${far(Math.abs(l.price-D.price))} away</span></div><span class="chip ${esc(l.status.split(' ')[0])}">${esc(l.status[0].toUpperCase()+l.status.slice(1))}</span></div>`,no='<p class="soft">None right now.</p>';
 $('liqA').innerHTML=D.liq.filter(l=>l.price>D.price).reverse().map(li).join('')||no;$('liqB').innerHTML=D.liq.filter(l=>l.price<=D.price).map(li).join('')||no}
 const U=D.usd,X=D.react;
 if(U){
   const w=x=>x>.04?'up':x<-.04?'down':'flat',a=w(U.today),b=w(U.gold),p=x=>`${x<0?'-':'+'}${Math.abs(x).toFixed(2)}%`;
   $('usdN').textContent=`${a==='up'?'▲ ':a==='down'?'▼ ':''}${p(U.today)}`;
-  $('usdT').textContent=a==='flat'||b==='flat'?`The dollar is ${a} and gold is ${b} today.`:a===b?`The dollar and gold are both ${a} today, which is less usual.`:`The dollar is ${a} and gold is ${b} today, the usual pattern.`;
+  $('usdT').textContent=a==='flat'||b==='flat'?`The dollar is ${a} and ${P0.a} is ${b} today.`:a===b?`The dollar and ${P0.a} are both ${a} today, which is less usual.`:`The dollar is ${a} and ${P0.a} is ${b} today, the usual pattern.`;
   $('usdP').innerHTML=U.pairs.map(x=>`<div><span class="soft">${esc(x.name)}</span><b>${p(x.chg)}</b></div>`).join('');
-  $('usdF').textContent=`Changes are since yesterday's close. Over the last ${U.days} days, gold moved the opposite way to the dollar on ${U.opposite}% of days. Weighted like the dollar index (DXY), but not the official index.`;
+  $('usdF').textContent=`Changes are since yesterday's close. Over the last ${U.days} days, ${P0.a} moved the opposite way to the dollar on ${U.opposite}% of days.${FX?` That is expected, because the dollar is half of ${P0.a} and ${P0.cur} is ${P0.a==='EURUSD'?'about two thirds':'part'} of this measure.`:''} Weighted like the dollar index (DXY), but not the official index.`;
 }else $('usdC').hidden=true;
 if(X){
+  const rn=x=>x==='Fed rate decision'?'FOMC (Fed rate decision)':FX&&!/^(UK|Bank of|Euro|German|ECB)/.test(x)?'US '+x.replace(/^[JR](?=obs|etail)/,c=>c.toLowerCase()):x;
   const mx=Math.max(...X.items.map(x=>x.m15));
   $('reS').textContent=`Average high to low move in the first minute and the first 15 minutes. The bar shows the 15 minutes. An ordinary 15 minutes averages ${pip(X.usual)}, the thin line.${X.usual1?` An ordinary minute averages ${pip(X.usual1)}.`:''}`;
-  $('reL').innerHTML=X.items.map(x=>`<div class="re"><div class="t"><span>${esc(x.name.replace('Fed rate decision','FOMC (Fed rate decision)'))}</span><span class="rn">${x.m1?`<span>${pip(x.m1)} <span class="soft">in 1 min</span></span>`:''}<span>${pip(x.m15)} <span class="soft">in 15 min</span></span></span></div><div class="b"><i style="width:${x.m15/mx*100}%"></i><u style="left:${X.usual/mx*100}%"></u></div><p class="soft">First hour ${pip(x.h1)}. Biggest 15 minutes ${pip(x.max)}, ${f(x.maxAt,{day:'numeric',month:'short'})}</p>${x.next&&x.next>Date.now()/1000?`<span class="chip High" style="display:inline-block;margin-top:6px">Next: ${day(x.next)}, ${hm(x.next)}</span>`:''}</div>`).join('');
-  $('reF').textContent=`Average of the last ${Math.min(...X.items.map(x=>x.n))} to ${Math.max(...X.items.map(x=>x.n))} releases. 1 pip is $0.10. It shows size, not direction, and the next move can be much bigger.`;
+  $('reL').innerHTML=X.items.map(x=>`<div class="re"><div class="t"><span>${esc(rn(x.name))}</span><span class="rn">${x.m1?`<span>${pip(x.m1)} <span class="soft">in 1 min</span></span>`:''}<span>${pip(x.m15)} <span class="soft">in 15 min</span></span></span></div><div class="b"><i style="width:${x.m15/mx*100}%"></i><u style="left:${X.usual/mx*100}%"></u></div><p class="soft">First hour ${pip(x.h1)}. Biggest 15 minutes ${pip(x.max)}, ${f(x.maxAt,{day:'numeric',month:'short'})}</p>${x.next&&x.next>Date.now()/1000?`<span class="chip High" style="display:inline-block;margin-top:6px">Next: ${day(x.next)}, ${hm(x.next)}</span>`:''}</div>`).join('');
+  $('reF').textContent=`Average of the last ${Math.min(...X.items.map(x=>x.n))} to ${Math.max(...X.items.map(x=>x.n))} releases. ${P0.pipT} It shows size, not direction, and the next move can be much bigger.`;
 }else $('reC').hidden=true;
 // killzones are set in New York time, so daylight saving is handled
 const ny=(t,o)=>new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hourCycle:'h23',...o}).format(new Date(t*1000));
@@ -231,11 +243,12 @@ function kz(now){
   return out.sort((x,y)=>x.a-y.a);
 }
 const left=s=>{const m=Math.max(1,Math.ceil(s/60));return(m>=60?Math.floor(m/60)+'h ':'')+m%60+'m'};
-const item=(e,d,now)=>`<li class="${!d&&e.impact!=='Holiday'&&e.t<now?'past':''}"><time>${e.impact==='Holiday'?'Off':hm(e.t)}</time><strong>${esc(e.name)}</strong><span class="chip ${esc(e.impact)}">${esc(e.impact)}</span><span class="soft">${[d?day(e.t):'',e.impact==='Holiday'?'US holiday':'',e.forecast?'Forecast '+esc(e.forecast):'',e.previous?'Previous '+esc(e.previous):'',!d&&e.impact!=='Holiday'&&e.t<now?'Released':''].filter(Boolean).join('. ')}</span></li>`;
-// broker candles run on New York time + 7 hours; gold trades Sunday 18:00 to Friday 17:00 New York with a daily break at 17:00
+const LN={USD:'US',GBP:'UK',EUR:'EU'};
+const item=(e,d,now)=>`<li class="${!d&&e.impact!=='Holiday'&&e.t<now?'past':''}"><time>${e.impact==='Holiday'?'Off':hm(e.t)}</time><strong>${FX?`<span class="ld">${LN[e.land]||''}</span> `:''}${esc(e.name)}</strong><span class="chip ${esc(e.impact)}">${esc(e.impact)}</span><span class="soft">${[d?day(e.t):'',e.impact==='Holiday'&&e.land!=='EUR'?(LN[e.land]||'US')+' holiday':'',e.forecast?'Forecast '+esc(e.forecast):'',e.previous?'Previous '+esc(e.previous):'',!d&&e.impact!=='Holiday'&&e.t<now?'Released':''].filter(Boolean).join('. ')}</span></li>`;
+// broker candles run on New York time + 7 hours; gold trades Sunday 18:00 to Friday 17:00 New York with a daily break at 17:00. Currencies open at 17:00 and have no break
 function clock(now,nx,K){
   const g=ny(now,{year:'numeric',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'}).match(/\d+/g).map(Number),t=Date.UTC(g[2],g[0]-1,g[1],g[3],g[4],g[5])/1000,w=new Date(t*1000).getUTCDay(),h=g[3],md=g[0]+'-'+g[1];
-  const shut=w===6||w===0&&h<18||w===5&&h>=17||['12-25','1-1'].includes(md)&&h<18,rest=!shut&&h===17,m=$('mk');
+  const shut=w===6||w===0&&h<P0.open||w===5&&h>=17||['12-25','1-1'].includes(md)&&h<P0.open,rest=!FX&&!shut&&h===17,m=$('mk');
   m.className='pill '+(shut||rest?'shut':'open');m.lastChild.textContent=shut?'Market closed':rest?'Daily break':'Market open';
   $('tm').innerHTML=[['15m',900],['1H',3600],['4H',14400],['Daily',86400]].map(([k,p])=>`<div><span class="soft">${k}</span><b>${shut||rest?'Closed':left(p-(t+25200)%p)}</b></div>`).join('');
   const mv=x=>{const[a,b]=hm(x).split(':');return(+a*60+ +b)/14.4},day0=[g[2],g[0]-1,g[1]];
@@ -244,7 +257,7 @@ function clock(now,nx,K){
   if(B.length===2)R.push(['Trend',B[0].dir===B[1].dir&&B[0].dir?`4H and 1H both ${B[0].dir>0?'bullish':'bearish'}`:'4H and 1H disagree']);
   if(S)R.push(['Range',`${Math.round((D.dayHigh-D.dayLow)/S.adr*100)}% of a usual day used`]);
   if(D.usd)R.push(['Dollar',`${Math.abs(D.usd.today)<=.04?'Flat':D.usd.today>0?'Up':'Down'} today (${pc(D.usd.today)})`]);
-  if(nx){const T={'Core PCE':'PCE inflation','CPI':'CPI inflation','Non-Farm':'Jobs report (NFP)','Federal Funds':'Fed rate decision','Retail Sales':'Retail sales'},k=Object.keys(T).find(k=>nx.name.includes(k)),r=k&&D.react?.items.find(x=>x.name===T[k]);R.push(['Next news',`${esc(nx.name)}, ${f(nx.t,{weekday:'short'})} ${hm(nx.t)}${r?`. Average move ${pip(r.m15)} in 15 minutes`:''}`])}
+  if(nx){const T={'Core PCE':'PCE inflation','CPI':'CPI inflation','Non-Farm':'Jobs report (NFP)','Federal Funds':'Fed rate decision','Retail Sales':'Retail sales'},k=(nx.land||'USD')==='USD'&&Object.keys(T).find(k=>nx.name.includes(k)),r=k&&D.react?.items.find(x=>x.name===T[k]);R.push(['Next news',`${FX?LN[nx.land]+' ':''}${esc(nx.name)}, ${f(nx.t,{weekday:'short'})} ${hm(nx.t)}${r?`. Average move ${pip(r.m15)} in 15 minutes`:''}`])}
   R.push(['Killzone',K[0].a<=now?`${K[0].name} is open, closes in ${left(K[0].b-now)}`:`${K[0].name} opens in ${left(K[0].a-now)}`]);
   $('glance').innerHTML=R.map(([a,b])=>`<li><span>${a}</span><b>${b}</b></li>`).join('');
 }
@@ -254,8 +267,8 @@ function tick(){
   const later=D.news.filter(e=>e.t>now&&day(e.t)!==k);
   $('next').innerHTML=later.map(e=>item(e,1,now)).join('');$('nextH').hidden=!later.length;
   const nx=D.news.find(e=>e.impact==='High'&&e.t>now),covered=D.news.length&&now-D.updated<3*86400;
-  let s=h.length?'':covered?'No high impact US news today. ':'The calendar needs an update. ';
-  if(nx){const m=Math.floor((nx.t-now)/60);s+=`Next high impact: ${nx.name}, in ${m>=60?Math.floor(m/60)+'h ':''}${m%60}m.`}
+  let s=h.length?'':covered?`No high impact ${P0.lands||'US'} news today. `:'The calendar needs an update. ';
+  if(nx){const m=Math.floor((nx.t-now)/60);s+=`Next high impact: ${FX?LN[nx.land]+' ':''}${nx.name}, in ${m>=60?Math.floor(m/60)+'h ':''}${m%60}m.`}
   $('count').textContent=s;
   const K=kz(now),c=K[0];$('kzNow').textContent=c.a<=now?`${c.name} is open. Closes in ${left(c.b-now)}.`:`${c.name} opens in ${left(c.a-now)}.`;
   $('kz').innerHTML=K.slice(0,2).map(z=>{const o=z.a<=now;return`<div class="kz ${z.name.split(' ')[0]}"><div class="t"><span>${z.name}</span><span>${o?'Open':'in '+left(z.a-now)}</span></div><p>${day(z.a)}, ${hm(z.a)} to ${hm(z.b)}</p>${o?`<div class="pr"><i style="width:${(now-z.a)/108}%"></i></div>`:''}</div>`}).join('');
@@ -286,7 +299,7 @@ const mark=()=>{btn('#tf').forEach((b,i)=>b.setAttribute('aria-pressed',i===tf))
   const N=VIEW[tf][1].length,[o,z,r]=btn('#zoom');o.disabled=zn>=N;z.disabled=zn<=Math.min(12,N);r.disabled=!moved();
   $('chartH').textContent=VIEW[tf][0]+' chart';
   const near=g=>Math.max(g.bot-D.price,D.price-g.top,0),L=[...GAPS[tf]].sort((a,b)=>near(a)-near(b)),g=L[0];
-  $('fvgT').textContent=(g?`${L.length} open ${VIEW[tf][0]} FVG${L.length>1?'s':''}. Nearest to price: ${g.up?'bullish':'bearish'}, ${g.bot.toFixed(1)} to ${g.top.toFixed(1)}.`:`No open ${VIEW[tf][0]} FVGs right now.`)+(tf?` 5M candles up to ${hm(D.priceAt)}. The page updates every 10 minutes.`:'')};
+  $('fvgT').textContent=(g?`${L.length} open ${VIEW[tf][0]} FVG${L.length>1?'s':''}. Nearest to price: ${g.up?'bullish':'bearish'}, ${FX?n(g.bot)+' to '+n(g.top):g.bot.toFixed(1)+' to '+g.top.toFixed(1)}.`:`No open ${VIEW[tf][0]} FVGs right now.`)+(tf?` 5M candles up to ${hm(D.priceAt)}. The page updates every 10 minutes.`:'')};
 btn('#tf').forEach((b,i)=>b.onclick=()=>{tf=i;win(base(),0)});btn('#span').forEach((b,i)=>b.onclick=()=>{span=i;win(base(),0)});zn=base();mark();
 btn('#zoom').forEach((b,i)=>b.onclick=()=>i>1?win(base(),0):zoomAt(zn,ze,i?.7:1/.7,ze?.5:1));
 btn('#lqB')[0].onclick=e=>{LQ=!LQ;e.currentTarget.setAttribute('aria-pressed',LQ);candles()};
@@ -304,7 +317,7 @@ function candles(){
   const cl=Math.min(...C.map(c=>c[3])),ch=Math.max(...C.map(c=>c[2])),m=(ch-cl)*.35,e=Math.min(4,(ch-cl)*.12);
   // zones close to the visible candles stretch the scale; far ones are left to the zone list
   // liquidity levels: the same price is one line, and far ones are named under the chart
-  const V=[];if(LQ)for(const l of D.liq){const o=V.find(o=>Math.abs(o.price-l.price)<.005);o?o.all.push(l):V.push({price:l.price,all:[l]})}
+  const V=[];if(LQ)for(const l of D.liq){const o=V.find(o=>Math.abs(o.price-l.price)<.05/P0.k);o?o.all.push(l):V.push({price:l.price,all:[l]})}
   for(const l of V){l.un=l.all.some(a=>a.status==='untouched');l.txt=l.all.map(a=>a.name.replace(/(.*) \(previous day\)/,'Prev. $1').replace('New York','NY')).join(', ')+(l.un?'':', '+l.all[0].status);l.on=l.price<ch+m&&l.price>cl-m}
   const Y=V.filter(l=>l.on),far=V.filter(l=>!l.on);$('lqT').textContent=far.length?`Liquidity outside this view: ${far.map(l=>`${l.all.map(a=>a.name).join(' and ')} ${n(l.price)} (${l.un?'untouched':l.all[0].status})`).join('; ')}.`:'';
   const Z=D.zones.filter(z=>z.bot<ch+m&&z.top>cl-m),lo=Math.min(cl,...Z.map(z=>Math.max(z.bot,cl-m)),...Y.map(l=>l.price))-e,hi=Math.max(ch,...Z.map(z=>Math.min(z.top,ch+m)),...Y.map(l=>l.price))+e;
@@ -324,8 +337,8 @@ function candles(){
   if(nn.length)$('lqT').textContent=`Lines with no room for a name: ${nn.map(l=>`${l.all.map(a=>a.name).join(' and ')} ${n(l.price)} (${l.un?'untouched':l.all[0].status})`).join('; ')}. `+$('lqT').textContent;
   // when older candles are shown, price can be outside the view: its tag then stays at the edge
   const py0=Math.max(12,Math.min(H-B-8,y(D.price)));if(D.price<=hi&&D.price>=lo)s+=`<line x1="0" x2="${W-R}" y1="${py0}" y2="${py0}" stroke="var(--ink)" stroke-width="1.5"/>`;
-  s+=`<rect x="${W-R+2}" y="${py0-11}" width="${R-2}" height="22" rx="6" fill="var(--ink)"/><text x="${W-R/2+1}" y="${py0+4}" text-anchor="middle" style="fill:var(--bg);font-weight:600">${D.price.toFixed(1)}</text>`;
-  const used=[py0+4];for(const[p,t]of[[D.mid,'Midpoint'],...Y.map(l=>[l.price,l.price.toFixed(1)]),...Z.flatMap(z=>[[z.top,z.top.toFixed(1)],[z.bot,z.bot.toFixed(1)]])]){if(p>hi||p<lo)continue;const q=y(p)+4;if(used.some(u=>Math.abs(u-q)<17))continue;used.push(q);s+=`<text x="${W-R+6}" y="${q}">${t}</text>`}
+  s+=`<rect x="${W-R+2}" y="${py0-11}" width="${R-2}" height="22" rx="6" fill="var(--ink)"/><text x="${W-R/2+1}" y="${py0+4}" text-anchor="middle" style="fill:var(--bg);font-weight:600">${FX?D.price.toFixed(5):D.price.toFixed(1)}</text>`;
+  const used=[py0+4];for(const[p,t]of[[D.mid,'Midpoint'],...Y.map(l=>[l.price,ax(l.price)]),...Z.flatMap(z=>[[z.top,ax(z.top)],[z.bot,ax(z.bot)]])]){if(p>hi||p<lo)continue;const q=y(p)+4;if(used.some(u=>Math.abs(u-q)<17))continue;used.push(q);s+=`<text x="${W-R+6}" y="${q}">${t}</text>`}
   v.innerHTML=s;
   let py=0;hover(v,i=>{const c=C[i],g=F.find(g=>i*w+w/2>=g.x&&py>=y(g.top)-4&&py<=y(g.bot)+4),l=Y.find(l=>Math.abs(y(l.price)-py)<6);return(l?`<b>${l.all.map(a=>a.name).join(' and ')}</b><br>${n(l.price)}, ${l.all[0].status}<br>${pip(Math.abs(l.price-D.price))} from price<br>`:'')+(g?`<b>${g.up?'Bullish':'Bearish'} FVG</b><br>${n(g.bot)} to ${n(g.top)}<br>${pip(g.top-g.bot)}<br>`:'')+`<b>${day(c[0])}, ${hm(c[0])}</b><br>Open ${n(c[1])}<br>High ${n(c[2])}<br>Low ${n(c[3])}<br>Close ${n(c[4])}`},(x,q)=>{py=q;return x>W-R||drag?null:Math.max(0,Math.min(C.length-1,Math.floor(x/w)))});
 }
@@ -341,7 +354,7 @@ function gauge(){
 }
 const SE=[['Asian','--asia'],['London','--lon'],['New York','--ny']],r0=x=>x==null?'None yet':pip(x);
 const nice=x=>{const k=x/3,p=10**Math.floor(Math.log10(k)),u=[1,2,2.5,5,10].find(q=>q*p>=k)*p;return u};
-const axis=(mx,W,H,L,B)=>{const u=nice(mx),top=Math.ceil(mx/u)*u,y=p=>10+(top-p)/top*(H-B-10);let s='';for(let p=0;p<=top+.01;p+=u)s+=`<line x1="${L}" x2="${W}" y1="${y(p)}" y2="${y(p)}" stroke="var(--line)"/><text x="${L-8}" y="${y(p)+4}" text-anchor="end">${Math.round(p*10).toLocaleString('en-US')}</text>`;return[s,y]};
+const axis=(mx,W,H,L,B)=>{const u=nice(mx),top=Math.ceil(mx/u)*u,y=p=>10+(top-p)/top*(H-B-10);let s='';for(let p=0;p<=top+u*.01;p+=u)s+=`<line x1="${L}" x2="${W}" y1="${y(p)}" y2="${y(p)}" stroke="var(--line)"/><text x="${L-8}" y="${y(p)+4}" text-anchor="end">${Math.round(p*P0.k).toLocaleString('en-US')}</text>`;return[s,y]};
 function bars(){
   const v=$('bars'),W=v.clientWidth,H=v.clientHeight,L=44,B=24,Q=S.sessions,mx=Math.max(...Q.flatMap(q=>SE.map(([k])=>q[k]||0)));
   let[s,y]=axis(mx,W,H,L,B);const g=(W-L)/Q.length,bw=Math.min(18,(g-10)/3-2);
@@ -358,21 +371,21 @@ function hours(){
   hover(v,i=>{$('cur').innerHTML=`<line x1="${P[i][0]}" x2="${P[i][0]}" y1="10" y2="${y(0)}" stroke="var(--soft)"/><circle cx="${P[i][0]}" cy="${P[i][1]}" r="5" fill="var(--ink)"/>`;return`<b>${h2(Q[i][0])} to ${h2((Q[i][0]+1)%24)}</b><br>Average ${pip(Q[i][1])}`},x=>Math.max(0,Math.min(Q.length-1,Math.round((x-L-8)/g))));
 }
 function usd(){
-  // two panels with their own scale, because gold moves several times more than the dollar
+  // two panels with their own scale, because gold and the dollar move by different amounts
   const v=$('usd'),W=v.clientWidth,H=v.clientHeight,Q=U.line,R=52,B=22,ph=(H-B-14)/2,g=(W-R)/(Q.length-1);let s='';const Y=[];
-  [['Dollar',1,'#2fb8a6'],['Gold',2,'var(--prem)']].forEach(([nm,k,c],j)=>{
+  [['Dollar',1,'#2fb8a6'],[P0.name,2,'var(--prem)']].forEach(([nm,k,c],j)=>{
     const z=Q.map(q=>q[k]),lo=Math.min(...z),hi=Math.max(...z),y0=j*(ph+14),y=x=>y0+24+(hi-x)/((hi-lo)||1)*(ph-32);Y.push(y);
-    s+=`<rect x="0" y="${y0}" width="${W-R}" height="${ph}" rx="8" fill="var(--in)" opacity=".55"/><circle cx="12" cy="${y0+12}" r="4" fill="${c}"/><text class="v" x="22" y="${y0+16}">${nm}</text><path d="${z.map((x,i)=>(i?'L':'M')+(g*i).toFixed(1)+' '+y(x).toFixed(1)).join('')}" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round"/><text class="v" x="${W-R+6}" y="${y(z.at(-1))+4}">${z.at(-1)<0?'-':'+'}${Math.abs(z.at(-1)).toFixed(1)}%</text>`});
+    s+=`<rect x="0" y="${y0}" width="${W-R}" height="${ph}" rx="8" fill="var(--in)" opacity=".55"/><circle cx="12" cy="${y0+12}" r="4" fill="${c}"/><text class="v" x="22" y="${y0+16}">${nm}</text><path d="${z.map((x,i)=>(i?'L':'M')+(g*i).toFixed(1)+' '+y(x).toFixed(1)).join('')}" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round"/><text class="v" x="${W-R+6}" y="${y(z.at(-1))+4}">${z.at(-1)<0?'-':'+'}${Math.abs(z.at(-1)).toFixed(FX?2:1)}%</text>`});
   let ld=day(Q[0][0]),lx=-99;Q.forEach((q,i)=>{const k=day(q[0]);if(k!==ld){ld=k;if(g*i-lx>50&&g*i<W-R-20&&g*i>20){lx=g*i;s+=`<text x="${g*i}" y="${H-4}" text-anchor="middle">${f(q[0],{weekday:'short',day:'numeric'})}</text>`}}});
   v.innerHTML=s+'<g id="uc"></g>';
-  hover(v,i=>{$('uc').innerHTML=`<line x1="${g*i}" x2="${g*i}" y1="0" y2="${H-B}" stroke="var(--soft)"/><circle cx="${g*i}" cy="${Y[0](Q[i][1])}" r="4" fill="var(--ink)"/><circle cx="${g*i}" cy="${Y[1](Q[i][2])}" r="4" fill="var(--ink)"/>`;return`<b>${day(Q[i][0])}, ${hm(Q[i][0])}</b><br>Dollar ${Q[i][1].toFixed(2)}%<br>Gold ${Q[i][2].toFixed(2)}%<br>since ${day(Q[0][0])}`},x=>x>W-R?null:Math.max(0,Math.min(Q.length-1,Math.round(x/g))));
+  hover(v,i=>{$('uc').innerHTML=`<line x1="${g*i}" x2="${g*i}" y1="0" y2="${H-B}" stroke="var(--soft)"/><circle cx="${g*i}" cy="${Y[0](Q[i][1])}" r="4" fill="var(--ink)"/><circle cx="${g*i}" cy="${Y[1](Q[i][2])}" r="4" fill="var(--ink)"/>`;return`<b>${day(Q[i][0])}, ${hm(Q[i][0])}</b><br>Dollar ${Q[i][1].toFixed(2)}%<br>${P0.name} ${Q[i][2].toFixed(2)}%<br>since ${day(Q[0][0])}`},x=>x>W-R?null:Math.max(0,Math.min(Q.length-1,Math.round(x/g))));
 }
 if(S){
   const u=Date.now()/1000,[mo,da,yr]=ny(u,{year:'numeric',month:'numeric',day:'numeric'}).split('/').map(Number),at=h=>hm(h===24?nyAt(yr,mo-1,da,23)+3600:nyAt(yr,mo-1,da,h));
   $('sesK').innerHTML=SE.map(([k,c])=>`<span><i class="dot" style="background:var(${c})"></i>${k}</span>`).join('');
   // the day's high and low, in days, for each part of the day in the order it happens
   $('madeC').hidden=!S.form;
-  if(S.form){const N=S.madeDays,P=[['Market open','',18,20],['Asian session','--asia',20,24],['Between Asian and London','',0,2],['London session','--lon',2,5],['Between London and New York','',5,7],['New York session','--ny',7,10],['After New York','',10,17]],
+  if(S.form){const N=S.madeDays,P=[['Market open','',P0.open,20],['Asian session','--asia',20,24],['Between Asian and London','',0,2],['London session','--lon',2,5],['Between London and New York','',5,7],['New York session','--ny',7,10],['After New York','',10,17]],
     mx=Math.max(...S.form.flat()),dn=n=>n+(n===1?' day':' days'),top=k=>{const m=Math.max(...S.form.map(q=>q[k])),L=S.form.flatMap((q,i)=>q[k]===m?[P[i][0]]:[]);return`${L.map(x=>`<b>${x}</b>`).join(' or ')} (${dn(m)})`},
     bar=(t,n,c)=>`<span>${t}</span><span class="fb"><i style="width:${n/mx*100}%;background:var(${c})"></i></span><b>${dn(n)}</b>`;
     $('madeS').textContent=`Every day has one highest and one lowest price. This is when they were made in the last ${N} finished days.`;
@@ -403,6 +416,9 @@ us:['Dollar strength','How the US dollar is doing today against other major curr
 bp:['Bigger picture','Shows whether gold is cheap or expensive compared with the last 12 months. The mark on the bar is the price now, between the lowest and highest price of the year.','The 200 day average is the average closing price of the last 200 trading days. Many traders see price below it as a long-term downtrend, and price above it as a long-term uptrend.','This is background for the day. A low price can still go lower, and a high price can still go higher.'],
 lot:['Lot, risk and stop distance','A lot is the size of your trade. Risk is how much of your account you can lose. Stop distance is how far your stop is from your entry.','A bigger stop needs a smaller lot to keep the same risk.','The calculator does not include spread or slippage, so a real loss can be a little bigger.']},
 bd=t=>`${t[4]||''}<p>${t[1]}</p><p><span class="gt1">Why it matters:</span> ${t[2]}</p><p><span class="gt1">Remember:</span> ${t[3]}</p>`;
+if(FX){const a=P0.a;T.adr[1]=`How far ${a} usually moves from its low to its high in one day. This page uses the last 14 days. 1 pip is 0.0001, so a move from 1.2800 to 1.2810 is 10 pips.`;T.adr[3]=`On big news days ${a} can go well past 100%.`;T.kz[2]=T.kz[2].replace('Gold',a);
+T.nw=['NFP, CPI, PCE and rate decisions','NFP is the US jobs report. CPI and PCE show how fast prices are rising. FOMC is the meeting where the US central bank, the Fed, sets interest rates. '+(a==='GBPUSD'?'The Bank of England does the same in the UK.':'The ECB does the same in the Eurozone.'),`These can move ${a} a lot within minutes, because they affect interest rates and both currencies.`,T.nw[3]];
+T.us[2]=`${a} is priced in dollars, so it usually falls when the dollar rises, and rises when it falls.`;T.bp[1]=T.bp[1].replace('gold is cheap or expensive',a+' is high or low')}
 $('gl').innerHTML=Object.values(T).map(t=>`<details><summary>${t[0]}</summary><div>${bd(t)}</div></details>`).join('');
 [['where',['pd']],['chart',['fvg','ob']],['gauge',['adr']],['kz',['kz']],['bias',['tr','rsi']],['amdC',['amd','pr']],['premium',['ob']],['liqA',['liq','sw']],['reC',['nw']],['usdC',['us']],['perfC',['bp']],['calcC',['lot']]].forEach(([id,ks])=>{
   const sec=$(id).closest('section'),hd=id==='where'?$(id):sec.querySelector('h3'),b=document.createElement('button'),p=document.createElement('div'),row=hd.closest('.hd'),w=document.createElement('div');
@@ -418,7 +434,7 @@ $('gl').innerHTML=Object.values(T).map(t=>`<details><summary>${t[0]}</summary><d
 $('th').onclick=()=>{const l=R.dataset.theme!=='light';l?R.dataset.theme='light':delete R.dataset.theme;c();try{localStorage.theme=l?'light':'dark'}catch(e){}}}
 // highlight the section being read
 {const A=[...document.querySelectorAll('.menu a')],H=A.map(a=>document.querySelector(a.getAttribute('href')));let c=-1;
-const on=()=>{let i=H.findLastIndex(h=>h.getBoundingClientRect().top<170);if(innerHeight+scrollY>=document.body.scrollHeight-4)i=H.length-1;i=Math.max(0,i);if(i===c)return;c=i;A.forEach((a,j)=>j===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));const m=A[i].parentNode;m.scrollLeft=A[i].offsetLeft-m.offsetLeft-40};
+const on=()=>{let i=H.findLastIndex(h=>h.getBoundingClientRect().top<document.querySelector('.topbar').offsetHeight+75);if(innerHeight+scrollY>=document.body.scrollHeight-4)i=H.length-1;i=Math.max(0,i);if(i===c)return;c=i;A.forEach((a,j)=>j===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));const m=A[i].parentNode;m.scrollLeft=A[i].offsetLeft-m.offsetLeft-40};
 addEventListener('scroll',on,{passive:true});on()}
 // AMD: Asian range, then London, then New York. A description of the day, not a signal
 const A=D.amd;$('amdC').hidden=!A;
@@ -438,7 +454,7 @@ if(A){const x=A.stats,t=A.times.map(hm),up=A.side==='high',sd=A.side,op=up?'low'
    :A.opp?[`New York has taken the Asian ${op}`,`The ${sd} was swept first, so all three steps have happened. That is true of only ${x.full}% of past days.`]
    :[`The Asian ${sd} was swept, then price came back inside`,`After this, New York moved ${up?'down':'up'}, the way AMD expects, only ${x.move}% of the time.`];
   $('amdT').innerHTML=`<b>${h}</b><span class="soft">${d}</span>`;
-  $('amdF').textContent=`The line is the 15 minute closing price and the shade is the high to low. Shows what has happened, not what comes next. Percentages are from ${x.days.toLocaleString('en-US')} gold days since ${f(x.since,{month:'short',year:'numeric'})}. Moves are counted from ${t[1]}, when the Asian session ends.`}
+  $('amdF').textContent=`The line is the 15 minute closing price and the shade is the high to low. Shows what has happened, not what comes next. Percentages are from ${x.days.toLocaleString('en-US')} ${P0.a} days since ${f(x.since,{month:'short',year:'numeric'})}. Moves are counted from ${t[1]}, when the Asian session ends.`}
 // session profiles: which 90 minute part made the turning point
 $('pf').hidden=!A?.prof;
 if(A?.prof){const P=A.prof,L=['','6 34,14 28,22 42,30 62,38 50,46 54,56 40,66 44,78 28,88 32,100 18,114 10','6 34,14 26,22 36,30 27,40 36,50 48,60 66,70 46,78 38,88 28,98 32,114 12','6 18,14 12,22 20,32 14,42 28,52 24,62 40,72 36,82 52,90 68,98 42,106 30,114 14'],dot=[,[30,62],[60,66],[90,68]],code=['LO','AM','PM'],nick=[,'Turns early','Waits, then turns','Turns late'];
@@ -455,10 +471,10 @@ if(A?.prof){const P=A.prof,L=['','6 34,14 28,22 42,30 62,38 50,46 54,56 40,66 44
   $('pfT').innerHTML=`<tr><th>Session</th><th>${A.today?'Today':'Last day'}</th>${P[0].liq?'<th class="lq">Liquidity taken</th>':''}<th>1</th><th>2</th><th>3</th></tr>`+P.map(p=>`<tr><td>${p.name}<br><span class="soft">${hm(p.times[0])} to ${hm(p.times[3])}</span></td><td>${now(p)}</td>${p.liq?`<td class="lq">${took(p)}</td>`:''}${p.pct.map((c,i)=>`<td${p.done&&p.k===i+1?' style="font-weight:700"':''}>${c}%</td>`).join('')}</tr>`).join('');
   $('pfF').textContent=`The percentages show how often each profile happened over about ${(Math.round(P[0].days/10)*10).toLocaleString('en-US')} days. Profile 1 also counts sessions that moved one way from the start. These session hours are longer than the killzones above. A profile is only certain after the session ends, so it does not predict the next move.${P[0].liq?` Liquidity taken lists the highs and lows a session was the first to pass, with the time. London is counted from ${hm(A.times[1])}, when Asia ends. Swept means price closed back within an hour, broken means it did not.`:''}`}
 function amd(){const v=$('amd'),W=v.clientWidth,H=v.clientHeight,R=62,B=22,T0=20,C=A.candles,[a,b]=[A.times[0],A.times[5]];if(!W||!C.length)return;
-  const X=u=>(u-a)/(b-a)*(W-R),hi=Math.max(A.hi,...C.map(c=>c[2])),lo=Math.min(A.lo,...C.map(c=>c[3])),pd=(hi-lo)*.06||1,y=p=>T0+6+(hi+pd-p)/(hi-lo+2*pd)*(H-B-T0-6),w=Math.max(2,(W-R)/56-1.5);
+  const X=u=>(u-a)/(b-a)*(W-R),hi=Math.max(A.hi,...C.map(c=>c[2])),lo=Math.min(A.lo,...C.map(c=>c[3])),pd=(hi-lo)*.06||1/P0.k,y=p=>T0+6+(hi+pd-p)/(hi-lo+2*pd)*(H-B-T0-6),w=Math.max(2,(W-R)/56-1.5);
   let s=[['Asian','--asia',0,1],['London','--lon',2,3],['New York','--ny',4,5]].map(([k,c,i,j])=>{const p=X(A.times[i]),q=X(A.times[j]);return`<rect x="${p}" y="0" width="${q-p}" height="${H-B}" fill="var(${c})" opacity=".13"/><text class="v" x="${(p+q)/2}" y="15" text-anchor="middle">${W<520&&j===5?'NY':k}</text>`}).join('');
   const ya=y(A.hi),yb=Math.max(y(A.lo),ya+16);
-  s+=[[A.hi,ya],[A.lo,yb]].map(([p,l])=>`<line x1="0" x2="${W-R}" y1="${y(p)}" y2="${y(p)}" stroke="var(--soft)" stroke-dasharray="5 4"/><text x="${W-R+6}" y="${l+4}">${p.toFixed(1)}</text>`).join('');
+  s+=[[A.hi,ya],[A.lo,yb]].map(([p,l])=>`<line x1="0" x2="${W-R}" y1="${y(p)}" y2="${y(p)}" stroke="var(--soft)" stroke-dasharray="5 4"/><text x="${W-R+6}" y="${l+4}">${ax(p)}</text>`).join('');
   const M=C.map(c=>X(c[0]+450)),e=C.length-1,pt=k=>C.map((c,i)=>`${M[i].toFixed(1)} ${y(c[k]).toFixed(1)}`);
   s+=`<path d="M${pt(2).join('L')}L${pt(3).reverse().join('L')}Z" fill="var(--ink)" opacity=".18"/><path d="M${pt(4).join('L')}" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${M[e]}" cy="${y(C[e][4])}" r="4.5" fill="var(--ink)" stroke="var(--card)" stroke-width="2"/><g id="ac"></g>`;
   s+=[[0,'start'],[2,'middle'],[4,'middle'],[5,'middle']].map(([i,k])=>`<text x="${X(A.times[i])}" y="${H-5}" text-anchor="${k}">${hm(A.times[i])}</text>`).join('');
