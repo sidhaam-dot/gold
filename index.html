@@ -19,7 +19,7 @@ h1{font-size:24px;line-height:1.2;font-weight:700}h2{font-size:17px;line-height:
 .grid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
 .card{background:var(--card);border-radius:18px;padding:18px;display:flex;flex-direction:column}.card>*{flex:none}
 .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-#old{background:var(--down);color:#25060a;padding:10px 14px;border-radius:12px;font-weight:600;margin-bottom:16px}
+#old{background:var(--down);color:#25060a;padding:10px 14px;border-radius:12px;font-weight:600;margin-bottom:16px}#old.calm,[data-theme=light] #old.calm{background:var(--card);color:var(--ink);border:1px solid var(--line);font-weight:500}
 .hero{background:radial-gradient(110% 130% at 100% 0,#a8327e 0,#5b34a8 38%,#231b3d 78%,#1b1b22 100%)}
 .hero .soft{color:#d6cfe8}.big{font-size:clamp(44px,13vw,64px);line-height:1.1;font-weight:700;letter-spacing:-.02em}
 .chg{align-self:flex-start;margin:6px 0 2px;padding:4px 12px;border-radius:20px;background:#0d0b16b3;font-weight:600}
@@ -235,7 +235,7 @@ if(X){
   $('reF').textContent=`Average of the last ${Math.min(...X.items.map(x=>x.n))} to ${Math.max(...X.items.map(x=>x.n))} releases. ${P0.pipT} It shows size, not direction, and the next move can be much bigger.`;
 }else $('reC').hidden=true;
 // killzones are set in New York time, so daylight saving is handled
-let resting=false;
+let resting=false,calm=false;
 const f2=t=>new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Athens',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(new Date(t*1000)).split(':').map(Number);
 const ny=(t,o)=>new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hourCycle:'h23',...o}).format(new Date(t*1000));
 const nyAt=(y,m,d,h)=>{const g=Date.UTC(y,m,d,h+5)/1000;return +ny(g,{hour:'2-digit'})===h?g:g-3600};
@@ -252,8 +252,12 @@ const item=(e,d,now)=>`<li class="${!d&&e.impact!=='Holiday'&&e.t<now?'past':''}
 // broker candles run on Athens time (European clock changes); gold trades Sunday 18:00 to Friday 17:00 New York with a daily break at 17:00. Currencies open at 17:00 and have no break. US100 trades 20:00 to 16:15
 function clock(now,nx,K){
   const g=ny(now,{year:'numeric',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'}).match(/\d+/g).map(Number),t=Date.UTC(g[2],g[0]-1,g[1],g[3],g[4],g[5])/1000,w=new Date(t*1000).getUTCDay(),h=g[3],md=g[0]+'-'+g[1];
-  const shut=w===6||w===0&&h<P0.open||w===5&&h+g[4]/60>=(P0.end||17)||['12-25','1-1'].includes(md)&&h<P0.open,q=h+g[4]/60,off=IX&&now-D.updated<1200&&D.updated-D.priceAt>1200,rest=!shut&&(IX?q>=P0.end&&q<P0.open||off:!FX&&h===17),m=$('mk');resting=rest&&now-D.updated<7200;   // off = no new prices, so a holiday or an early close
-  m.className='pill '+(shut||rest?'shut':'open');m.lastChild.textContent=shut||off&&!(q>=P0.end&&q<P0.open)?'Market closed':rest?'Daily break':'Market open';
+  const q=h+g[4]/60,quiet=D.updated-D.priceAt>1200,late=now-D.priceAt>1200;   // quiet = the page updated but there were no new prices
+  // the broker closes early on 24 and 31 December and opens again at 03:00 New York on 26 December and 2 January
+  const shut=w===6||w===0&&h<P0.open||w===5&&q>=(P0.end||17)||late&&(['12-25','1-1'].includes(md)||['12-26','1-2'].includes(md)&&h<3||['12-24','12-31'].includes(md)&&q>=12.5&&quiet),off=now-D.updated<1200&&quiet&&(q<P0.open||q>P0.open+.4),brk=q>=(P0.end||17)&&q<P0.open,rest=!shut&&(brk||off),m=$('mk');resting=rest&&now-D.updated<7200||!shut&&q>=P0.open&&q<P0.open+.4;   // off = no new prices, so a holiday or an early close
+  m.className='pill '+(shut||rest?'shut':'open');m.lastChild.textContent=shut||off&&!brk?'Market closed':rest?'Daily break':'Market open';
+  const z=ny(D.priceAt,{weekday:'short',hour:'2-digit',minute:'2-digit'}),[zh,zm]=z.match(/\d+/g).map(Number);
+  calm=(shut||off&&!brk)&&(quiet||z.startsWith('Fri')&&zh+zm/60>=(P0.end||17)-.5);   // closed, and the last price really is the last one. If updates stopped earlier the red bar shows
   const e=f2(now),sv=Date.UTC(2000,0,1,e[0],e[1],e[2])/1000;   // the broker's clock
   $('tm').innerHTML=[['15m',900],['1H',3600],['4H',14400],['Daily',86400]].map(([k,p])=>`<div><span class="soft">${k}</span><b>${shut||rest?'Closed':left(p-sv%p)}</b></div>`).join('');
   const mv=x=>{const[a,b]=hm(x).split(':');return(+a*60+ +b)/14.4},day0=[g[2],g[0]-1,g[1]];
@@ -277,7 +281,7 @@ function tick(){
   $('count').textContent=s;
   const K=kz(now),c=K[0];$('kzNow').textContent=c.a<=now?`${c.name} is open. Closes in ${left(c.b-now)}.`:`${c.name} opens in ${left(c.a-now)}.`;
   $('kz').innerHTML=K.slice(0,2).map(z=>{const o=z.a<=now;return`<div class="kz ${z.name.split(' ')[0]}"><div class="t"><span>${z.name}</span><span>${o?'Open':'in '+left(z.a-now)}</span></div><p>${day(z.a)}, ${hm(z.a)} to ${hm(z.b)}</p>${o?`<div class="pr"><i style="width:${(now-z.a)/108}%"></i></div>`:''}</div>`}).join('');
-  clock(now,nx,K);const age=(now-D.priceAt)/3600;$('old').hidden=age<2||resting;$('old').textContent=`Price and zones are ${age<48?Math.floor(age)+' hours':Math.floor(age/24)+' days'} old. Check your chart before using them.`;
+  clock(now,nx,K);const age=(now-D.priceAt)/3600,O=$('old');O.hidden=!calm&&(age<2||resting);O.className=calm?'calm':'';O.textContent=calm?`Market closed. Prices are from ${day(D.priceAt)}, ${hm(D.priceAt)}.`:`Price and zones are ${age<48?Math.floor(age)+' hours':Math.floor(age/24)+' days'} old. Check your chart before using them.`;
 }
 tick();setInterval(tick,30000);
 
