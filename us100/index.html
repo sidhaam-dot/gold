@@ -1,575 +1,64 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>US100 | Daily Gold</title>
-<meta name="description" content="Daily US Tech 100 (US100) dashboard: price, 1H order block zones, high impact news, killzones, trend bias, liquidity levels and session ranges, in Maldives time.">
-<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f4f3f8">
-<meta property="og:title" content="US100 | Daily Gold"><meta property="og:description" content="US Tech 100 (US100) price, levels, news and sessions for today, in Maldives time."><meta property="og:type" content="website"><meta property="og:url" content="https://mygolddaily.com/us100/">
+<title>Log in | The Sessions Mafia</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#38276a"><meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e3b440'/%3E%3Cpath d='M8 21l5-7 4 4 7-9' fill='none' stroke='%2317130a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#101014;--card:#1b1b22;--in:#26262f;--line:#34343f;--ink:#f5f3fa;--soft:#aeaabd;
---asia:#8a63e8;--lon:#e2528f;--ny:#d98524;--oth:#6b6779;--prem:#f2c14b;--disc:#4db4f0;--up:#43d18c;--down:#ff6b74}
+:root{color-scheme:dark;--card:#1b1b22;--in:#26262f;--line:#6d6a7d;--ink:#f5f3fa;--soft:#aeaabd;--down:#ff8a92;--btn:#f2c14b}
+[data-theme=light]{color-scheme:light;--card:#fff;--in:#f7f5fb;--line:#8d879e;--ink:#1b1824;--soft:#625d72;--down:#b01f33;--btn:#f2c14b}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Poppins,system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
-.wrap{max-width:1280px;margin:auto;padding:18px max(14px,env(safe-area-inset-left)) 28px}
-h1,h2,p,ul,dl,dd{margin:0;padding:0}ul{list-style:none}
-h1{font-size:24px;line-height:1.2;font-weight:700}h2{font-size:17px;line-height:1.3;font-weight:600}
-.soft{color:var(--soft);font-size:13px}.up{color:var(--up)}.down{color:var(--down)}
-.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
-.grid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
-.card{background:var(--card);border-radius:18px;padding:18px;display:flex;flex-direction:column}.card>*{flex:none}
-.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-#old{background:var(--down);color:#25060a;padding:10px 14px;border-radius:12px;font-weight:600;margin-bottom:16px}#old.calm,[data-theme=light] #old.calm{background:var(--card);color:var(--ink);border:1px solid var(--line);font-weight:500}
-.hero{background:radial-gradient(110% 130% at 100% 0,#a8327e 0,#5b34a8 38%,#231b3d 78%,#1b1b22 100%)}
-.hero .soft{color:#d6cfe8}.big{font-size:clamp(44px,13vw,64px);line-height:1.1;font-weight:700;letter-spacing:-.02em}
-.chg{align-self:flex-start;margin:6px 0 2px;padding:4px 12px;border-radius:20px;background:#0d0b16b3;font-weight:600}
-.hero .track{margin-top:auto}.hero #where{margin-bottom:22px}.track{position:relative;height:10px;border-radius:5px;margin-top:22px;background:linear-gradient(90deg,var(--disc) 49.6%,#101014 49.6% 50.4%,var(--prem) 50.4%)}
-.track i{position:absolute;top:-6px;width:8px;height:22px;margin-left:-4px;border-radius:4px;background:#fff;box-shadow:0 0 0 3px #231b3d}
-.ends{display:flex;justify-content:space-between;margin-top:10px;font-size:13px;font-weight:500}
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.tile{background:var(--in);border-radius:14px;padding:12px 14px}.tile dd{font-size:19px;font-weight:600;line-height:1.3}.tile dt{color:var(--soft);font-size:13px}
-.seg{display:flex;background:var(--in);border-radius:22px;padding:4px}.seg button{border:0;background:none;color:var(--soft);font:500 13px Poppins,system-ui,sans-serif;padding:8px 14px;border-radius:18px;cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}button:focus-visible,summary:focus-visible,svg:focus-visible{outline:2px solid var(--prem);outline-offset:2px}
-svg{display:block;width:100%;touch-action:pan-y}svg text{font:500 12px Poppins,system-ui,sans-serif;fill:var(--soft)}svg .v{fill:var(--ink);font-weight:600}
-#chart{height:340px;touch-action:pan-y;cursor:crosshair}#chart.dg{cursor:grabbing}#chart .lt{font-size:11.5px;font-weight:600;fill:color-mix(in srgb,var(--asia) 72%,var(--ink));paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}.lk{display:inline-block;width:16px;margin-right:7px;vertical-align:middle;border-top:2.5px solid var(--asia)}.seg button:disabled{opacity:.35;cursor:default}#zoom button{min-width:40px}#zoom button:nth-child(-n+2){font-size:18px;line-height:1;font-weight:600}#bars,#hours{height:230px}#usd{height:250px}.card>#usd,.card>#chart,.card>#bars,.card>#hours{flex:1 0 auto}#gauge{height:184px}#gauge .gp{font-size:15px;font-weight:700;fill:var(--ink)}#perfS{font-size:14px;line-height:1.6;margin:0 0 14px}#perfS b{font-weight:600}.pq{margin-bottom:4px}.pq td:last-child{font-weight:600}.stat .down{color:var(--down)}.stat .up{color:var(--up)}#madeT{background:var(--in);border-radius:12px;padding:12px 14px;margin:12px 0 4px;font-size:14px;line-height:1.6}#madeT b{font-weight:600}.fr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.fr strong{display:block;font-weight:600;font-size:14px;line-height:1.35}.fr .soft{font-size:13px}.fg{display:grid;grid-template-columns:auto 1fr auto;gap:3px 8px;align-items:center;font-size:13px}.fg b{font-weight:600;text-align:right;min-width:52px}.fb{height:9px}.fb i{display:block;height:100%;min-width:2px;border-radius:0 4px 4px 0}
-.segs{display:flex;flex-wrap:wrap;gap:8px}.fk{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:7px;border:1.5px solid var(--c);background:color-mix(in srgb,var(--c) 25%,transparent)}.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--soft)}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;flex:none}
-.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0}.row+.row{border-top:1px solid var(--line)}
-.row strong{display:block;font-weight:600}.row b{font-weight:600;text-align:right;flex:none}
-.kz{border-radius:14px;padding:14px;color:#fff;margin-top:10px}.kz.London{background:linear-gradient(120deg,#b52f6a,#7b2a86)}.kz.New{background:linear-gradient(120deg,#a85a0c,#a8335c)}
-.kz .t{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:16px}.kz p{font-size:13px}.kz .pr{height:6px;border-radius:3px;background:#0005;margin-top:10px}.kz .pr i{display:block;height:100%;border-radius:3px;background:#fff}
-.bias{display:grid;grid-template-columns:1fr 1fr;gap:10px}.bias div{background:var(--in);border-radius:14px;padding:12px 14px}.bias b{display:block;font-size:17px;font-weight:600}
-.news li{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:2px 10px;align-items:start;padding:11px 0}.news li+li{border-top:1px solid var(--line)}
-.news time{font-weight:600;font-size:16px}.news strong{font-weight:600}.news .soft{grid-column:2/-1}.news .past{opacity:.62}
-.chip{flex:none;border-radius:20px;padding:3px 11px;font-size:13px;font-weight:500;background:var(--in);color:var(--soft)}
-.chip.High{background:#5a1f2b;color:#ffb3b8}.chip.Medium{background:#4d3512;color:#ffd58f}
-.chip.untouched{background:#3a2c66;color:#d5c5ff}.chip.swept{background:#17452f;color:#9ff0c4}.chip.being{background:#5a1f2b;color:#ffb3b8}
-.sub{margin:16px 0 4px;font-size:14px;font-weight:600;color:var(--soft)}
-.zone{background:var(--in);border-radius:14px;padding:14px;margin-top:10px;border-left:5px solid var(--c)}.zone b{display:block;font-size:19px;font-weight:600}.in{font-weight:600;color:var(--down)}
-.now{background:var(--ink);color:var(--bg);border-radius:10px;padding:6px 12px;font-weight:600;margin:4px 0}.now+.row{border-top:0}
-details{margin-top:12px;font-size:13px;color:var(--soft)}summary{cursor:pointer;padding:6px 0}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:right;padding:5px 8px;border-top:1px solid var(--line);font-weight:400}th:first-child,td:first-child{text-align:left}
-.sig{border-radius:14px;padding:14px;margin-bottom:10px;color:#fff}.sig.buy{background:linear-gradient(120deg,#12684a,#1c4f78)}.sig.sell{background:linear-gradient(120deg,#a02c44,#6b2a7d)}.sig p{font-size:13px;margin-top:8px}
-.sig dl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.sig dt{font-size:13px}.sig dd{font-weight:600;font-size:16px}
-.steps{margin:0 0 12px;padding:0;list-style:none}.steps li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;padding:9px 0}.steps i{width:30px;height:30px;border-radius:50%;background:var(--in);color:var(--soft);display:grid;place-items:center;font-style:normal;font-weight:600;font-size:14px}.steps .ok i{background:linear-gradient(135deg,#8a63e8,#e2528f);color:#fff}.steps strong{display:block;font-weight:600}
-.rt{font-size:14px;color:var(--ink)}.rt td{padding:9px 5px;font-weight:500;white-space:nowrap}.rt th{white-space:nowrap}.rt th{color:var(--soft);font-size:13px}
-.pairs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:14px}.pairs div{background:var(--in);border-radius:12px;padding:8px 6px;text-align:center}.pairs b{display:block;font-weight:600;font-size:13px}
-.re{padding:10px 0}.re+.re{border-top:1px solid var(--line)}.re .t{display:flex;justify-content:space-between;gap:10px;font-weight:600}.rn{flex:none;display:grid;justify-items:end;white-space:nowrap}.rn .soft{font-weight:400}@media(min-width:560px){.rn{display:flex}.rn>span+span{border-left:1px solid var(--line);margin-left:12px;padding-left:12px}}.re .b{position:relative;height:10px;border-radius:5px;background:var(--in);margin:8px 0 6px}.re .b i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#8a63e8,#e2528f,#d98524)}.re .b u{position:absolute;top:-3px;width:2px;height:16px;background:var(--ink)}
-.two{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
-#tip{position:fixed;z-index:9;pointer-events:none;background:#08080b;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px;max-width:220px}
-footer{margin-top:20px;display:grid;gap:8px}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:20px 16px;background:#38276a radial-gradient(110% 100% at 100% 0,#b23a86 0,#6238b4 40%,#38276a 100%) fixed;color:var(--ink);font:15px/1.5 Poppins,system-ui,sans-serif}
+main{width:100%;max-width:400px;background:var(--card);border-radius:18px;padding:28px 24px 24px;box-shadow:0 12px 40px #1207304d}
 [hidden]{display:none!important}
-@media(min-width:700px){.two{grid-template-columns:1fr 1fr}}
-@media(min-width:1000px){.grid{grid-template-columns:repeat(12,minmax(0,1fr))}.c3{grid-column:span 3}.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c8{grid-column:span 8}.c7{grid-column:span 7}}
-
-/* beginner guide */
-.q{position:relative;flex:none;width:28px;height:28px;padding:0;border-radius:50%;border:1px solid #6b6779;background:transparent;color:var(--ink);font:600 14px Poppins,system-ui,sans-serif;cursor:pointer}.q::after{content:"";position:absolute;inset:-9px}.q:hover{border-color:var(--prem)}.q[aria-expanded=true]{background:var(--prem);border-color:var(--prem);color:#17130a}.q:focus-visible{outline:2px solid var(--prem);outline-offset:2px}
-.qh{display:flex;justify-content:space-between;align-items:center;gap:12px}.qh>:first-child{min-width:0}
-.gx{background:var(--in);border:1px solid #6d5a2a;border-radius:12px;padding:14px;margin:10px 0 14px;font-size:14px;line-height:1.55}.gx[hidden]{display:none}.gx p,.gl p{margin:0 0 8px}.gx p:last-child,.gl p:last-child{margin:0}.gt1{color:var(--prem);font-weight:600}.gx svg,.gl svg{display:block;width:100%;max-width:340px;height:auto;margin:4px 0 10px}
-.hero .gx{background:#17171df2}
-.gl{column-gap:28px}.gl details{break-inside:avoid}.gl details{border-top:1px solid var(--line);margin:0;padding:0;font-size:14px;line-height:1.55}.gl summary{cursor:pointer;padding:13px 0;font-size:15px;font-weight:500;color:var(--ink)}.gl details>div{padding:0 0 14px}
-@media(min-width:760px){.gl{columns:2}}
-@media(min-width:1000px){#chart{max-height:460px}}@media(min-width:1000px) and (max-width:1160px){.topbar .topin{gap:14px}.topbar .menu{gap:0}.topbar .menu a{padding-left:9px;padding-right:9px}}
-.hero .qh+.gx+.track{margin-top:12px}
-/* dashboard frame */
-:root{--bg:#0e0e12;--card:#17171d;--in:#202028;--line:#2c2c37}
-html{scroll-padding-top:120px;scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.card{border:1px solid var(--line);border-radius:14px}.card h3{margin:0;font-size:16px;line-height:1.3;font-weight:600}h4{margin:16px 0 4px;font-size:14px;font-weight:600;color:var(--soft)}
-.topbar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-.topin{max-width:1280px;margin:auto;padding:10px 14px 0}.brand{display:flex;align-items:center;gap:10px}.logo{width:30px;height:30px;flex:none}.brand h1{font-size:19px;flex:1}
-.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:20px;padding:4px 12px;font-size:13px;font-weight:500;white-space:nowrap}.pill i{width:8px;height:8px;border-radius:50%;background:var(--soft)}.pill.open i{background:var(--up)}.pill.shut i{background:var(--down)}
-.menu{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-top:6px}.menu::-webkit-scrollbar{display:none}.menu a{flex:none;color:var(--soft);text-decoration:none;font-size:14px;font-weight:500;padding:9px 12px 10px;border-bottom:2px solid transparent}.menu a:hover{color:var(--ink)}.menu a[aria-current]{color:var(--ink);border-color:var(--prem)}.menu a:focus-visible{outline:2px solid var(--prem);outline-offset:-2px}
-.sh{grid-column:1/-1;font-size:20px;font-weight:600;margin-top:18px}.sh:first-child{margin-top:0}
-.glance{list-style:none;margin:16px 0 0;display:grid;gap:7px;font-size:14px}.glance li{display:grid;grid-template-columns:86px 1fr;gap:10px}.glance span{color:#cfc6e6}.glance b{font-weight:500}
-.day{position:relative;height:34px;border-radius:8px;background:var(--in);margin:4px 0 6px;overflow:hidden}.day span{position:absolute;top:0;bottom:0;display:grid;place-items:center;font-size:12px;font-weight:600;color:#fff;overflow:hidden;white-space:nowrap}.day i{position:absolute;top:0;bottom:0;width:2px;background:var(--ink)}
-.hrs{display:flex;justify-content:space-between;font-size:12px;color:var(--soft);margin-bottom:12px}
-.gt{width:100%;font-size:14px}.gt td{padding:11px 4px;font-weight:500}.gt th{font-size:13px;color:var(--soft);padding:4px}.gt tr:first-child th{border-top:0}
-.stat{display:flex;justify-content:space-between;gap:12px;padding:10px 0;font-size:14px}.stat+.stat{border-top:1px solid var(--line)}.stat span{color:var(--soft)}.stat b{font-weight:600;text-align:right}
-.meter{position:relative;height:8px;border-radius:4px;background:var(--in);margin:10px 0 6px}.meter i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:linear-gradient(90deg,#8a63e8,#e2528f,#d98524);max-width:100%}.meter u{position:absolute;top:-4px;width:4px;height:16px;margin-left:-2px;border-radius:2px;background:var(--ink)}
-.odds{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.odds div{background:var(--in);border-radius:12px;padding:12px}.odds b{display:block;font-size:22px;font-weight:600;line-height:1.3}
-.timers{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:auto}.timers div{background:var(--in);border-radius:10px;padding:8px 6px;text-align:center}.timers b{display:block;font-size:14px;font-weight:600}
-.calc{display:grid;gap:12px;grid-template-columns:1fr}.calc label{display:grid;gap:5px;font-size:13px;color:var(--soft)}.calc input{width:100%;background:var(--in);border:1px solid #6b6779;border-radius:10px;color:var(--ink);font:600 17px Poppins,system-ui,sans-serif;padding:11px 12px}.calc input:focus-visible{outline:2px solid var(--prem);outline-offset:1px}
-.res{background:linear-gradient(120deg,#3c2a72,#7a2c63);border-radius:14px;padding:16px;margin-top:14px}.res b{display:block;font-size:32px;line-height:1.2;font-weight:700}.res p{font-size:14px;color:#efe6fb}
-@media(min-width:560px){.calc{grid-template-columns:repeat(3,1fr)}}
-@media(min-width:1000px){.c4s{grid-column:span 4}.topin{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:22px;padding:8px 14px}.brand{display:contents}.brand .id{order:0}.menu{order:1;margin:0}.pill{order:2}html{scroll-padding-top:76px}}
-/* pair buttons */
-.ld{display:inline-block;font-size:12px;font-weight:600;color:var(--soft);border:1px solid var(--line);border-radius:5px;padding:0 5px;margin-right:3px}
-.prs{display:flex;gap:4px;margin-top:10px;background:var(--in);border-radius:12px;padding:4px}.prs>*{flex:1;text-align:center;color:var(--soft);text-decoration:none;font-size:14px;font-weight:600;padding:9px 14px;border-radius:9px;white-space:nowrap}.prs a:hover{color:var(--ink)}.prs a[aria-current]{background:var(--ink);color:var(--bg)}.prs a:focus-visible{outline:2px solid var(--prem);outline-offset:2px}
-@media(min-width:1000px){.prs{order:4;margin-bottom:8px;grid-column:1/-1;margin-top:0;width:max-content}.prs>*{flex:none;padding:6px 18px}}@media(min-width:1240px){.prs{order:2;grid-column:auto;padding:3px;gap:2px;width:max-content;margin:0}.topbar .topend{order:3}.prs>*{flex:none;padding:6px 11px}.topbar .topin{grid-template-columns:auto 1fr auto auto;gap:18px}.topbar .menu{gap:0}.topbar .menu a{padding-left:8px;padding-right:8px}}
-@media(max-width:999px){html{scroll-padding-top:172px}}@media(max-width:560px){.prs>*{flex:1 1 auto;padding:9px 4px}}
-/* amd profile */
-#amd{height:250px}.ag{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);margin-top:12px}.ap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.ap div{background:var(--in);border-top:4px solid var(--c);border-radius:0 0 12px 12px;padding:10px;font-size:14px;line-height:1.4}.ap b{display:block;font-weight:600}.ap em{display:block;font-style:normal;font-weight:500;margin-top:6px}
-.aw{background:var(--in);border-radius:12px;padding:14px;margin-top:10px}.aw b{display:block;font-size:16px;font-weight:600;margin-bottom:2px}
-@media(min-width:1000px){.ag{grid-template-columns:7fr 5fr;gap:24px}#amd{height:290px}}
-h2:has(.dev){display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;column-gap:12px}.dev{font-size:13px;font-weight:500;color:var(--soft)}
-/* market maker steps */
-.ms{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;padding:12px 0;border-top:1px solid var(--line);align-items:start}.ms:first-child{border-top:0}.ms>i{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:14px;font-weight:600;color:var(--soft)}.ms.y>i{background:var(--up);border-color:var(--up);color:var(--bg)}.ms.x>i{background:var(--down);border-color:var(--down);color:var(--bg)}.ms b{display:block;font-weight:600}.ms em{font-style:normal;font-size:14px;font-weight:500;color:var(--soft);white-space:nowrap}.ms.y em{color:var(--ink)}
-.mb{display:flex;gap:5px;margin:12px 0 4px}.mb i{flex:1;height:7px;border-radius:4px;background:var(--in)}.mb .y{background:var(--up)}
-.mt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}.mt span{text-align:center;font-size:13px;line-height:1.4;padding:7px 2px;border-radius:9px;background:var(--card);color:var(--soft)}.mt .on{background:var(--ink);color:var(--bg);font-weight:600}
-.mr{margin-top:14px}.mr>span{display:block;font-size:14px;font-weight:500}.mr>div{display:flex;gap:2px;height:12px;border-radius:6px;overflow:hidden;margin:6px 0 4px}.mr u{display:block}.mr p{font-size:14px}
-/* time cycle tracker */
-.tc{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px}.tc.on{border:2px solid var(--ink)}.tc>div{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px}.tc>div:first-child{margin-top:0}.tc b{font-weight:600}.tc em{font-style:normal;font-size:13px;font-weight:600;padding:3px 10px;border-radius:8px;white-space:nowrap;background:color-mix(in srgb,var(--c) 15%,transparent);color:var(--c)}
-.tc .lv{flex-wrap:wrap;gap:4px 10px}.lv span{white-space:nowrap}.ta{margin-top:12px}.ta>div{display:flex;justify-content:space-between;gap:10px;font-size:15px}.ta b{font-weight:600}
-.tc em.k{background:var(--in);color:var(--ink)}.tm{display:block;height:8px;border-radius:4px;background:var(--in);margin-top:7px;overflow:hidden}.tm u{display:block;height:8px;border-radius:4px;background:var(--soft)}.tc p.tn{margin:9px 0 0;font-size:14px;line-height:1.45;padding:7px 11px;border-radius:9px;color:var(--ink);background:color-mix(in srgb,var(--prem) 20%,transparent)}
-@media(max-width:374px){.tc{padding:12px 10px}.tc>div{gap:6px;font-size:14px}.tc em{font-size:12px;padding:3px 6px}}
-.tp{display:grid;grid-template-columns:104px minmax(0,1fr) 42px;gap:10px;align-items:center;margin-top:9px;font-size:15px}.tp i{display:block;height:10px;border-radius:5px;background:var(--in)}.tp u{display:block;height:10px;border-radius:5px;background:var(--soft)}.tp b{text-align:right;font-weight:600}
-/* session profiles */
-.pf{border-top:1px solid var(--line);margin-top:18px;padding-top:16px}.pf h4{margin:0 0 2px;font-size:15px;color:var(--ink)}
-.ps{margin:14px 0 12px;width:fit-content;max-width:100%}.pr{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:16px 0 8px;font-weight:600}.pr .soft{font-weight:400}
-.pg{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}.pg>div{background:var(--in);border:2px solid transparent;border-radius:12px;padding:6px 6px 10px;text-align:center;font-size:13px;line-height:1.4}.pg>div.hit{border-color:var(--prem)}.pg svg{width:100%;max-width:230px;height:auto;margin:0 auto 8px}.pg b{display:block;font-size:15px;font-weight:600}.pg .soft{display:block;font-size:12px}.pg .tag{display:block;margin-top:4px;font-weight:600}
-@media(min-width:760px){.pg{gap:12px}.pg>div{padding:10px 10px 14px}.pg .soft{font-size:13px}}
-.pt td,.pt th{white-space:nowrap}.pt td:first-child,.pt td:nth-child(2){white-space:normal}.pf .tw{margin-top:18px}.pt .lq{white-space:normal}.pt .lq div+div{margin-top:4px}.pt .lq div{color:var(--down);font-weight:600}.pt .lq div .soft{font-weight:400}
-@media(max-width:759px){.pt tr{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 40px 40px 40px;align-items:center;border-bottom:1px solid var(--line)}.pt tr:last-child{border:0}.pt td,.pt th{border:0}.pt th.lq{display:none}.pt td.lq{grid-column:1/-1;order:9;text-align:left;padding-top:0}.pt td.lq::before{content:"Liquidity taken";display:block;color:var(--soft);font-size:12px}}
-/* white theme */
-.th{flex:none;width:36px;height:36px;display:grid;place-items:center;padding:0;border:1px solid var(--line);border-radius:50%;background:none;color:var(--ink);cursor:pointer}.th svg{width:18px;height:18px}.th .sun,[data-theme=light] .th .moon{display:block}[data-theme=light] .th .sun,.th .moon{display:none}
-.topend{display:flex;align-items:center;gap:8px}@media(min-width:1000px){.topend{order:2}}
-[data-theme=light]{color-scheme:light;--bg:#f4f3f8;--card:#fff;--in:#f0eef6;--line:#dedae8;--ink:#1b1824;--soft:#625d72;--asia:#7a4fe0;--lon:#cf3a7c;--ny:#b8680f;--oth:#77728a;--prem:#c48a08;--disc:#1b76b8;--up:#0a7547;--down:#c4263a}
-[data-theme=light] .card:not(.hero){box-shadow:0 1px 3px #2a1f4a14}
-[data-theme=light] #old{color:#fff}[data-theme=light] #tip{background:#fff;box-shadow:0 4px 16px #2a1f4a26}
-[data-theme=light] .hero{--ink:#fff;--soft:#e2dbf2;--in:#2b2145;--line:#5a4a86;--prem:#f2c14b;--disc:#4db4f0;--up:#5fe3a4;--down:#ff9aa1;color:#fff;border-color:transparent;background:radial-gradient(110% 130% at 100% 0,#b23a86 0,#6238b4 40%,#38276a 100%)}
-[data-theme=light] .res{color:#fff}
-[data-theme=light] .chip.High,[data-theme=light] .chip.being{background:#fde3e6;color:#9c1a2c}[data-theme=light] .chip.Medium{background:#fcecc9;color:#6f4a00}[data-theme=light] .chip.untouched{background:#e8e0ff;color:#4a2ba0}[data-theme=light] .chip.swept{background:#d8f3e5;color:#0a5c38}
-[data-theme=light] .gx{border-color:#d9bd7a}[data-theme=light] .card:not(.hero) .gt1{color:#8a5c00}[data-theme=light] .news .past{opacity:.8}
+.id{display:flex;align-items:center;gap:12px;margin-bottom:20px}.id svg{width:40px;height:40px;flex:none}
+h1{margin:0;font-size:22px;line-height:1.2;font-weight:700}p{margin:0}.soft{color:var(--soft);font-size:13px}
+label{display:block;font-weight:500;font-size:14px;margin-bottom:6px}
+.f{margin-bottom:16px;position:relative}
+.f input{width:100%;height:48px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--in);color:var(--ink);font:500 16px Poppins,system-ui,sans-serif}
+#pw{padding-right:72px}#sh{position:absolute;right:4px;bottom:4px;height:40px;min-width:60px;border:0;border-radius:9px;background:none;color:var(--ink);font:500 13px Poppins,system-ui,sans-serif;cursor:pointer}
+.k{display:flex;align-items:center;gap:10px;min-height:44px;margin-bottom:12px;cursor:pointer}.k input{width:20px;height:20px;margin:0;accent-color:#6238b4;flex:none}
+#go{width:100%;height:50px;border:0;border-radius:12px;background:var(--btn);color:#1b1407;font:600 16px Poppins,system-ui,sans-serif;cursor:pointer}#go:disabled{opacity:.65;cursor:default}
+#er{color:var(--down);font-weight:500;font-size:14px;margin-bottom:12px}
+input:focus-visible,button:focus-visible{outline:3px solid #8a63e8;outline-offset:2px}
+.nt{margin-top:16px;text-align:center}
+@media(max-width:359px){h1{font-size:19px}}
 </style><script>{let t;try{t=localStorage.theme}catch(e){}if(t!=="dark")document.documentElement.dataset.theme="light"}</script></head><body>
-<header class="topbar"><div class="topin"><div class="brand"><div class="id" style="display:flex;align-items:center;gap:10px;flex:1"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe9a6"/><stop offset="1" stop-color="#c98f1f"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg)"/><path d="M8 21l5-7 4 4 7-9" fill="none" stroke="#17130a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>Daily Gold</h1></div><div class="topend"><span class="pill" id="mk"><i></i><span></span></span><button class="th" id="th" type="button" aria-label="Switch between dark and white background"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.500 4a7 7 0 0 0 10.500 10.500z"/></svg></button></div></div><nav class="prs" id="prs" aria-label="Pairs"></nav><nav class="menu" aria-label="Sections"><a href="#overview">Overview</a><a href="#chart-s">Chart</a><a href="#news-s">News</a><a href="#levels-s">Levels</a><a href="#drivers">Drivers</a><a href="#stats-s">Statistics</a><a href="#tools">Tools</a><a href="#guide">Guide</a></nav></div></header>
-<div class="wrap">
-<p id="old" hidden></p>
-<main class="grid">
-<h2 class="sh" id="overview">Overview<span class="dev">Developed by: Mohamed Sidhaam</span></h2>
-<section class="card hero c5"><div style="display:flex;justify-content:space-between;gap:10px"><p class="soft" id="full">Gold, XAUUSD</p><p class="soft" id="when"></p></div><p class="big" id="price"></p><p class="chg" id="chg"></p><ul class="glance" id="glance"></ul><p id="where" class="soft" style="margin-top:16px"></p><div class="track"><i id="mark"></i></div><div class="ends"><span>Discount</span><span>Premium</span></div></section>
-<section class="card c3"><h3>Daily range used</h3><svg id="gauge" role="img"></svg><p style="text-align:center" id="gaugeT"></p><div id="weekC" style="margin-top:auto;padding-top:14px"></div></section>
-<section class="card c4"><h3 style="margin-bottom:10px">Sessions and killzones</h3><div class="day" id="dayB" role="img" aria-label="Asian, London and New York sessions across the day"></div><div class="hrs"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div><p id="kzNow"></p><div id="kz" style="margin-bottom:16px"></div><h4 style="margin-top:auto;margin-bottom:8px">Candle closes in</h4><div class="timers" id="tm" style="margin-top:0"></div></section>
-
-<h2 class="sh" id="chart-s">Chart and trend</h2>
-<section class="card c8"><div class="hd"><div><h3 id="chartH">1H chart</h3><div class="key" style="margin-top:6px"><span><i class="dot" style="background:var(--prem)"></i>Premium zone</span><span><i class="dot" style="background:var(--disc)"></i>Discount zone</span><span><i class="fk" style="--c:var(--up)"></i>Bullish FVG</span><span><i class="fk" style="--c:var(--down)"></i>Bearish FVG</span><span><i class="lk"></i>Liquidity</span></div></div><div class="segs"><div class="seg" id="tf"><button>1H</button><button>5M</button></div><div class="seg" id="span"><button></button><button></button><button></button></div><div class="seg" id="zoom"><button type="button" aria-label="Zoom out">−</button><button type="button" aria-label="Zoom in">+</button><button type="button">Reset</button></div><div class="seg" id="lqB"><button type="button" aria-pressed="true">Liquidity</button></div></div></div><svg id="chart" role="img" aria-label="Gold candles with premium and discount order blocks, fair value gaps and liquidity levels"></svg><p class="soft" id="fvgT" style="margin-top:10px"></p><p class="soft" id="lqT"></p></section>
-<section class="card c4"><h3 style="margin-bottom:10px">Trend by timeframe</h3><table class="gt" id="bias"></table><p class="soft" id="biasT" style="margin-top:12px"></p></section>
-<section class="card" style="grid-column:1/-1" id="amdC"><h3>AMD profile</h3><p class="soft" id="amdS"></p><div class="ag"><svg id="amd" role="img" aria-label="Gold price line today across the Asian, London and New York sessions, with the Asian high and low"></svg><div><div class="ap" id="amdP"></div><div class="aw" id="amdT"></div><p class="soft" id="amdF" style="margin-top:10px"></p></div></div>
-<div class="pf" id="pf"><h4>Session profiles</h4><p class="soft">Each session is split into three 90 minute parts. The profile is the part where price makes its turning point. The part names below are the textbook idea, and real days often differ.</p><div class="seg ps" id="pfS"></div><div class="key" id="pfK"></div><div id="pfG"></div><div class="tw"><table class="gt pt" id="pfT"></table></div><p class="soft" id="pfF" style="margin-top:10px"></p></div></section>
-
-<section class="card" style="grid-column:1/-1" id="mmC"><h3>Market Maker steps</h3><p class="soft" id="mmS"></p><div class="ag"><div><div class="mb" id="mmB" role="img"></div><div id="mmL"></div></div><div><div class="aw" id="mmT" style="margin-top:0"></div><div id="mmP"></div></div></div><p class="soft" id="mmF" style="margin-top:12px"></p></section>
-
-<section class="card" style="grid-column:1/-1" id="tcC"><h3>Time cycle tracker</h3><p class="soft" id="tcS"></p><div class="ag"><div id="tcL"></div><div id="tcP"></div></div></section>
-
-<h2 class="sh" id="news-s">News</h2>
-<section class="card c6"><h3 style="margin-bottom:8px" id="nwH">US news today</h3><p id="count"></p><ul class="news" id="today"></ul><h4 id="nextH">Coming up</h4><ul class="news" id="next"></ul></section>
-<section class="card c6" id="reC"><h3 id="reH">How gold reacts to news</h3><p class="soft" id="reS" style="margin-bottom:8px"></p><div id="reL"></div><p class="soft" id="reF" style="margin-top:12px"></p></section>
-
-<h2 class="sh" id="levels-s">Levels</h2>
-<section class="card c8"><h3 style="margin-bottom:12px">1H order block zones</h3><div class="two"><div style="--c:var(--prem)"><h4 style="margin-top:0">Premium, above the midpoint</h4><div id="premium"></div></div><div style="--c:var(--disc)"><h4 style="margin-top:0">Discount, below the midpoint</h4><div id="discount"></div></div></div></section>
-<section class="card c4" id="oddC"><h3>Yesterday's high and low</h3><p class="soft" id="oddS"></p><div class="odds" id="oddL"></div><p class="soft" id="oddF"></p></section>
-<section class="card c8"><h3 style="margin-bottom:12px">Liquidity levels</h3><div class="two"><div><h4 style="margin-top:0">Above price</h4><div id="liqA"></div></div><div><h4 style="margin-top:0">Below price</h4><div id="liqB"></div></div></div><p class="soft" style="margin-top:12px">Swept means price went past the level and a 15m candle closed back within 3 candles. Broken means it did not. Equal highs and lows appear only while untouched.</p></section>
-<section class="card c4"><h3 style="margin-bottom:8px">Key prices</h3><div id="levels"></div></section>
-
-<h2 class="sh" id="drivers">What is driving <span id="drH">gold</span></h2>
-<section class="card c7" id="usdC"><div class="hd"><div><h3>Dollar strength</h3><p class="soft">US dollar today, against five major currencies</p></div><b id="usdN" style="font-size:22px;font-weight:600"></b></div><p id="usdT"></p><svg id="usd" role="img" aria-label="Dollar strength and gold over the last 5 trading days" style="margin-top:10px"></svg><div class="pairs" id="usdP"></div><p class="soft" id="usdF" style="margin-top:12px"></p></section>
-<section class="card c5" id="perfC"><h3 style="margin-bottom:8px">Bigger picture</h3><p id="perfS"></p><div id="perf"></div></section>
-
-<h2 class="sh" id="stats-s">Statistics</h2>
-<section class="card c7" id="sesC"><div class="hd"><div><h3>Session ranges</h3><p class="soft">Pips from high to low, last 7 trading days</p></div><div class="key" id="sesK"></div></div><svg id="bars" role="img" aria-label="Range of the Asian, London and New York sessions for the last 7 trading days"></svg><details><summary>Show the numbers in pips</summary><div class="tw" id="barsT"></div></details></section>
-<section class="card c5" id="madeC"><h3>When is the day's high and low made?</h3><p class="soft" id="madeS"></p><p id="madeT"></p><div id="madeK"></div><p class="soft" style="margin-top:10px">Some parts of the day are longer than others, so they have more chances. This shows what happened, not what comes next.</p></section>
-<section class="card" style="grid-column:1/-1" id="hourC"><h3>Busiest hours</h3><p class="soft" id="hourS"></p><svg id="hours" role="img" aria-label="Average 1H candle size by hour of the day"></svg><details><summary>Show the numbers</summary><div class="tw" id="hoursT"></div></details></section>
-
-<h2 class="sh" id="tools">Tools</h2>
-<section class="card" style="grid-column:1/-1" id="calcC"><h3>Lot size calculator</h3><p class="soft" style="margin-bottom:14px">For <span id="caH">gold</span>. Nothing you type is saved or sent anywhere.</p><form class="calc" id="calc" onsubmit="return false"><label>Account size (USD)<input id="cA" type="number" inputmode="decimal" min="0" step="any" value="1000"></label><label>Risk per trade (%)<input id="cR" type="number" inputmode="decimal" min="0" max="100" step="any" value="1"></label><label><span id="stH">Stop distance ($ in gold price)</span><input id="cS" type="number" inputmode="decimal" min="0" step="any" value="10"></label></form><div class="res" aria-live="polite"><b id="cL"></b><p id="cT"></p></div><p class="soft" style="margin-top:12px" id="cN"></p></section>
-
-<h2 class="sh" id="guide">Beginner guide</h2>
-<section class="card" style="grid-column:1/-1"><p class="soft" style="margin-bottom:12px">Tap a word to see what it means. You can also tap the ? on any card above.</p><div class="gl" id="gl"></div></section>
+<main id="m" hidden>
+<div class="id"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe9a6"/><stop offset="1" stop-color="#c98f1f"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg)"/><path d="M8 21l5-7 4 4 7-9" fill="none" stroke="#17130a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h1>The Sessions Mafia</h1><p class="soft">Log in to open the page</p></div></div>
+<form id="fm">
+<div class="f"><label for="id">Login ID</label><input id="id" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required></div>
+<div class="f"><label for="pw">Password</label><input id="pw" name="password" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required><button type="button" id="sh" aria-label="Show password">Show</button></div>
+<label class="k"><input type="checkbox" id="kp" checked>Keep me logged in on this device</label>
+<p id="er" role="alert" hidden></p>
+<button id="go">Log in</button>
+</form>
+<p class="soft nt">No login? Ask the person who sent you this link.</p>
 </main>
-<footer class="soft"><p>All times are Maldives time. Premium is above the midpoint of the current 1H range and discount is below it. An order block is the last opposite candle before a move that broke structure. It is removed once a 1H candle closes through it. An FVG is removed once price has traded all the way through it.</p><p>Everything is worked out by a script from MT5 candles, so it can differ from your TradingView indicators. News is from the Forex Factory weekly calendar. These are areas to watch, not trade signals or financial advice.</p></footer>
-</div><div id="tip" hidden></div>
-<script src="data.js"></script>
-<script>(async()=>{
-// always ask for the newest data file; fall back to the copy already loaded
-let D=window.GOLD;
-try{const t=await(await fetch('data.js',{cache:'no-cache'})).text(),j=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));if(!D||j.updated>=D.updated)D=j}catch{}
-D.bias??=[];D.liq=[...D.liq||[],...D.liqS||[]].sort((a,b)=>b.price-a.price);const S=D.stats;
-// what differs between the pairs: pips in a price of 1, decimals, axis decimals, round number step, market open hour in New York
-const P0={XAUUSD:{name:'Gold',a:'gold',full:'Gold, XAUUSD',k:10,d:2,ax:1,step:50,open:18,pipT:'1 pip is $0.10.'},
-GBPUSD:{name:'GBPUSD',a:'GBPUSD',full:'British pound, GBPUSD',k:10000,d:5,ax:4,step:.005,open:17,unit:'pounds',lands:'UK and US',cur:'the pound',pipT:'1 pip is 0.0001.'},
-EURUSD:{name:'EURUSD',a:'EURUSD',full:'Euro, EURUSD',k:10000,d:5,ax:4,step:.005,open:17,unit:'euros',lands:'Eurozone and US',cur:'the euro',pipT:'1 pip is 0.0001.'},
-US100:{name:'US100',a:'US100',full:'US Tech 100 (Nasdaq 100), US100',k:1,d:1,ax:0,step:100,open:20,end:16.25,w:' points',pipT:'1 point is a price move of 1.0.'},
-BTC:{name:'Bitcoin',a:'Bitcoin',full:'Bitcoin, BTCUSD',k:1,d:0,ax:0,step:1000,open:17,w:'',pre:'$',pipT:'Moves are in dollars.'}}[D.sym||'XAUUSD'],FX=P0.d>2,IX=P0.a==='US100',BT=D.sym==='BTC',NG=FX||IX||BT,PW=P0.w??' pips';   // FX = currency pair, IX = index, BT = Bitcoin (7 days a week, moves in dollars), NG = not gold
-const $=i=>document.getElementById(i),TZ='Indian/Maldives';
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const f=(t,o)=>new Intl.DateTimeFormat('en-GB',{timeZone:TZ,...o}).format(new Date(t*1000));
-const pip=v=>{const x=v*P0.k;return(P0.pre||'')+(NG&&x<9.95?x.toFixed(1):Math.round(x).toLocaleString('en-US'))+PW};
-const hm=t=>f(t,{hour:'2-digit',minute:'2-digit'}),day=t=>f(t,{weekday:'short',day:'numeric',month:'short'});
-const n=(x,d=P0.d)=>x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}),ax=x=>x.toFixed(P0.ax),far=x=>NG?pip(x):n(x);
-{const B=location.pathname.replace(/[^/]*$/,'').replace(/(gbpusd|eurusd|us100|btc)\/$/,'');$('prs').innerHTML=[['XAUUSD','Gold',''],['GBPUSD','GBPUSD','gbpusd/'],['EURUSD','EURUSD','eurusd/'],['US100','US100','us100/'],['BTC','BTC','btc/']].map(([s,t,h])=>`<a href="${B+h}"${s===(D.sym||'XAUUSD')?' aria-current="page"':''}>${t}</a>`).join('')}
-if(NG){const a=P0.a;$('full').textContent=P0.full;$('nwH').textContent=(P0.lands||'US')+' news today';$('reH').textContent=`How ${a} reacts to news`;$('drH').textContent=$('caH').textContent=a;$('stH').textContent=`Stop distance (${BT?'$ in Bitcoin price':PW.trim()})`;$('cS').value=BT?500:IX?50:20;
-for(const[i,o]of[['chart','Gold'],['amd','Gold'],['usd','gold']])$(i).setAttribute('aria-label',$(i).getAttribute('aria-label').replace(o,a))}
-if(BT){document.querySelector('#sesC p').textContent='Dollars from high to low, last 7 days';document.querySelector('#sesC summary').textContent='Show the numbers in dollars';$('bars').setAttribute('aria-label',$('bars').getAttribute('aria-label').replace('trading ',''))}
-if(IX)for(const e of document.querySelectorAll('#sesC p,#sesC summary'))e.textContent=e.textContent.replace('Pips','Points').replace('pips','points');
-const inside=z=>D.price<=z.top&&D.price>=z.bot;
-const half=D.price>D.mid?'premium':'discount';
-$('price').textContent=n(D.price);$('where').textContent=`In the ${half} half of the 1H range`;$('mark').style.left=Math.max(1,Math.min(99,(D.price-D.rangeLow)/(D.rangeHigh-D.rangeLow)*100))+'%';
-$('when').textContent=`${day(D.priceAt)}, ${hm(D.priceAt)}`;
-const sg=x=>(x<0?'-':'+')+n(Math.abs(x),2);
-if(S){const c=D.price-S.prevClose;$('chg').className='chg '+(c<0?'down':'up');$('chg').textContent=`${c<0?'▼':'▲'} ${NG?(c<0?'-':'+')+pip(Math.abs(c)):sg(c)} (${sg(c/S.prevClose*100)}%) today`}else $('chg').hidden=true;
-const G=D.mkt,kv=(a,b,c='')=>`<div class="stat"><span>${a}</span><b class="${c}">${b}</b></div>`,pc=x=>(x<0?'-':'+')+Math.abs(x).toFixed(2)+'%',cl=x=>x<0?'down':'up';
-{const e=10**-P0.d,q=P0.step,up=Math.ceil((D.price+e)/q)*q,dn=Math.floor(D.price/q+1e-7)*q;
-$('levels').innerHTML=[['Today',D.dayHigh,D.dayLow],['Yesterday',D.pdh,D.pdl],...(S?[['This week',S.weekHigh,S.weekLow]]:[]),['1H range',D.rangeHigh,D.rangeLow],...(G?[['12 months',G.yearHigh,G.yearLow]]:[]),['Round numbers',up,dn]].reduce((h,[a,x,y])=>h+`<tr><td>${a}</td><td>${n(x)}</td><td>${n(y)}</td></tr>`,'<table class="gt"><tr><th></th><th>High</th><th>Low</th></tr>')+'</table>'+kv('1H range midpoint',n(D.mid))}
-if(G){
-  const o=G.odds,hi=D.dayHigh>D.pdh,lo=D.dayLow<D.pdl,w=G.week/G.weekAvg*100,pos=Math.max(0,Math.min(100,(D.price-G.yearLow)/(G.yearHigh-G.yearLow)*100)),v=G.silver;
-  $('oddS').textContent=hi&&lo?'Today: both have been taken.':hi?'Today: the high has been taken, the low has not.':lo?'Today: the low has been taken, the high has not.':'Today: neither has been taken yet.';
-  $('oddL').innerHTML=[['High taken',o.high],['Low taken',o.low],['Both taken',o.both],['Neither',o.none]].map(([a,b])=>`<div><span class="soft">${a}</span><b>${b}%</b></div>`).join('');
-  $('oddF').textContent=`How often each one happened over the last ${o.days} days, by the end of the day.`;
-  $('weekC').innerHTML=`<div class="stat" style="padding:0"><span>This week so far</span><b>${pip(G.week)}</b></div><div class="meter"><i style="width:${Math.min(100,w)}%"></i></div><p class="soft">${Math.round(w)}% of a usual full week (${pip(G.weekAvg)})</p>`;
-  // plain words first, then the old prices next to the change
-  const n0=x=>FX?x.toFixed(4):Math.round(x).toLocaleString('en-US'),WH={Week:'1 week ago',Month:'1 month ago','3 months':'3 months ago','This year':'Start of this year','12 months':'12 months ago'},mv=x=>Math.abs(x)<.005?'No change':`${Math.abs(x).toFixed(2)}% ${x<0?'lower':'higher'}`,yr=G.perf.find(x=>x.name==='12 months'),be=D.price<G.avg200;
-  $('perfS').innerHTML=`${P0.name} is <b>${pos<15?'near its lowest price':pos>85?'near its highest price':pos<50?'in the lower half of its range':'in the upper half of its range'}</b> of the last 12 months.${yr?` It is <b>${mv(yr.chg)}</b> than a year ago.`.replace('No change</b> than','about the same</b> as'):''}`;
-  $('perf').innerHTML=`<div class="meter" style="flex:none"><i style="width:100%;opacity:.55"></i><u style="left:${pos}%"></u></div><div class="ends" style="margin:0 0 10px"><span class="soft">Lowest ${n0(G.yearLow)}</span><span class="soft">Now <b style="color:var(--ink);font-weight:600">${n0(D.price)}</b></span><span class="soft">Highest ${n0(G.yearHigh)}</span></div>`
-    +`<table class="gt pq"><tr><th>Compared with</th><th>Price then</th><th>Now</th></tr>`+G.perf.map(x=>`<tr><td>${WH[x.name]||x.name}</td><td>${n0(x.was??D.price/(1+x.chg/100))}</td><td class="${cl(x.chg)}">${mv(x.chg)}</td></tr>`).join('')
-    +`<tr><td>200 day average</td><td>${n0(G.avg200)}</td><td class="${be?'down':'up'}">Price is ${be?'below':'above'}</td></tr></table>`
-    +(v?kv('Silver',`${n(v.price)}, <span class="${cl(v.chg)}">${Math.abs(v.chg)<.005?'no change':(v.chg<0?'down ':'up ')+Math.abs(v.chg).toFixed(2)+'%'} today</span>`)+kv('1 ounce of gold buys',`${v.ratio.toFixed(1)} ounces of silver`):'');
-}else for(const i of['oddC','perfC'])$(i).hidden=true;
-// lot size: one lot is contract ounces, so a $1 move is worth that many dollars
-{const oz=NG?(G?.contract||(FX?1e5:1))/P0.k:G?.contract||100,st=G?.lotStep||.01,mn=G?.minLot||.01,q=i=>parseFloat($(i).value),us=x=>'$'+x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
-const go=()=>{const a=q('cA'),r=q('cR'),d=q('cS');if(!(a>0&&r>0&&r<=100&&d>0)){$('cL').textContent='Fill in all three boxes';$('cT').textContent='Use numbers above zero, and a risk of 100% or less.';return}
-  const want=a*r/100,lot=Math.floor(want/(d*oz)/st+1e-9)*st;
-  if(lot<mn-1e-9){$('cL').textContent='Too small to trade';$('cT').textContent=`Your risk is ${us(want)}, but the smallest trade (${mn} lots) would lose ${us(mn*d*oz)} at this stop.`;return}
-  $('cL').textContent=lot.toFixed(2)+' lots';$('cT').textContent=`You would lose about ${us(lot*d*oz)} if the stop is hit (${(lot*d*oz/a*100).toFixed(2)}% of the account).`};
-$('calc').oninput=go;go();$('cN').textContent=`One lot is ${IX?`worth $${oz} per point here. Brokers differ a lot on this one,`:BT?`${oz} Bitcoin here, so a $1 move is worth $${oz} per lot. Brokers can differ,`:FX?(oz*P0.k).toLocaleString('en-US')+' '+P0.unit+` here, so 1 pip is worth $${oz} per lot. Brokers can differ,`:oz+' ounces here,'} so check your own broker. The result is rounded down, and does not include spread or slippage.`}
-for(const s of['premium','discount']){
-  const q=D.zones.filter(z=>z.side===s);
-  $(s).innerHTML=q.map(z=>`<div class="zone"><b>${n(z.bot)} to ${n(z.top)}</b>${inside(z)?'<div class="in">Price was inside at the last update</div>':`<div>${far(s==='premium'?z.bot-D.price:D.price-z.top)} away from price</div>`}<div class="soft">Formed ${day(z.formed)}, ${hm(z.formed)}. ${z.tapped?'Already tapped':'Not tapped yet'}. Fails on a 1H close ${s==='premium'?'above '+n(z.top):'below '+n(z.bot)}.</div></div>`).join('')||'<p>No valid order block here right now.</p>';
-}
-$('bias').innerHTML='<tr><th>Timeframe</th><th>Trend</th><th>RSI 14</th></tr>'+D.bias.map(b=>`<tr><td>${esc(b.tf)}<br><span class="soft">${b.since?'since '+f(b.since,{day:'numeric',month:'short'})+', '+hm(b.since):''}</span></td><td class="${b.dir>0?'up':b.dir<0?'down':''}">${b.dir>0?'▲ Bullish':b.dir<0?'▼ Bearish':'Unclear'}</td><td>${b.rsi==null?'':b.rsi.toFixed(0)}</td></tr>`).join('');
-{const u=D.bias.filter(b=>b.dir>0).length,d=D.bias.filter(b=>b.dir<0).length,N=D.bias.length;$('biasT').textContent=(u===N||d===N?`All ${N} timeframes are ${u?'bullish':'bearish'}.`:`${d} of ${N} bearish, ${u} of ${N} bullish.`)+' Times show the candle that last closed through a swing. RSI above 70 is stretched up, below 30 stretched down.'}
-{const li=l=>`<div class="row"><div><strong>${n(l.price)}</strong><span class="soft">${esc(l.name)}, ${far(Math.abs(l.price-D.price))} away</span></div><span class="chip ${esc(l.status.split(' ')[0])}">${esc(l.status[0].toUpperCase()+l.status.slice(1))}</span></div>`,no='<p class="soft">None right now.</p>';
-$('liqA').innerHTML=D.liq.filter(l=>l.price>D.price).reverse().map(li).join('')||no;$('liqB').innerHTML=D.liq.filter(l=>l.price<=D.price).map(li).join('')||no}
-const U=D.usd,X=D.react;
-if(U){
-  const w=x=>x>.04?'up':x<-.04?'down':'flat',a=w(U.today),b=w(U.gold),p=x=>`${x<0?'-':'+'}${Math.abs(x).toFixed(2)}%`;
-  $('usdN').textContent=`${a==='up'?'▲ ':a==='down'?'▼ ':''}${p(U.today)}`;
-  // at weekends and on currency holidays these numbers are from an earlier day
-  const ud=U.last&&'on '+f(U.last,{weekday:'long'});if(ud)document.querySelector('#usdC .hd p').textContent=`US dollar ${ud}, against five major currencies`;
-  $('usdT').textContent=ud?`The dollar was ${a} and ${P0.a} was ${b} ${ud}.`:IX||BT||a==='flat'||b==='flat'?`The dollar is ${a} and ${P0.a} is ${b} today.`:a===b?`The dollar and ${P0.a} are both ${a} today, which is less usual.`:`The dollar is ${a} and ${P0.a} is ${b} today, the usual pattern.`;
-  $('usdP').innerHTML=U.pairs.map(x=>`<div><span class="soft">${esc(x.name)}</span><b>${p(x.chg)}</b></div>`).join('');
-  $('usdF').textContent=`${BT?'Changes are since the close of the weekday before, because the dollar market is closed at weekends':'Changes are since yesterday\'s close'}. Over the last ${U.days} ${BT?'weekdays':'days'}, ${P0.a} moved the opposite way to the dollar on ${U.opposite}% of ${BT?'them':'days'}.${FX?` That is expected, because the dollar is half of ${P0.a} and ${P0.cur} is ${P0.a==='EURUSD'?'about two thirds':'part'} of this measure.`:''} Weighted like the dollar index (DXY), but not the official index.`;
-}else $('usdC').hidden=true;
-if(X){
-  const rn=x=>x==='Fed rate decision'?'FOMC (Fed rate decision)':FX&&!/^(UK|Bank of|Euro|German|ECB)/.test(x)?'US '+x.replace(/^[JR](?=obs|etail)/,c=>c.toLowerCase()):x;
-  const mx=Math.max(...X.items.map(x=>x.m15));
-  $('reS').textContent=`Average high to low move in the ${X.items.some(x=>x.m1)?'first minute and the ':''}first 15 minutes. The bar shows the 15 minutes. An ordinary 15 minutes averages ${pip(X.usual)}, the thin line.${X.usual1?` An ordinary minute averages ${pip(X.usual1)}.`:''}`;
-  $('reL').innerHTML=X.items.map(x=>`<div class="re"><div class="t"><span>${esc(rn(x.name))}</span><span class="rn">${x.m1?`<span>${pip(x.m1)} <span class="soft">in 1 min</span></span>`:''}<span>${pip(x.m15)} <span class="soft">in 15 min</span></span></span></div><div class="b"><i style="width:${x.m15/mx*100}%"></i><u style="left:${X.usual/mx*100}%"></u></div><p class="soft">First hour ${pip(x.h1)}. Biggest 15 minutes ${pip(x.max)}, ${f(x.maxAt,{day:'numeric',month:'short'})}</p>${x.next&&x.next>Date.now()/1000?`<span class="chip High" style="display:inline-block;margin-top:6px">Next: ${day(x.next)}, ${hm(x.next)}</span>`:''}</div>`).join('');
-  $('reF').textContent=`Average of the last ${Math.min(...X.items.map(x=>x.n))} to ${Math.max(...X.items.map(x=>x.n))} releases. ${P0.pipT} It shows size, not direction, and the next move can be much bigger.`;
-}else $('reC').hidden=true;
-// killzones are set in New York time, so daylight saving is handled
-let resting=false,calm=false;
-const f2=t=>new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Athens',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(new Date(t*1000)).split(':').map(Number);
-const ny=(t,o)=>new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hourCycle:'h23',...o}).format(new Date(t*1000));
-const nyAt=(y,m,d,h)=>{const g=Date.UTC(y,m,d,h+5)/1000;return +ny(g,{hour:'2-digit'})===h?g:g-3600};
-function kz(now){
-  const[mo,da,yr]=ny(now,{year:'numeric',month:'numeric',day:'numeric'}).split('/').map(Number),out=[];
-  for(let k=0;k<8;k++){const u=new Date(Date.UTC(yr,mo-1,da+k)),w=u.getUTCDay(),md=(u.getUTCMonth()+1)+'-'+u.getUTCDate();
-    if(w===0||w===6||md==='12-25'||md==='1-1')continue;
-    for(const[name,h]of[['London',2],['New York',7]]){const a=nyAt(u.getUTCFullYear(),u.getUTCMonth(),u.getUTCDate(),h);if(a+10800>now)out.push({name,a,b:a+10800})}}
-  return out.sort((x,y)=>x.a-y.a);
-}
-const left=s=>{const m=Math.max(1,Math.ceil(s/60));return(m>=60?Math.floor(m/60)+'h ':'')+m%60+'m'};
-const LN={USD:'US',GBP:'UK',EUR:'EU'};
-const item=(e,d,now)=>`<li class="${!d&&e.impact!=='Holiday'&&e.t<now?'past':''}"><time>${e.impact==='Holiday'?'Off':hm(e.t)}</time><strong>${FX?`<span class="ld">${LN[e.land]||''}</span> `:''}${esc(e.name)}</strong><span class="chip ${esc(e.impact)}">${esc(e.impact)}</span><span class="soft">${[d?day(e.t):'',e.impact==='Holiday'&&e.land!=='EUR'?(LN[e.land]||'US')+' holiday':'',e.forecast?'Forecast '+esc(e.forecast):'',e.previous?'Previous '+esc(e.previous):'',!d&&e.impact!=='Holiday'&&e.t<now?'Released':''].filter(Boolean).join('. ')}</span></li>`;
-// broker candles run on Athens time (European clock changes); gold trades Sunday 18:00 to Friday 17:00 New York with a daily break at 17:00. Currencies open at 17:00 and have no break. US100 trades 20:00 to 16:15
-function clock(now,nx,K){
-  const g=ny(now,{year:'numeric',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'}).match(/\d+/g).map(Number),t=Date.UTC(g[2],g[0]-1,g[1],g[3],g[4],g[5])/1000,w=new Date(t*1000).getUTCDay(),h=g[3],md=g[0]+'-'+g[1];
-  const q=h+g[4]/60,quiet=D.updated-D.priceAt>1200,late=now-D.priceAt>1200;   // quiet = the page updated but there were no new prices
-  // the broker closes early on 24 and 31 December and opens again at 03:00 New York on 26 December and 2 January
-  const shut=!BT&&(w===6||w===0&&h<P0.open||w===5&&q>=(P0.end||17)||late&&(['12-25','1-1'].includes(md)||['12-26','1-2'].includes(md)&&h<3||['12-24','12-31'].includes(md)&&q>=12.5&&quiet)),off=!BT&&now-D.updated<1200&&quiet&&(q<P0.open||q>P0.open+.4),brk=!BT&&q>=(P0.end||17)&&q<P0.open,rest=!shut&&(brk||off),m=$('mk');resting=rest&&now-D.updated<7200||!BT&&!shut&&q>=P0.open&&q<P0.open+.4;   // off = no new prices, so a holiday or an early close
-  m.className='pill '+(shut||rest?'shut':'open');m.lastChild.textContent=shut||off&&!brk?'Market closed':rest?'Daily break':BT?'Open 24/7':'Market open';
-  const z=ny(D.priceAt,{weekday:'short',hour:'2-digit',minute:'2-digit'}),[zh,zm]=z.match(/\d+/g).map(Number);
-  calm=(shut||off&&!brk)&&(quiet||z.startsWith('Fri')&&zh+zm/60>=(P0.end||17)-.5);   // closed, and the last price really is the last one. If updates stopped earlier the red bar shows
-  const e=f2(now),sv=Date.UTC(2000,0,1,e[0],e[1],e[2])/1000;   // the broker's clock
-  $('tm').innerHTML=[['15m',900],['1H',3600],['4H',14400],['Daily',86400]].map(([k,p])=>`<div><span class="soft">${k}</span><b>${shut||rest?'Closed':left(p-sv%p)}</b></div>`).join('');
-  const mv=x=>{const[a,b]=hm(x).split(':');return(+a*60+ +b)/14.4},day0=[g[2],g[0]-1,g[1]];
-  $('dayB').innerHTML=[['Asian','--asia',20,23,3600],['London','--lon',2,5,0],['New York','--ny',7,10,0]].map(([k,c,a,b,e])=>{const x=mv(nyAt(...day0,a)),y=mv(nyAt(...day0,b)+e);return`<span style="left:${x}%;width:${y-x}%;background:var(${c})">${{Asian:'Asian',London:'LON','New York':'NY'}[k]}</span>`}).join('')+`<i style="left:${mv(now)}%"></i>`;
-  const B=D.bias.filter(b=>['4H','1H'].includes(b.tf)),R=[];
-  if(B.length===2)R.push(['Trend',B[0].dir===B[1].dir&&B[0].dir?`4H and 1H both ${B[0].dir>0?'bullish':'bearish'}`:'4H and 1H disagree']);
-  if(S)R.push(['Range',`${Math.round((D.dayHigh-D.dayLow)/S.adr*100)}% of a usual day used`]);
-  if(D.usd)R.push(['Dollar',`${Math.abs(D.usd.today)<=.04?'Flat':D.usd.today>0?'Up':'Down'} ${D.usd.last?'on '+f(D.usd.last,{weekday:'short'}):'today'} (${pc(D.usd.today)})`]);
-  if(nx){const T={'Core PCE':'PCE inflation','CPI':'CPI inflation','Non-Farm':'Jobs report (NFP)','Federal Funds':'Fed rate decision','Retail Sales':'Retail sales'},k=(nx.land||'USD')==='USD'&&Object.keys(T).find(k=>nx.name.includes(k)),r=k&&D.react?.items.find(x=>x.name===T[k]);R.push(['Next news',`${FX?LN[nx.land]+' ':''}${esc(nx.name)}, ${f(nx.t,{weekday:'short'})} ${hm(nx.t)}${r?`. Average move ${pip(r.m15)} in 15 minutes`:''}`])}
-  R.push(['Killzone',K[0].a<=now?`${K[0].name} is open, closes in ${left(K[0].b-now)}`:`${K[0].name} opens in ${left(K[0].a-now)}`]);
-  $('glance').innerHTML=R.map(([a,b])=>`<li><span>${a}</span><b>${b}</b></li>`).join('');
-}
-function tick(){
-  const now=Date.now()/1000,k=day(now),t=D.news.filter(e=>day(e.t)===k),h=t.filter(e=>e.impact==='High');
-  $('today').innerHTML=t.map(e=>item(e,0,now)).join('');
-  const later=D.news.filter(e=>e.t>now&&day(e.t)!==k);
-  $('next').innerHTML=later.map(e=>item(e,1,now)).join('');$('nextH').hidden=!later.length;
-  const nx=D.news.find(e=>e.impact==='High'&&e.t>now),covered=D.news.length&&now-D.updated<3*86400;
-  let s=h.length?'':covered?`No high impact ${P0.lands||'US'} news today. `:'The calendar needs an update. ';
-  if(nx){const m=Math.floor((nx.t-now)/60);s+=`Next high impact: ${FX?LN[nx.land]+' ':''}${nx.name}, in ${m>=60?Math.floor(m/60)+'h ':''}${m%60}m.`}
-  $('count').textContent=s;
-  const K=kz(now),c=K[0];$('kzNow').textContent=c.a<=now?`${c.name} is open. Closes in ${left(c.b-now)}.`:`${c.name} opens in ${left(c.a-now)}.`;
-  $('kz').innerHTML=K.slice(0,2).map(z=>{const o=z.a<=now;return`<div class="kz ${z.name.split(' ')[0]}"><div class="t"><span>${z.name}</span><span>${o?'Open':'in '+left(z.a-now)}</span></div><p>${day(z.a)}, ${hm(z.a)} to ${hm(z.b)}</p>${o?`<div class="pr"><i style="width:${(now-z.a)/108}%"></i></div>`:''}</div>`}).join('');
-  clock(now,nx,K);const age=(now-D.priceAt)/3600,O=$('old');O.hidden=!calm&&(age<2||resting);O.className=calm?'calm':'';O.textContent=calm?`Market closed. Prices are from ${day(D.priceAt)}, ${hm(D.priceAt)}.`:`Price and zones are ${age<48?Math.floor(age)+' hours':Math.floor(age/24)+' days'} old. Check your chart before using them.`;
-}
-tick();setInterval(tick,30000);
-
-const tip=$('tip'),hide=()=>{tip.hidden=true};
-function show(e,h){tip.innerHTML=h;tip.hidden=false;const r=tip.getBoundingClientRect();tip.style.left=Math.max(8,Math.min(innerWidth-r.width-8,e.clientX-r.width/2))+'px';tip.style.top=(e.clientY-r.height-16<8?e.clientY+20:e.clientY-r.height-16)+'px'}
-// hover or tap anywhere in a column to see its numbers
-function hover(v,html,at){const go=e=>{const b=v.getBoundingClientRect(),i=at(e.clientX-b.left,e.clientY-b.top);i==null?hide():show(e,html(i))};v.onpointermove=v.onpointerdown=go;v.onpointerleave=hide}
-addEventListener('scroll',hide,{passive:true});
-// chart choices: timeframe, then how much of it to show
-const M5=D.candles5||[],VIEW=[['1H',D.candles,[['1 day',24],['3 days',70],['5 days',120]]],['5M',M5,[['3 hours',36],['6 hours',72],['12 hours',144]]]],btn=q=>[...document.querySelectorAll(q+' button')];
-let tf=0,span=innerWidth<700?1:2,zn=0,ze=0,LQ=true,drag=false;$('tf').hidden=!M5.length;
-// fair value gap: the space left between the candle before and the candle after a strong one. Gone once price has traded all the way through it; tiny gaps are skipped
-const gaps=C=>{const out=[],e=C.length-1,avg=C.reduce((a,c)=>a+c[2]-c[3],0)/C.length;
-  for(let i=2;i<e;i++)for(const up of[true,false]){const bot=up?C[i-2][2]:C[i][2],top=up?C[i][3]:C[i-2][3];
-    if(top-bot<avg*.1||C.slice(i+1).some(c=>up?c[3]<=bot:c[2]>=top))continue;out.push({t:C[i-1][0],up,top,bot})}
-  return out};
-const GAPS=VIEW.map(v=>v[1].length?gaps(v[1]):[]);
-// zoom and move: zn = candles shown, ze = newer candles hidden past the right edge
-const base=()=>Math.min(VIEW[tf][2][span][1],VIEW[tf][1].length),moved=()=>zn!==base()||ze>0;
-const win=(c,e)=>{const N=VIEW[tf][1].length;zn=Math.max(Math.min(12,N),Math.min(N,Math.round(c)));ze=Math.max(0,Math.min(N-zn,Math.round(e)));mark();candles()};
-// zoom while the candle at this point (0 = left edge, 1 = right edge) stays where it is
-const zoomAt=(c,e,k,at)=>{const N=VIEW[tf][1].length,m=Math.max(Math.min(12,N),Math.min(N,c*k));win(m,e+(1-at)*(c-m))};
-const mark=()=>{btn('#tf').forEach((b,i)=>b.setAttribute('aria-pressed',i===tf));btn('#span').forEach((b,i)=>{b.textContent=VIEW[tf][2][i][0];b.setAttribute('aria-pressed',i===span&&!moved())});
-  const N=VIEW[tf][1].length,[o,z,r]=btn('#zoom');o.disabled=zn>=N;z.disabled=zn<=Math.min(12,N);r.disabled=!moved();
-  $('chartH').textContent=VIEW[tf][0]+' chart';
-  const near=g=>Math.max(g.bot-D.price,D.price-g.top,0),L=[...GAPS[tf]].sort((a,b)=>near(a)-near(b)),g=L[0];
-  $('fvgT').textContent=(g?`${L.length} open ${VIEW[tf][0]} FVG${L.length>1?'s':''}. Nearest to price: ${g.up?'bullish':'bearish'}, ${FX||BT?n(g.bot)+' to '+n(g.top):g.bot.toFixed(1)+' to '+g.top.toFixed(1)}.`:`No open ${VIEW[tf][0]} FVGs right now.`)+(tf?` 5M candles up to ${hm(D.priceAt)}. The page updates every 10 minutes.`:'')};
-btn('#tf').forEach((b,i)=>b.onclick=()=>{tf=i;win(base(),0)});btn('#span').forEach((b,i)=>b.onclick=()=>{span=i;win(base(),0)});zn=base();mark();
-btn('#zoom').forEach((b,i)=>b.onclick=()=>i>1?win(base(),0):zoomAt(zn,ze,i?.7:1/.7,ze?.5:1));
-btn('#lqB')[0].onclick=e=>{LQ=!LQ;e.currentTarget.setAttribute('aria-pressed',LQ);candles()};
-// drag sideways to see older candles, pinch with two fingers or Ctrl + mouse wheel to zoom
-{const v=$('chart'),P=new Map();let g=null;const pw=()=>v.clientWidth-64,at=x=>Math.max(0,Math.min(1,(x-v.getBoundingClientRect().left)/pw()));
-const from=()=>{const p=[...P.values()];g=p.length?{x:p.reduce((a,b)=>a+b)/p.length,d:p.length>1?Math.max(20,Math.abs(p[0]-p[1])):0,zn,ze}:null};
-v.addEventListener('pointerdown',e=>{if(e.button)return;P.set(e.pointerId,e.clientX);try{v.setPointerCapture(e.pointerId)}catch(_){}from()});
-v.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;P.set(e.pointerId,e.clientX);const p=[...P.values()],x=p.reduce((a,b)=>a+b)/p.length,dx=x-g.x;
-  if(!drag&&Math.abs(dx)<6&&p.length<2)return;drag=true;v.classList.add('dg');hide();
-  if(p.length>1)zoomAt(g.zn,g.ze,g.d/Math.max(20,Math.abs(p[0]-p[1])),at(g.x));else win(g.zn,g.ze+dx/pw()*g.zn)});
-const up=e=>{P.delete(e.pointerId);from();if(!P.size){drag=false;v.classList.remove('dg')}};v.addEventListener('pointerup',up);v.addEventListener('pointercancel',up);
-v.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();hide();zoomAt(zn,ze,Math.exp(Math.max(-60,Math.min(60,e.deltaY))*.004),at(e.clientX))},{passive:false})}
-function candles(){
-  const v=$('chart'),W=v.clientWidth,H=v.clientHeight,R=64,B=22,A5=VIEW[tf][1],C=A5.slice(A5.length-ze-zn,A5.length-ze);if(!W||!C.length)return;
-  const cl=Math.min(...C.map(c=>c[3])),ch=Math.max(...C.map(c=>c[2])),m=(ch-cl)*.35,e=Math.min(4,(ch-cl)*.12);
-  // zones close to the visible candles stretch the scale; far ones are left to the zone list
-  // liquidity levels: the same price is one line, and far ones are named under the chart
-  const V=[];if(LQ)for(const l of D.liq){const o=V.find(o=>Math.abs(o.price-l.price)<.05/P0.k);o?o.all.push(l):V.push({price:l.price,all:[l]})}
-  for(const l of V){l.un=l.all.some(a=>a.status==='untouched');l.txt=l.all.map(a=>a.name.replace(/(.*) \(previous day\)/,'Prev. $1').replace('New York','NY')).join(', ')+(l.un?'':', '+l.all[0].status);l.on=l.price<ch+m&&l.price>cl-m}
-  const Y=V.filter(l=>l.on),far=V.filter(l=>!l.on);$('lqT').textContent=far.length?`Liquidity outside this view: ${far.map(l=>`${l.all.map(a=>a.name).join(' and ')} ${n(l.price)} (${l.un?'untouched':l.all[0].status})`).join('; ')}.`:'';
-  const Z=D.zones.filter(z=>z.bot<ch+m&&z.top>cl-m),lo=Math.min(cl,...Z.map(z=>Math.max(z.bot,cl-m)),...Y.map(l=>l.price))-e,hi=Math.max(ch,...Z.map(z=>Math.min(z.top,ch+m)),...Y.map(l=>l.price))+e;
-  const y=p=>6+(hi-p)/(hi-lo)*(H-B-12),w=(W-R)/C.length;let s='';
-  for(const z of Z){const a=y(Math.min(z.top,hi)),b=y(Math.max(z.bot,lo)),c=z.side==='premium'?'--prem':'--disc';s+=`<rect x="0" y="${a}" width="${W-R}" height="${Math.max(3,b-a)}" rx="4" fill="var(${c})" opacity=".24"/>`}
-  if(D.mid<hi&&D.mid>lo)s+=`<line x1="0" x2="${W-R}" y1="${y(D.mid)}" y2="${y(D.mid)}" stroke="var(--soft)" stroke-width="1.5" stroke-dasharray="6 4"/>`;
-  // each gap runs from the candle that made it to the right edge
-  const F=GAPS[tf].filter(g=>g.top>lo&&g.bot<hi&&g.t<=C[C.length-1][0]).map(g=>({...g,x:Math.max(0,C.findIndex(c=>c[0]>=g.t))*w}));
-  for(const g of F){const a=y(Math.min(g.top,hi)),b=y(Math.max(g.bot,lo)),c=g.up?'--up':'--down';s+=`<rect class="fvg" x="${g.x+.75}" y="${a}" width="${W-R-g.x-1.5}" height="${Math.max(3,b-a)}" rx="2" fill="var(${c})" fill-opacity=".2" stroke="var(${c})" stroke-width="1.25"/>`}
-  for(const l of Y)s+=`<line class="lq1" x1="0" x2="${W-R}" y1="${y(l.price)}" y2="${y(l.price)}" stroke="var(--asia)" stroke-width="${l.un?2:1.75}"${l.un?'':' stroke-dasharray="2 4"'}/>`;
-  // fewer candles, closer time labels
-  const near=C.length<=(tf?40:30),dk=c=>near?Math.floor((c[0]+18000)/(tf?900:14400)):tf?hm(c[0]).slice(0,2):day(c[0]),dt=c=>tf||near&&hm(c[0])!=='00:00'?hm(c[0]):f(c[0],{weekday:'short',day:'numeric'});let ld=dk(C[0]),lx=-99;
-  C.forEach((c,i)=>{const x=i*w+w/2,u=c[4]>=c[1],a=y(Math.max(c[1],c[4])),b=y(Math.min(c[1],c[4])),q=u?'var(--up)':'var(--down)',bw=Math.min(14,w*.7);s+=`<line x1="${x}" x2="${x}" y1="${y(c[2])}" y2="${y(c[3])}" stroke="${q}"/><rect x="${x-bw/2}" y="${a}" width="${bw}" height="${Math.max(1,b-a)}" rx="1" fill="${q}"/>`;
-    const k=dk(c);if(k!==ld){ld=k;if(x-lx>62&&x>18&&x<W-R-26){lx=x;s+=`<text x="${x}" y="${H-4}" text-anchor="middle">${dt(c)}</text>`}}});
-  // names sit on their line; when two lines are close, the next name moves along
-  const bx=[];const nn=[];for(const l of Y){const k=l.txt.length*6.6+8,b=y(l.price);let q;for(const x of[6,6+(W-R)*.34,6+(W-R)*.67]){for(const t of[b-5,b+14])if(!q&&x+k<W-R&&t>11&&t<H-B&&!bx.some(o=>x<o[0]+o[2]&&o[0]<x+k&&Math.abs(o[1]-t)<14))q=[x,t,k]}if(q){bx.push(q);s+=`<text class="lt" x="${q[0]}" y="${q[1]}">${l.txt}</text>`}else nn.push(l)}
-  if(nn.length)$('lqT').textContent=`Lines with no room for a name: ${nn.map(l=>`${l.all.map(a=>a.name).join(' and ')} ${n(l.price)} (${l.un?'untouched':l.all[0].status})`).join('; ')}. `+$('lqT').textContent;
-  // when older candles are shown, price can be outside the view: its tag then stays at the edge
-  const py0=Math.max(12,Math.min(H-B-8,y(D.price)));if(D.price<=hi&&D.price>=lo)s+=`<line x1="0" x2="${W-R}" y1="${py0}" y2="${py0}" stroke="var(--ink)" stroke-width="1.5"/>`;
-  s+=`<rect x="${W-R+2}" y="${py0-11}" width="${R-2}" height="22" rx="6" fill="var(--ink)"/><text x="${W-R/2+1}" y="${py0+4}" text-anchor="middle" style="fill:var(--bg);font-weight:600">${D.price.toFixed(FX?5:BT?0:1)}</text>`;
-  const used=[py0+4];for(const[p,t]of[[D.mid,'Midpoint'],...Y.map(l=>[l.price,ax(l.price)]),...Z.flatMap(z=>[[z.top,ax(z.top)],[z.bot,ax(z.bot)]])]){if(p>hi||p<lo)continue;const q=y(p)+4;if(used.some(u=>Math.abs(u-q)<17))continue;used.push(q);s+=`<text x="${W-R+6}" y="${q}">${t}</text>`}
-  v.innerHTML=s;
-  let py=0;hover(v,i=>{const c=C[i],g=F.find(g=>i*w+w/2>=g.x&&py>=y(g.top)-4&&py<=y(g.bot)+4),l=Y.find(l=>Math.abs(y(l.price)-py)<6);return(l?`<b>${l.all.map(a=>a.name).join(' and ')}</b><br>${n(l.price)}, ${l.all[0].status}<br>${pip(Math.abs(l.price-D.price))} from price<br>`:'')+(g?`<b>${g.up?'Bullish':'Bearish'} FVG</b><br>${n(g.bot)} to ${n(g.top)}<br>${pip(g.top-g.bot)}<br>`:'')+`<b>${day(c[0])}, ${hm(c[0])}</b><br>Open ${n(c[1])}<br>High ${n(c[2])}<br>Low ${n(c[3])}<br>Close ${n(c[4])}`},(x,q)=>{py=q;return x>W-R||drag?null:Math.max(0,Math.min(C.length-1,Math.floor(x/w)))});
-}
-function gauge(){
-  const v=$('gauge'),W=v.clientWidth,H=v.clientHeight,r=Math.min(W/2-34,H-46),cx=W/2,cy=H-16,used=D.dayHigh-D.dayLow,pc=used/S.adr*100,MAX=150;
-  const pt=(p,q)=>{const a=Math.PI*(1-Math.min(p,MAX)/MAX);return[cx+q*Math.cos(a),cy-q*Math.sin(a)]},arc=(a,b)=>{const[x,y]=pt(a,r),[X,Y]=pt(b,r);return`M${x} ${y}A${r} ${r} 0 0 1 ${X} ${Y}`};
-  const[nx,ny2]=pt(pc,r-22),[tx,ty]=pt(100,r+15),[ux,uy]=pt(100,r-13);
-  // pips moved, written along the arc over the coloured part and kept clear of the 100% label
-  const R=r+17,lab=pip(used),half=lab.length*4.3/(Math.PI*R)*MAX,mid=Math.max(half+1,Math.min(pc,97-half)),at=mid/MAX*Math.PI*R;
-  v.setAttribute('aria-label',`${lab} moved today, ${Math.round(pc)}% of the usual daily range`);
-  v.innerHTML=`<defs><linearGradient id="gg"><stop stop-color="#8a63e8"/><stop offset=".6" stop-color="#e2528f"/><stop offset="1" stop-color="#f0a040"/></linearGradient></defs><path d="${arc(0,MAX)}" fill="none" stroke="var(--in)" stroke-width="22"/><path d="${arc(0,Math.max(1,pc))}" fill="none" stroke="url(#gg)" stroke-width="22"/><line x1="${ux}" y1="${uy}" x2="${tx-(tx-cx)*.03}" y2="${ty+(cy-ty)*.03}" stroke="var(--ink)" stroke-width="2"/><text x="${tx+4}" y="${ty-2}">100%</text><line x1="${cx}" y1="${cy}" x2="${nx}" y2="${ny2}" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="8" fill="var(--ink)"/><path id="gaP" d="M${cx-R} ${cy}A${R} ${R} 0 0 1 ${cx+R} ${cy}" fill="none"/><text class="gp"><textPath href="#gaP" startOffset="${at}" text-anchor="middle">${lab}</textPath></text>`;
-  $('gaugeT').innerHTML=`<b style="font-size:30px;line-height:1.2;font-weight:700">${lab}</b><br><b style="font-weight:600">moved today</b><br><span class="soft">${Math.round(pc)}% of a usual day (${pip(S.adr)}, 14 day average)</span>`;
-}
-const SE=[['Asian','--asia'],['London','--lon'],['New York','--ny']],r0=x=>x==null?'None yet':pip(x);
-const nice=x=>{const k=x/3,p=10**Math.floor(Math.log10(k)),u=[1,2,2.5,5,10].find(q=>q*p>=k)*p;return u};
-const axis=(mx,W,H,L,B)=>{const u=nice(mx),top=Math.ceil(mx/u)*u,y=p=>10+(top-p)/top*(H-B-10);let s='';for(let p=0;p<=top+u*.01;p+=u)s+=`<line x1="${L}" x2="${W}" y1="${y(p)}" y2="${y(p)}" stroke="var(--line)"/><text x="${L-8}" y="${y(p)+4}" text-anchor="end">${Math.round(p*P0.k).toLocaleString('en-US')}</text>`;return[s,y]};
-function bars(){
-  const v=$('bars'),W=v.clientWidth,H=v.clientHeight,L=44,B=24,Q=S.sessions,mx=Math.max(...Q.flatMap(q=>SE.map(([k])=>q[k]||0)));
-  let[s,y]=axis(mx,W,H,L,B);const g=(W-L)/Q.length,bw=Math.min(18,(g-10)/3-2);
-  s='<defs>'+SE.map(([,c])=>`<linearGradient id="g${c}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="var(${c})"/><stop offset="1" stop-color="var(${c})" stop-opacity=".55"/></linearGradient>`).join('')+'</defs>'+s;
-  Q.forEach((q,i)=>{const x0=L+g*i+g/2-(bw*3+4)/2;SE.forEach(([k,c],j)=>{if(q[k]==null)return;const x=x0+j*(bw+2),a=y(q[k]),b=y(0),R=Math.min(4,bw/2);s+=`<path d="M${x} ${b}V${a+R}q0 ${-R} ${R} ${-R}h${bw-2*R}q${R} 0 ${R} ${R}V${b}z" fill="url(#g${c})"/>`});s+=`<text x="${L+g*i+g/2}" y="${H-4}" text-anchor="middle">${i===Q.length-1&&day(q.t)===day(D.priceAt)?'Today':f(q.t,{weekday:'short'})}</text>`});
-  v.innerHTML=s;hover(v,i=>`<b>${day(Q[i].t)}</b>`+SE.map(([k,c])=>`<br><i class="dot" style="background:var(${c})"></i>${k} ${r0(Q[i][k])}${Q[i].open===k?' so far':''}`).join(''),x=>x<L?null:Math.min(Q.length-1,Math.floor((x-L)/g)));
-}
-function hours(){
-  const v=$('hours'),W=v.clientWidth,H=v.clientHeight,L=44,B=24,Q=S.hours,mx=Math.max(...Q.map(q=>q[1]));let[s,y]=axis(mx,W,H,L,B);
-  const g=(W-L-16)/(Q.length-1),P=Q.map((q,i)=>[L+8+g*i,y(q[1])]),line=P.map((p,i)=>(i?'L':'M')+p).join(''),pk=Q.findIndex(q=>q[1]===mx),h2=h=>String(h).padStart(2,'0')+':00';
-  s=`<defs><linearGradient id="hl"><stop stop-color="#8a63e8"/><stop offset=".55" stop-color="#e2528f"/><stop offset="1" stop-color="#d98524"/></linearGradient></defs>`+s+`<path d="${line}L${P.at(-1)[0]} ${y(0)}L${P[0][0]} ${y(0)}Z" fill="url(#hl)" opacity=".14"/><path d="${line}" fill="none" stroke="url(#hl)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${P[pk][0]}" cy="${P[pk][1]}" r="5" fill="var(--ink)" stroke="var(--card)" stroke-width="2"/><g id="cur"></g>`;
-  const st=W<460?4:2;Q.forEach((q,i)=>{if(i%st===0&&i<Q.length-1||i===0)s+=`<text x="${P[i][0]}" y="${H-4}" text-anchor="middle">${h2(q[0]).slice(0,W<460?5:5)}</text>`});
-  v.innerHTML=s;$('hourS').textContent=`Average 1H candle in${BT?' dollars':PW}, last ${S.hourDays} ${BT?'weekdays':'days'}. Biggest: ${h2(Q[pk][0])} to ${h2((Q[pk][0]+1)%24)}, at ${pip(mx)}`;
-  hover(v,i=>{$('cur').innerHTML=`<line x1="${P[i][0]}" x2="${P[i][0]}" y1="10" y2="${y(0)}" stroke="var(--soft)"/><circle cx="${P[i][0]}" cy="${P[i][1]}" r="5" fill="var(--ink)"/>`;return`<b>${h2(Q[i][0])} to ${h2((Q[i][0]+1)%24)}</b><br>Average ${pip(Q[i][1])}`},x=>Math.max(0,Math.min(Q.length-1,Math.round((x-L-8)/g))));
-}
-function usd(){
-  // two panels with their own scale, because gold and the dollar move by different amounts
-  const v=$('usd'),W=v.clientWidth,H=v.clientHeight,Q=U.line,R=52,B=22,ph=(H-B-14)/2,g=(W-R)/(Q.length-1);let s='';const Y=[];
-  [['Dollar',1,'#2fb8a6'],[P0.name,2,'var(--prem)']].forEach(([nm,k,c],j)=>{
-    const z=Q.map(q=>q[k]),lo=Math.min(...z),hi=Math.max(...z),y0=j*(ph+14),y=x=>y0+24+(hi-x)/((hi-lo)||1)*(ph-32);Y.push(y);
-    s+=`<rect x="0" y="${y0}" width="${W-R}" height="${ph}" rx="8" fill="var(--in)" opacity=".55"/><circle cx="12" cy="${y0+12}" r="4" fill="${c}"/><text class="v" x="22" y="${y0+16}">${nm}</text><path d="${z.map((x,i)=>(i?'L':'M')+(g*i).toFixed(1)+' '+y(x).toFixed(1)).join('')}" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round"/><text class="v" x="${W-R+6}" y="${y(z.at(-1))+4}">${z.at(-1)<0?'-':'+'}${Math.abs(z.at(-1)).toFixed(FX?2:1)}%</text>`});
-  let ld=day(Q[0][0]),lx=-99;Q.forEach((q,i)=>{const k=day(q[0]);if(k!==ld){ld=k;if(g*i-lx>50&&g*i<W-R-20&&g*i>20){lx=g*i;s+=`<text x="${g*i}" y="${H-4}" text-anchor="middle">${f(q[0],{weekday:'short',day:'numeric'})}</text>`}}});
-  v.innerHTML=s+'<g id="uc"></g>';
-  hover(v,i=>{$('uc').innerHTML=`<line x1="${g*i}" x2="${g*i}" y1="0" y2="${H-B}" stroke="var(--soft)"/><circle cx="${g*i}" cy="${Y[0](Q[i][1])}" r="4" fill="var(--ink)"/><circle cx="${g*i}" cy="${Y[1](Q[i][2])}" r="4" fill="var(--ink)"/>`;return`<b>${day(Q[i][0])}, ${hm(Q[i][0])}</b><br>Dollar ${Q[i][1].toFixed(2)}%<br>${P0.name} ${Q[i][2].toFixed(2)}%<br>since ${day(Q[0][0])}`},x=>x>W-R?null:Math.max(0,Math.min(Q.length-1,Math.round(x/g))));
-}
-if(S){
-  const u=Date.now()/1000,[mo,da,yr]=ny(u,{year:'numeric',month:'numeric',day:'numeric'}).split('/').map(Number),at=h=>hm(h===24?nyAt(yr,mo-1,da,23)+3600:nyAt(yr,mo-1,da,h));
-  $('sesK').innerHTML=SE.map(([k,c])=>`<span><i class="dot" style="background:var(${c})"></i>${k}</span>`).join('');
-  // the day's high and low, in days, for each part of the day in the order it happens
-  $('madeC').hidden=!S.form;
-  if(S.form){const N=S.madeDays,P=[[BT?'Before the Asian session':'Market open','',P0.open,20],['Asian session','--asia',20,24],['Between Asian and London','',0,2],['London session','--lon',2,5],['Between London and New York','',5,7],['New York session','--ny',7,10],['After New York','',10,P0.end||17]],
-    mx=Math.max(...S.form.flat()),dn=n=>n+(n===1?' day':' days'),top=k=>{const m=Math.max(...S.form.map(q=>q[k])),L=S.form.flatMap((q,i)=>q[k]===m?[P[i][0]]:[]);return`${L.map(x=>`<b>${x}</b>`).join(' or ')} (${dn(m)})`},
-    bar=(t,n,c)=>`<span>${t}</span><span class="fb"><i style="width:${n/mx*100}%;background:var(${c})"></i></span><b>${dn(n)}</b>`;
-    $('madeS').textContent=`Every day has one highest and one lowest price. This is when they were made in the last ${N} finished ${BT?'weekdays':'days'}.`;
-    $('madeT').innerHTML=`Highest price most often: ${top(0)}<br>Lowest price most often: ${top(1)}`;
-    $('madeK').innerHTML=P.map(([k,c,a,b],i)=>a===b?'':`<div class="fr"><div><strong>${c?`<i class="dot" style="background:var(${c})"></i>`:''}${k}</strong><span class="soft">${at(a)} to ${at(b)}</span></div><div class="fg">${bar('High',S.form[i][0],'--up')}${bar('Low',S.form[i][1],'--down')}</div></div>`).join('')}
-  $('barsT').innerHTML='<table><tr><th>Day</th>'+SE.map(([k])=>`<th>${k}</th>`).join('')+'</tr>'+S.sessions.map(q=>`<tr><td>${day(q.t)}</td>`+SE.map(([k])=>`<td>${r0(q[k]).replace(PW,'')}</td>`).join('')+'</tr>').join('')+'</table>';
-  $('hoursT').innerHTML='<table><tr><th>Hour from</th><th>Average candle</th></tr>'+S.hours.map(q=>`<tr><td>${String(q[0]).padStart(2,'0')}:00</td><td>${pip(q[1])}</td></tr>`).join('')+'</table>';
-}else for(const i of['sesC','madeC','hourC'])$(i).hidden=true,$('gauge').parentNode.hidden=true;
-// beginner guide: [term, what it is, why it matters, remember, drawing]
-{const cd=(x,o,c,h,l,g)=>`<path d="M${x} ${h}V${l}" stroke="${g?'var(--up)':'var(--down)'}" stroke-width="2"/><rect x="${x-7}" y="${Math.min(o,c)}" width="14" height="${Math.abs(o-c)}" fill="${g?'var(--up)':'var(--down)'}"/>`,
-ln=(y,t)=>`<line x1="8" x2="292" y1="${y}" y2="${y}" stroke="var(--soft)" stroke-dasharray="4 4"/><text x="8" y="${y-7}" fill="var(--soft)" font-size="12">${t}</text>`,
-OB=`<svg viewBox="0 0 300 112" role="img" aria-label="A red candle marked as the order block, followed by green candles that rise above an old high"><rect x="75" y="66" width="217" height="38" fill="var(--disc)" opacity=".25"/>${ln(40,'Old high')}${cd(44,52,74,46,82,0)+cd(82,72,96,66,104,0)+cd(116,94,64,56,98,1)+cd(150,64,32,26,70,1)+cd(184,32,14,8,38,1)}<text x="200" y="90" fill="var(--ink)" font-size="12">Order block</text></svg>`,
-SW=`<svg viewBox="0 0 300 112" role="img" aria-label="A candle goes above yesterday's high, then closes back below it, and price falls">${ln(38,"Yesterday's high")}${cd(130,96,74,68,102,1)+cd(160,74,52,46,80,1)+cd(190,52,58,14,64,0)+cd(220,58,80,54,86,0)}<text x="202" y="22" fill="var(--ink)" font-size="12">Swept</text></svg>`,
-T={
-pd:['Premium and discount','The 1H range is split in half. The upper half is called premium and the lower half is called discount.','Many traders look for sells in premium and buys in discount, so they are not selling low or buying high.','Price can stay in one half for a long time when the trend is strong.'],
-adr:['Average daily range','How far gold usually moves from its low to its high in one day. This page uses the last 14 days and counts 1 pip as $0.10, so a $1 move is 10 pips.','If most of the usual range is already used, there may be less room left for a big move today.','On big news days gold can go well past 100%.'],
-kz:['Killzone','A set time of day when a big market, such as London or New York, is getting busy.','Gold often moves more at busy times, so many traders only watch the chart then.','It tells you when to watch, not which way price will go.'],
-tr:['Bullish and bearish','Bullish means price is moving up and breaking old highs. Bearish means it is moving down and breaking old lows.','Many traders prefer to trade in the same direction as the bigger timeframes, such as the 4H.','A trend can change at any time, and timeframes often disagree.'],
-rsi:['RSI','A number from 0 to 100 that shows how strong recent moves up have been compared with moves down.','Above 70 means price has risen fast. Below 30 means it has fallen fast.','A high or low RSI is not a signal by itself. Strong trends can keep it there for days.'],
-amd:['AMD','Three steps some traders look for in a day. Accumulation: Asia makes a quiet range. Manipulation: London pushes past one side, then comes back inside. Distribution: New York moves to the other side.','It gives you a simple way to describe how the day has moved so far.','Most days do not finish all three steps, so do not trade it on its own.'],
-pr:['Session profiles','A simple way to describe a session. Split it into three 90 minute parts and see which part made the low of a rising session, or the high of a falling one.','It helps you review how London and New York usually move.','You only know the profile for certain after the session ends. While it is running, it can still change.'],
-tc:['Time cycle tracker','Each session is split into three 90 minute parts. LO1, LO2 and LO3 are London, AM1 to AM3 are New York morning, and PM1 to PM3 are New York afternoon. The card shows the high and low of each finished part, whether a later part of that session took them, how far price moved and any high impact news.','You can see at a glance which levels are already used and which are still untouched.','Taken only means price went past the level, even with a wick. On the other cards, swept also needs a close back. The move is compared with the usual one: quiet is below 75%, big is above 125%. Going past the usual move does not mean price must stop or turn. Past results did not show which way price goes next.'],
-mm:['Market Maker steps','A model some traders use. Price reaches a key level, takes the liquidity there, turns, comes back to an FVG and then travels to the other side. A sweep of a low can start a buy model, and a sweep of a high can start a sell model.','It puts the parts of the chart in order, so you can see which steps have happened and which have not.','Most sweeps fail. This card also uses the highs and lows of yesterday, last week, London and New York morning, so it can differ from the AMD card, which only uses the Asian range.'],
-ob:['Order block','The last opposite candle before a strong move that broke an old high or low.','Traders watch it because price sometimes reacts when it comes back to that area.','It can fail. On this page a zone is removed once a 1H candle closes through it.',OB],
-fvg:['FVG (fair value gap)','A gap left by a strong move. It is the space between the candle before the strong candle and the candle after it, where their wicks do not meet.','Price sometimes comes back into the gap before it moves on, so traders watch it as an area.','Many gaps are never filled, and many are passed straight through. On this page a gap is removed once price has traded all the way through it.'],
-liq:['Liquidity','Places where many stop orders probably sit, such as just above yesterday\'s high or just below yesterday\'s low.','Price can move quickly when those orders are hit.','Nobody can see the real orders. These levels are a good guess, not a fact.'],
-sw:['Swept and broken','Swept means price went past a level, then soon closed back on the side it came from. Broken means it went past and stayed there.','A sweep can be a sign that the move past the level had no strength.','A sweep does not always mean price will turn around.',SW],
-nw:['NFP, CPI, PCE and FOMC','NFP is the US jobs report. CPI and PCE show how fast prices are rising. FOMC is the meeting where the US central bank, the Fed, sets interest rates.','These can move gold a lot within minutes, because they affect the dollar and interest rates.','Spreads get wider and prices can jump, so a stop may close at a worse price than you set.'],
-us:['Dollar strength','How the US dollar is doing today against other major currencies.','Gold is priced in dollars, so gold often falls when the dollar rises, and rises when it falls.','Often is not always. Some days both move the same way.'],
-bp:['Bigger picture','Shows whether gold is cheap or expensive compared with the last 12 months. The mark on the bar is the price now, between the lowest and highest price of the year.','The 200 day average is the average closing price of the last 200 trading days. Many traders see price below it as a long-term downtrend, and price above it as a long-term uptrend.','This is background for the day. A low price can still go lower, and a high price can still go higher.'],
-lot:['Lot, risk and stop distance','A lot is the size of your trade. Risk is how much of your account you can lose. Stop distance is how far your stop is from your entry.','A bigger stop needs a smaller lot to keep the same risk.','The calculator does not include spread or slippage, so a real loss can be a little bigger.']},
-bd=t=>`${t[4]||''}<p>${t[1]}</p><p><span class="gt1">Why it matters:</span> ${t[2]}</p><p><span class="gt1">Remember:</span> ${t[3]}</p>`;
-if(IX){const a=P0.a;T.adr[1]=`How far ${a} usually moves from its low to its high in one day, in points. This page uses the last 14 days. 1 point is a price move of 1.0, so a move from 27,900 to 27,950 is 50 points.`;T.adr[3]=`On big news days ${a} can go well past 100%.`;T.kz[2]=`Many traders only watch the chart at busy times. ${a} often moves most after US shares open, at 09:30 New York time.`;
-T.nw[2]=`These can move ${a} a lot within minutes, because interest rates affect the value of US companies.`;T.us[2]=`Both ${a} and the dollar react to US interest rates and news, so it is useful to see them side by side.`;T.us[3]='The link is loose. Some days they move together and some days they do not.';T.bp[1]=T.bp[1].replace('gold is cheap or expensive',a+' is high or low')}
-if(BT){const a=P0.a;T.adr[1]=`How far ${a} usually moves from its low to its high in one day, in dollars. This page uses the last 14 days, weekends included. A day here starts at 17:00 New York time.`;T.adr[3]=`On big news days ${a} can go well past 100%. Weekends are often quieter.`;T.kz[2]=`${a} trades all day and night. Many traders still watch London and New York hours, because more people are trading then.`;
-T.nw[2]=`These can move ${a} a lot within minutes, because they affect the dollar and interest rates.`;T.us[2]=`${a} is priced in dollars, so some traders watch the two side by side.`;T.us[3]='The link is loose. Some days they move together and some days they do not.';T.bp[1]=T.bp[1].replace('gold is cheap or expensive',a+' is high or low');T.bp[2]=T.bp[2].replace('200 trading days','200 days')}
-if(FX){const a=P0.a;T.adr[1]=`How far ${a} usually moves from its low to its high in one day. This page uses the last 14 days. 1 pip is 0.0001, so a move from 1.2800 to 1.2810 is 10 pips.`;T.adr[3]=`On big news days ${a} can go well past 100%.`;T.kz[2]=T.kz[2].replace('Gold',a);
-T.nw=['NFP, CPI, PCE and rate decisions','NFP is the US jobs report. CPI and PCE show how fast prices are rising. FOMC is the meeting where the US central bank, the Fed, sets interest rates. '+(a==='GBPUSD'?'The Bank of England does the same in the UK.':'The ECB does the same in the Eurozone.'),`These can move ${a} a lot within minutes, because they affect interest rates and both currencies.`,T.nw[3]];
-T.us[2]=`${a} is priced in dollars, so it usually falls when the dollar rises, and rises when it falls.`;T.bp[1]=T.bp[1].replace('gold is cheap or expensive',a+' is high or low')}
-$('gl').innerHTML=Object.values(T).map(t=>`<details><summary>${t[0]}</summary><div>${bd(t)}</div></details>`).join('');
-[['where',['pd']],['chart',['fvg','ob']],['gauge',['adr']],['kz',['kz']],['bias',['tr','rsi']],['amdC',['amd','pr']],['mmC',['mm']],['tcC',['tc']],['premium',['ob']],['liqA',['liq','sw']],['reC',['nw']],['usdC',['us']],['perfC',['bp']],['calcC',['lot']]].forEach(([id,ks])=>{
-  const sec=$(id).closest('section'),hd=id==='where'?$(id):sec.querySelector('h3'),b=document.createElement('button'),p=document.createElement('div'),row=hd.closest('.hd'),w=document.createElement('div');
-  b.type='button';b.className='q';b.textContent='?';b.setAttribute('aria-label','Explain '+ks.map(k=>T[k][0]).join(', '));b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','g-'+id);
-  p.className='gx';p.id='g-'+id;p.hidden=true;p.innerHTML=ks.map((k,i)=>`<p class="gt1"${i?' style="margin-top:16px"':''}>${T[k][0]}</p>${bd(T[k])}`).join('');
-  w.className='qh';
-  if(row){const e=row.lastElementChild;e.before(w);w.append(e,b);row.after(p)}
-  else{w.style.cssText='margin:'+(hd.style.marginTop||'0')+' 0 '+(hd.style.marginBottom||'0');hd.style.margin=0;hd.before(w);w.append(hd,b);w.after(p)}
-  b.onclick=()=>{p.hidden=!p.hidden;b.setAttribute('aria-expanded',String(!p.hidden))};
-})}
-// dark or white background, remembered on this device
-{const R=document.documentElement,mt=document.querySelector('meta[name=theme-color]'),c=()=>mt.content=R.dataset.theme==='light'?'#f4f3f8':'#0e0e12';c();
-$('th').onclick=()=>{const l=R.dataset.theme!=='light';l?R.dataset.theme='light':delete R.dataset.theme;c();try{localStorage.theme=l?'light':'dark'}catch(e){}}}
-// highlight the section being read
-{const A=[...document.querySelectorAll('.menu a')],H=A.map(a=>document.querySelector(a.getAttribute('href')));let c=-1;
-const on=()=>{let i=H.findLastIndex(h=>h.getBoundingClientRect().top<document.querySelector('.topbar').offsetHeight+75);if(innerHeight+scrollY>=document.body.scrollHeight-4)i=H.length-1;i=Math.max(0,i);if(i===c)return;c=i;A.forEach((a,j)=>j===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));const m=A[i].parentNode;m.scrollLeft=A[i].offsetLeft-m.offsetLeft-40};
-addEventListener('scroll',on,{passive:true});on()}
-// AMD: Asian range, then London, then New York. A description of the day, not a signal
-const A=D.amd;$('amdC').hidden=!A;
-if(A){const x=A.stats,t=A.times.map(hm),up=A.side==='high',sd=A.side,op=up?'low':'high',cap=w=>w[0].toUpperCase()+w.slice(1),st=A.stage,live=st==='gap'||st==='london',ny=st==='ny',done=st==='done';
-  $('amdS').textContent=(A.today?'Today':'Last trading day')+', '+day(A.times[0])+'. Accumulation, manipulation, distribution'+(BT&&new Date(A.times[3]*1000).getUTCDay()%6===0?'. London and New York are closed at weekends, so this pattern means less today':'');
-  const lon=st==='asian'?'Waiting':A.m==='none'?(live?'Range not touched yet':'Stayed inside'):A.m==='both'?'Both sides taken':A.m==='swept'?cap(sd)+' swept'+(live?' so far':''):cap(sd)+' broken'+(live?' so far':'');
-  const nyc=!(ny||done)?'Waiting':A.m!=='swept'?'No AMD setup':A.opp?cap(op)+' taken':ny?cap(op)+' not taken yet':'Did not follow';
-  $('amdP').innerHTML=[['Asian','--asia',`${t[0]} to ${t[1]}`,st==='asian'?'Forming now':`Range ${pip(A.hi-A.lo)}`],['London','--lon',`${t[2]} to ${t[3]}`,lon],['New York','--ny',`${t[4]} to ${t[5]}`,nyc]].map(([a,c,h,v])=>`<div style="--c:var(${c})"><b>${a}</b><span class="soft">${h}</span><em>${v}</em></div>`).join('');
-  const [h,d]=st==='asian'?['The Asian range is forming',`By the end of London, at least one side of it was taken on ${x.taken}% of past days.`]
-   :live&&A.m==='none'?['Price is still inside the Asian range',`By the end of London, at least one side was taken on ${x.taken}% of past days.`]
-   :A.m==='none'?['Price stayed inside the Asian range through London',`There is no AMD pattern on this day. This happened on ${x.none}% of past days.`]
-   :A.m==='both'?['Both sides of the Asian range were taken',`There is no clear AMD pattern on this day. This happened on ${x.both}% of past days.`]
-   :A.m==='broken'?[`Price ${live?'is':'closed London'} ${up?'above the Asian high':'below the Asian low'}`,live?'It has not come back inside the range, so there is no sweep yet.':`It did not come back inside, so there is no AMD pattern on this day. This happened on ${x.broken}% of past days.`]
-   :live?[`The Asian ${sd} was swept and price is back inside`,'London is not finished, so this can still change.']
-   :done&&A.opp?['A full AMD day',`The ${sd} was swept by the end of London, then New York took the ${op}. This happened on only ${x.full}% of past days.`]
-   :done?['New York did not complete the pattern',`The ${sd} was swept by the end of London, but New York did not take the ${op}. After a sweep, New York took the other side only ${x.opp}% of the time.`]
-   :A.opp?[`New York has taken the Asian ${op}`,`The ${sd} was swept first, so all three steps have happened. That is true of only ${x.full}% of past days.`]
-   :[`The Asian ${sd} was swept, then price came back inside`,`After this, New York moved ${up?'down':'up'}, the way AMD expects, only ${x.move}% of the time.`];
-  $('amdT').innerHTML=`<b>${h}</b><span class="soft">${d}</span>`;
-  $('amdF').textContent=`The line is the 15 minute closing price and the shade is the high to low. Shows what has happened, not what comes next. Percentages are from ${x.days.toLocaleString('en-US')} ${P0.a} ${BT?'weekdays':'days'} since ${f(x.since,{month:'short',year:'numeric'})}. Moves are counted from ${t[1]}, when the Asian session ends.`}
-const PN=s=>s==='London'?'LO':s==='New York morning'?'AM':'PM';     // short names of the 90 minute parts: LO1, AM1, PM1
-// Market Maker steps: how far the newest sweep of the day got. A description, not a signal
-{const Q=D.mm,m=Q?.m;$('mmC').hidden=!Q;
-if(Q){const st=Q.stats,dy=(Q.today?'Today':'Last trading day')+', '+day(Q.day),nm=x=>Q.today?x:x.replace('Yesterday','Previous day'),B=m?.buy,run=m?.how==='open',won=m?.how==='reached',lost=m?.how==='failed',no=run?'Waiting':won?'Skipped':'Not reached';
-  // each step: done?, title, detail, time
-  const L=m?[[1,'Reached a key level',`${nm(m.name)}, ${n(m.price)}`,hm(m.sweep)],
-    [1,'Liquidity taken',`Swept: price closed back ${B?'above':'below'} it`,hm(m.back)],
-    [m.turn,`15m trend turns ${B?'up':'down'}`,m.turn?`A 15m candle closed ${B?'above the last swing high':'below the last swing low'}, ${n(m.need)}`:run&&m.need!=null?`Needs a 15m close ${B?'above':'below'} ${n(m.need)}`:'It did not turn',m.turn?hm(m.turn):no],
-    [m.fvg,`Back to a ${B?'bullish':'bearish'} FVG`,m.fvg?`${n(m.gap[0])} to ${n(m.gap[1])}`:!m.turn?(run?'Needs step 3 first':'Step 3 did not happen'):m.gap?`${run?'Nearest: ':'It did not come back to '}${n(m.gap[0])} to ${n(m.gap[1])}`:'The move left no FVG',m.fvg?hm(m.fvg):no],
-    [won,'Other side reached',m.target==null?'No untouched level on the other side':`${nm(m.tname)}, ${n(m.target)}`,won?hm(m.end):no]]:[],k=L.filter(x=>x[0]).length;
-  $('mmS').textContent=dy+(m?`. ${run?'Possible '+(B?'buy':'sell'):B?'Buy':'Sell'} model, ${k} of 5 steps`:'');
-  $('mmB').hidden=!m;$('mmB').setAttribute('aria-label',`${k} of 5 steps done`);$('mmB').innerHTML=L.map(x=>`<i class="${x[0]?'y':''}"></i>`).join('');
-  $('mmL').innerHTML=L.map(([d,a,b,t],i)=>`<div class="ms${d?' y':''}"><i aria-hidden="true">${d?'✓':i+1}</i><div><b>${a}</b><span class="soft">${b}</span></div><em>${t}</em></div>`).join('')
-    +(lost?`<div class="ms x"><i aria-hidden="true">×</i><div><b>Failed</b><span class="soft">Price went ${B?'below':'above'} the sweep ${B?'low':'high'}, ${n(m.ext)}</span></div><em>${hm(m.end)}</em></div>`:'')
-    ||`<p>${Q.wait?'The Asian session is not finished. Sweeps are followed after it ends.':Q.today?'No sweep yet today.':'No sweep on this day.'}</p>`;
-  const p=m?.part;$('mmT').hidden=!m;
-  if(m)$('mmT').innerHTML=`<b>${nm(m.name)} swept at ${hm(m.sweep)}</b><span class="soft">${run?'If price goes '+(B?'below ':'above ')+n(m.ext)+', this one has failed.':lost?'This one failed.'+(Q.today?' The card changes when there is a new sweep.':''):won?'Price reached the other side.':'The day ended before the other side was reached.'}</span>`+(p?`<span class="soft" style="display:block;margin-top:8px">Time cycle: ${p[0]}, ${PN(p[0])+p[1]}</span><div class="mt">${[1,2,3].map(i=>`<span class="${p[1]===i?'on':''}">${PN(p[0])+i}<br>${hm(p[i+1])}</span>`).join('')}</div>`:'<span class="soft" style="display:block;margin-top:8px">Time cycle: before London</span>');
-  const bar=(t,x)=>`<div class="mr"><span>${t}</span><div role="img" aria-label="${x.failed}% failed, ${x.reached}% reached the other side, ${x.ended}% ran out of time"><u style="width:${x.failed}%;background:var(--down)"></u><u style="width:${x.reached}%;background:var(--up)"></u><u style="flex:1;background:var(--line)"></u></div><p class="soft">${x.failed}% failed, ${x.reached}% reached the other side, ${x.ended}% ran out of time</p></div>`;
-  $('mmP').innerHTML=bar('After a sweep',st.sweep)+bar(`After the 15m turn (only ${st.turned}% got this far)`,st.turn);
-  $('mmF').textContent=`Counted from ${st.sweep.n.toLocaleString('en-US')} sweeps ${BT?'on weekdays ':''}since ${f(st.since,{month:'short',year:'numeric'})}. Only ${st.all}% finished all five steps. Overall this did about the same as chance, so a sweep alone is not a reason to trade. Shows what has happened, not what comes next.`}}
-// time cycle tracker: which 90 minute highs and lows were taken later in the session. A description, not a signal
-{const Q=D.tc;$('tcC').hidden=!Q;
-if(Q){const N=i=>PN(Q.name)+(i+1),r=Q.parts.findIndex(p=>p.st==='run'),x=Q.past,
-  row=(i,s,v,t)=>`<div class="lv"><span>${N(i)} ${s} ${n(v)}</span>${i===2?'':`<em style="--c:var(--${t?'down':'up'})">${t?`${s==='high'?'High':'Low'} taken in ${N(Q.parts.findIndex(p=>t>=p.t&&t<p.to))} at ${hm(t)}`:'Untouched'}</em>`}</div>`;
-  // how far price moved against the usual move, and the high impact news inside the part
-  const mv=p=>{if(p.us==null)return'';if(p.st==='next')return`<div class="soft">Usually moves ${pip(p.us)}</div>`;if(p.mv==null)return'';const q=p.mv/p.us,l=p.st==='done'||q>1.25?q<.75?'Quiet':q>1.25?'Big':'Normal':'';
-    return`<div><span>${pip(p.mv).replace(PW,'')} of usual ${pip(p.us)}${p.st==='run'?' so far':''}</span>${l?`<em class="k">${l}</em>`:''}</div><i class="tm" aria-hidden="true"><u style="width:${Math.min(100,Math.round(100*q))}%"></u></i>`},
-  nw=p=>{const o={};D.news.filter(e=>e.impact==='High'&&e.t>=p.t&&e.t<p.to).forEach(e=>(o[hm(e.t)]??=[]).push((LN[e.land]||'US')+' '+esc(e.name.replace(/ [mqy]\/[mqy]$/,''))));return Object.entries(o).map(([t,x])=>`<p class="tn">News ${t}: ${[...new Set(x)].join(', ')}</p>`).join('')};
-  $('tcS').textContent=r>=0?`${Q.name}, ${N(r)} now`:`Last finished session: ${Q.name}, ${day(Q.day)}`;
-  $('tcL').innerHTML=Q.parts.map((p,i)=>`<div class="tc${p.st==='run'?' on':''}"><div><b>${N(i)}</b><span class="soft">${p.st==='run'?'Running until '+hm(p.to):p.st==='next'?'Starts at '+hm(p.t):hm(p.t)+' to '+hm(p.to)}</span></div>${p.st==='done'?row(i,'high',p.hi,p.ht)+row(i,'low',p.lo,p.lt):p.st==='none'?'<div class="soft">No trading</div>':''}${mv(p)}${nw(p)}</div>`).join('');
-  const z=Q.after,big=z&&(z.high?'high':'low'),sm=z&&(z.high?'low':'high'),since=f(x.since,{month:'short',year:'numeric'});
-  if(z)$('tcP').innerHTML=`<h4>${N(1)} took only the ${N(0)} ${big}</h4><p class="soft">What ${N(2)} did in past sessions like this</p>`+[[`Went ${z.high?'above':'below'} the ${N(1)} ${big}`,z.ext],[`Ended ${z.high?'higher':'lower'} than ${N(1)}`,z.end],[`Reached the ${N(0)} ${sm}`,z.other]].map(([t,v])=>`<div class="ta"><div><span>${t}</span><b>${v}%</b></div><i class="tm" aria-hidden="true"><u style="width:${v}%"></u></i></div>`).join('')
-    +`<p class="soft" style="margin-top:12px">Counted from ${z.n.toLocaleString('en-US')} ${Q.name} sessions ${BT?'on weekdays ':''}since ${since} where ${N(1)} took only one side, high or low. Taken means price went past the level, even with only a wick. Higher or lower compares the closing prices of the two parts. ${Math.abs(z.end-50)<=5?`Where ${N(2)} ended was close to a coin flip, so this`:'This'} is not a signal.</p>`;
-  else $('tcP').innerHTML=`<h4>Past results: what ${N(x.j+1)} took from ${N(x.j)}</h4>`+[['Only the high',x.high],['Only the low',x.low],['Both',x.both],['Neither',x.none]].map(([t,v])=>`<div class="tp"><span>${t}</span><i><u style="width:${v}%"></u></i><b>${v}%</b></div>`).join('')
-    +`<p class="soft" style="margin-top:12px">Counted from ${x.n.toLocaleString('en-US')} ${Q.name} sessions ${BT?'on weekdays ':''}since ${f(x.since,{month:'short',year:'numeric'})}. Taken means price went past the level, even with only a wick. Usual is the average of the last 60 weekday sessions. It shows size, not direction.</p>`}}
-// session profiles: which 90 minute part made the turning point
-$('pf').hidden=!A?.prof;
-if(A?.prof){const P=A.prof,L=['','6 34,14 28,22 42,30 62,38 50,46 54,56 40,66 44,78 28,88 32,100 18,114 10','6 34,14 26,22 36,30 27,40 36,50 48,60 66,70 46,78 38,88 28,98 32,114 12','6 18,14 12,22 20,32 14,42 28,52 24,62 40,72 36,82 52,90 68,98 42,106 30,114 14'],dot=[,[30,62],[60,66],[90,68]],code=['LO','AM','PM'],nick=[,'Turns early','Waits, then turns','Turns late'];
-  // the session that is running, or the latest one with a result, opens first
-  let cur=Math.max(0,P.findLastIndex(p=>p.part>0));
-  $('pfK').innerHTML=[['--asia','Part 1: accumulation, price builds'],['--lon','Part 2: manipulation, the false move'],['--ny','Part 3: distribution, the real move']].map(([c,t])=>`<span><i class="dot" style="background:var(${c})"></i>${t}</span>`).join('');
-  const ex=(p,k,up)=>{const y=v=>up?v:78-v,c=up?'var(--up)':'var(--down)',e=p.six[k-1+(up?0:3)],hit=p.k===k&&p.up===up&&(p.done||p.part>1),id=code[cur]+k,t=[p.times[k-1],p.times[k]].map(hm);
-    return`<div class="${hit?'hit':''}"><svg viewBox="0 0 120 78" role="img" aria-label="${id}, ${up?'rising':'falling'} session: the ${up?'low':'high'} is made in part ${k}"><rect width="120" height="78" rx="6" fill="var(--card)"/><rect width="120" height="78" rx="6" fill="${c}" opacity=".1"/><rect x="${(k-1)*40}" width="40" height="78" fill="${c}" opacity=".16"/><path d="M40 0V78M80 0V78" stroke="var(--soft)" stroke-dasharray="3 3" opacity=".6"/>${['--asia','--lon','--ny'].map((q,i)=>`<rect x="${i*40+1}" y="75" width="38" height="3" fill="var(${q})"/>`).join('')}<polyline points="${L[k].split(' ').map(q=>q).join(' ').replace(/(\d+) (\d+)/g,(m,a,b)=>a+' '+y(+b))}" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${dot[k][0]}" cy="${y(dot[k][1])}" r="4.5" fill="${c}" stroke="var(--card)" stroke-width="1.5"/></svg><b>${id}</b>${nick[k]}<span class="soft">${up?'Low':'High'} made ${t[0]} to ${t[1]}</span><span class="soft">${e.pct}% of days${e.last?`, last ${f(e.last,{day:'numeric',month:'short'})}`:''}</span>${hit?`<span class="tag">${A.today?'Today':'Last day'}${p.done?'':', so far'}</span>`:''}</div>`};
-  const pick=i=>{cur=i;const p=P[i];$('pfS').innerHTML=P.map((q,j)=>`<button type="button" data-i="${j}" aria-pressed="${j===i}">${q.name.replace('New York','NY')}</button>`).join('');
-    $('pfG').innerHTML=[[true,'Rising session','the low forms first, then price climbs'],[false,'Falling session','the high forms first, then price drops']].map(([u,h,d])=>`<p class="pr"><span class="${u?'up':'down'}">${u?'▲':'▼'} ${h}</span><span class="soft">${d}</span></p><div class="pg">${[1,2,3].map(k=>ex(p,k,u)).join('')}</div>`).join('')};
-  $('pfS').onclick=e=>{const b=e.target.closest('button');if(b){pick(+b.dataset.i);$('pfS').querySelector('[aria-pressed=true]').focus()}};pick(cur);
-  const now=p=>!p.part?'Not started':!p.done&&p.part<2?'Too early to say':`Profile ${p.k}, ${p.up?'rising':'falling'}${p.done?'':' so far'}`;
-  const took=p=>p.liq.map(z=>`<div>${z.name} ${z.st} <span class="soft">${hm(z.t)}</span></div>`).join('')||(p.part?p.done?'None':'None so far':'–');
-  $('pfT').innerHTML=`<tr><th>Session</th><th>${A.today?'Today':'Last day'}</th>${P[0].liq?'<th class="lq">Liquidity taken</th>':''}<th>1</th><th>2</th><th>3</th></tr>`+P.map(p=>`<tr><td>${p.name}<br><span class="soft">${hm(p.times[0])} to ${hm(p.times[3])}</span></td><td>${now(p)}</td>${p.liq?`<td class="lq">${took(p)}</td>`:''}${p.pct.map((c,i)=>`<td${p.done&&p.k===i+1?' style="font-weight:700"':''}>${c}%</td>`).join('')}</tr>`).join('');
-  $('pfF').textContent=`The percentages show how often each profile happened over about ${(Math.round(P[0].days/10)*10).toLocaleString('en-US')} ${BT?'weekdays':'days'}. Profile 1 also counts sessions that moved one way from the start. These session hours are longer than the killzones above. A profile is only certain after the session ends, so it does not predict the next move.${P[0].liq?` Liquidity taken lists the highs and lows a session was the first to pass, with the time. London is counted from ${hm(A.times[1])}, when Asia ends. Swept means price closed back within an hour, broken means it did not.`:''}`}
-function amd(){const v=$('amd'),W=v.clientWidth,H=v.clientHeight,R=62,B=22,T0=20,C=A.candles,[a,b]=[A.times[0],A.times[5]];if(!W||!C.length)return;
-  const X=u=>(u-a)/(b-a)*(W-R),hi=Math.max(A.hi,...C.map(c=>c[2])),lo=Math.min(A.lo,...C.map(c=>c[3])),pd=(hi-lo)*.06||1/P0.k,y=p=>T0+6+(hi+pd-p)/(hi-lo+2*pd)*(H-B-T0-6),w=Math.max(2,(W-R)/56-1.5);
-  let s=[['Asian','--asia',0,1],['London','--lon',2,3],['New York','--ny',4,5]].map(([k,c,i,j])=>{const p=X(A.times[i]),q=X(A.times[j]);return`<rect x="${p}" y="0" width="${q-p}" height="${H-B}" fill="var(${c})" opacity=".13"/><text class="v" x="${(p+q)/2}" y="15" text-anchor="middle">${W<520&&j===5?'NY':k}</text>`}).join('');
-  const ya=y(A.hi),yb=Math.max(y(A.lo),ya+16);
-  s+=[[A.hi,ya],[A.lo,yb]].map(([p,l])=>`<line x1="0" x2="${W-R}" y1="${y(p)}" y2="${y(p)}" stroke="var(--soft)" stroke-dasharray="5 4"/><text x="${W-R+6}" y="${l+4}">${ax(p)}</text>`).join('');
-  const M=C.map(c=>X(c[0]+450)),e=C.length-1,pt=k=>C.map((c,i)=>`${M[i].toFixed(1)} ${y(c[k]).toFixed(1)}`);
-  s+=`<path d="M${pt(2).join('L')}L${pt(3).reverse().join('L')}Z" fill="var(--ink)" opacity=".18"/><path d="M${pt(4).join('L')}" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${M[e]}" cy="${y(C[e][4])}" r="4.5" fill="var(--ink)" stroke="var(--card)" stroke-width="2"/><g id="ac"></g>`;
-  s+=[[0,'start'],[2,'middle'],[4,'middle'],[5,'middle']].map(([i,k])=>`<text x="${X(A.times[i])}" y="${H-5}" text-anchor="${k}">${hm(A.times[i])}</text>`).join('');
-  v.innerHTML=s;hover(v,i=>{const c=C[i];$('ac').innerHTML=`<line x1="${M[i]}" x2="${M[i]}" y1="${T0}" y2="${H-B}" stroke="var(--soft)"/><circle cx="${M[i]}" cy="${y(c[4])}" r="4" fill="var(--ink)"/>`;return`<b>${hm(c[0])}, 15m</b><br>High ${n(c[2])}<br>Low ${n(c[3])}<br>Close ${n(c[4])}`},x=>{const i=Math.round((x/(W-R)*(b-a)-450)/900),u=a+i*900,k=C.findIndex(c=>c[0]===u);return k<0?null:k})}
-const ro=new ResizeObserver(()=>{candles();if(A)amd();if(U)usd();if(S){gauge();bars();hours()}});ro.observe($('chart'));ro.observe($('amd'));ro.observe($('gauge'));ro.observe($('bars'));ro.observe($('hours'));ro.observe($('usd'));
-// an open page loads new data by itself: look every 2 minutes, wait for a quiet moment, then come back exactly as it was
-{const B=['cA','cR','cS'],all=q=>[...document.querySelectorAll(q)],mem=(k,v)=>{try{if(v===undefined)return JSON.parse(sessionStorage.getItem(k));sessionStorage.setItem(k,JSON.stringify(v));return true}catch(e){return null}};
-let fresh=false,touch=0,pick={};
-const K=mem('dayKeep');mem('dayKeep',null);
-if(K&&Date.now()-K.at<60000){
-  B.forEach((i,j)=>$(i).value=K.calc[j]);$('calc').oninput();
-  all('.q').forEach((b,i)=>{if(K.q.includes(i))b.click()});all('#gl details').forEach((d,i)=>d.open=K.gl.includes(i));
-  for(const k in K.pick)all(`#${k} button`)[K.pick[k]]?.click();pick=K.pick;if(K.view){const[c,t,l]=K.view;if(!l)btn('#lqB')[0].click();const a=VIEW[tf][1],i=t?a.findIndex(x=>x[0]===t):-1;if(c)win(c,i<0?0:a.length-1-i)}
-  document.activeElement?.blur();
-  // return to the same card, not the same height: cards above it may have grown or shrunk
-  const back=()=>{const c=all('main section')[K.card];if(c&&K.y>0&&Date.now()-touch>1500)scrollBy({top:c.getBoundingClientRect().top-K.top,behavior:'instant'})};
-  back();requestAnimationFrame(back);setTimeout(back,400)}
-for(const k of['tf','span','pfS'])$(k).addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick[k]=[...b.parentNode.children].indexOf(b)},true);
-for(const k of['pointerdown','pointermove','keydown','scroll','touchmove'])addEventListener(k,()=>touch=Date.now(),{passive:true});
-const swap=()=>{
-  if(!fresh||document.hidden||Date.now()-touch<15000||B.includes(document.activeElement?.id)||String(getSelection()))return;
-  // at most one refresh in 3 minutes, so two servers with different copies can never cause a loop
-  if(Date.now()-(mem('dayLast')||0)<180000||!mem('dayLast',Date.now()))return;
-  const on=q=>all(q).map((e,i)=>e.open||e.getAttribute('aria-expanded')==='true'?i:-1).filter(i=>i>=0);
-  const C=all('main section'),card=Math.max(0,C.findIndex(c=>c.getBoundingClientRect().bottom>120));
-  if(mem('dayKeep',{at:Date.now(),y:scrollY,card,top:C[card].getBoundingClientRect().top,calc:B.map(i=>$(i).value),q:on('.q'),gl:on('#gl details'),pick,view:[moved()?zn:0,ze?VIEW[tf][1][VIEW[tf][1].length-1-ze][0]:0,LQ]}))location.reload()};
-const look=async()=>{if(document.hidden||fresh)return;try{const r=await fetch('data.js',{cache:'no-cache'});if(!r.ok)return;const u=/"updated": ?(\d+)/.exec(await r.text());if(u&&+u[1]>D.updated)fresh=true}catch(e){}};
-setInterval(look,120000);setInterval(swap,5000);document.addEventListener('visibilitychange',()=>look().then(swap))}
+<script>(()=>{
+const $=i=>document.getElementById(i),B=location.pathname.replace(/[^/]*$/,'').replace(/(gbpusd|eurusd|us100|btc)\/$/,''),K='dg-login',S=crypto.subtle;
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),un=(k,b)=>S.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12)),aes=r=>S.importKey('raw',r,'AES-GCM',false,['decrypt']);
+const get=async(u,o={cache:'no-cache'})=>{const r=await fetch(u,o);if(!r.ok)throw new Error('load');return r},keys=async()=>(await get(B+'login.json')).json();
+const saved=()=>{try{return localStorage[K]||sessionStorage[K]}catch(e){}},forget=()=>{try{delete localStorage[K];delete sessionStorage[K]}catch(e){}};
+// the login file holds the page key, locked with the login ID and password
+const find=async(L,raw)=>{try{return await aes(await un(await aes(raw),b64(L.key)))}catch(e){return null}};
+const file=async(ck,u,o)=>{const b=new Uint8Array(await(await get(u,o)).arrayBuffer());let z;try{z=await un(ck,b)}catch(e){throw new Error('key')}
+  return new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text()};
+const open=async(ck,raw)=>{
+  const html=await file(ck,'page.bin');
+  // when the login was changed while the page is open, start again: the new password is then asked for
+  window.DGF=async(u,o)=>{try{return new Response(await file(ck,'data.bin',o))}catch(e){if(e.message==='key'&&!await find(await keys(),raw))location.reload();throw e}};
+  window.DGOUT=()=>{forget();location.reload()};
+  document.open();document.write(html);document.close()};
+const say=t=>{$('er').textContent=t;$('er').hidden=!t},NET='The page could not be loaded. Check your internet and try again.',why=e=>e.message==='key'?'The page is being updated. Please try again in a few minutes.':NET;
+const form=t=>{$('m').hidden=false;if(t)say(t)};
+$('sh').onclick=()=>{const h=$('pw').type==='password';$('pw').type=h?'text':'password';$('sh').textContent=h?'Hide':'Show';$('sh').setAttribute('aria-label',h?'Hide password':'Show password')};
+$('fm').onsubmit=async e=>{e.preventDefault();say('');$('go').disabled=true;$('go').textContent='Checking…';
+  try{const L=await keys(),p=await S.importKey('raw',new TextEncoder().encode($('id').value.trim().toLowerCase()+'\0'+$('pw').value.trim()),'PBKDF2',false,['deriveBits']);
+    const raw=new Uint8Array(await S.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:b64(L.salt),iterations:L.n},p,256)),ck=await find(L,raw);
+    if(ck){const s=btoa(String.fromCharCode(...raw));forget();try{($('kp').checked?localStorage:sessionStorage)[K]=s}catch(e){}return await open(ck,raw)}
+    say('The login ID or password is wrong.');$('pw').select()}catch(e){say(why(e))}
+  $('go').disabled=false;$('go').textContent='Log in'};
+(async()=>{if(!self.DecompressionStream||!S){form('This browser is too old for this page. Please update your phone or browser.');$('go').disabled=true;return}const s=saved();if(!s)return form();
+  try{const raw=b64(s),ck=await find(await keys(),raw);if(!ck){forget();return form('Please log in again.')}await open(ck,raw)}catch(e){form(why(e))}})();
 })()</script></body></html>
